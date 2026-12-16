@@ -1,0 +1,5 @@
+﻿market_name,district,market_type,review_reason,review_status
+"Mannargudi Ii(Uzhavar Sandhai )","Thiruvarur","Uzhavar Sandhai","AGMARKNET lists as separate reporting entity from Unit I; no independent physical GPS parcel confirmed for Unit II","NEEDS_REVIEW"
+"Tiruppur (North) (Uzhavar Sandhai )","Tiruppur","Uzhavar Sandhai","General corridor on P.N. Road/New Bus Stand confirmed but actual gate parcel not independently surveyed","NEEDS_REVIEW"
+"Ajattihalli(Uzhavar Sandhai )","Erode","Uzhavar Sandhai","A. Jettihalli village confirmed but actual market shed plot not independently demarcated","NEEDS_REVIEW"
+"Perampet(Uzhavar Sandhai)","Vellore","Uzhavar Sandhai","Strong match to Pernambut (High Road, 635810) but Saidapet/Perampet ambiguity unresolved","NEEDS_REVIEW"

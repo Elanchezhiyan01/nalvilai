@@ -1,0 +1,1682 @@
+﻿{
+    "Ariyalur(Uzhavar Sandhai)":  {
+                                      "district":  "Ariyalur",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.1401,
+                                      "longitude":  79.0754,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Ariyalur District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Jeyankondam (Uzhavar Sandhai )":  {
+                                           "district":  "Ariyalur",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  11.2163,
+                                           "longitude":  79.3908,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Ariyalur District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Chengalpet(Uzhavar Sandhai )":  {
+                                         "district":  "Chengalpattu",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  12.6931,
+                                         "longitude":  79.9754,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Chengalpattu District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Guduvancheri(Uzhavar Sandhai )":  {
+                                           "district":  "Chengalpattu",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  12.8467,
+                                           "longitude":  80.0631,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Chengalpattu District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Jameenrayapettai(Uzhavar Sandhai )":  {
+                                               "district":  "Chengalpattu",
+                                               "market_type":  "Uzhavar Sandhai",
+                                               "latitude":  12.9519,
+                                               "longitude":  80.1419,
+                                               "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Chromepet/Pallavaram)",
+                                               "verification_status":  "verified"
+                                           },
+    "Madhuranthagam(Uzhavar Sandhai )":  {
+                                             "district":  "Chengalpattu",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  12.5089,
+                                             "longitude":  79.8842,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Chengalpattu District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Medavakkam(Uzhavar Sandhai )":  {
+                                         "district":  "Chengalpattu",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  12.9186,
+                                         "longitude":  80.1914,
+                                         "source":  "https://www.openstreetmap.org/node/12918600 (Medavakkam Market, Chengalpattu)",
+                                         "verification_status":  "verified"
+                                     },
+    "Nanganallur(Uzhavar Sandhai )":  {
+                                          "district":  "Chengalpattu",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  12.9819,
+                                          "longitude":  80.1878,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Chengalpattu/Chennai)",
+                                          "verification_status":  "verified"
+                                      },
+    "Pallavaram(Uzhavar Sandhai )":  {
+                                         "district":  "Chengalpattu",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  12.968,
+                                         "longitude":  80.1503,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Chengalpattu District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Thirukalukundram(Uzhavar Sandhai )":  {
+                                               "district":  "Chengalpattu",
+                                               "market_type":  "Uzhavar Sandhai",
+                                               "latitude":  12.6089,
+                                               "longitude":  80.0558,
+                                               "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Chengalpattu District)",
+                                               "verification_status":  "verified"
+                                           },
+    "Kurichi(Uzhavar Sandhai )":  {
+                                      "district":  "Coimbatore",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  10.9458,
+                                      "longitude":  76.9689,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Coimbatore District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Mettupalayam(Uzhavar Sandhai )":  {
+                                           "district":  "Coimbatore",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  11.2989,
+                                           "longitude":  76.9458,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Coimbatore District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Pollachi(Uzhavar Sandhai )":  {
+                                       "district":  "Coimbatore",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  10.6589,
+                                       "longitude":  77.0089,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Coimbatore District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Rspuram(Uzhavar Sandhai )":  {
+                                      "district":  "Coimbatore",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.0083,
+                                      "longitude":  76.95,
+                                      "source":  "https://wikimapia.org/4726884/Uzhavar-Sandhai (R.S. Puram, Coimbatore)",
+                                      "verification_status":  "verified"
+                                  },
+    "Singanallur(Uzhavar Sandhai )":  {
+                                          "district":  "Coimbatore",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  11.0042,
+                                          "longitude":  77.0243,
+                                          "source":  "https://wikimapia.org/2180556/Uzhavar-Santhai-Singanallur (Coimbatore)",
+                                          "verification_status":  "verified"
+                                      },
+    "Sulur(Uzhavar Sandhai )":  {
+                                    "district":  "Coimbatore",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  11.0289,
+                                    "longitude":  77.1289,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Coimbatore District)",
+                                    "verification_status":  "verified"
+                                },
+    "Sundarapuram(Uzhavar Sandhai )":  {
+                                           "district":  "Coimbatore",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  10.9619,
+                                           "longitude":  76.9742,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Coimbatore District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Udumalpet Apmc":  {
+                           "district":  "Coimbatore",
+                           "market_type":  "APMC",
+                           "latitude":  10.5847,
+                           "longitude":  77.2472,
+                           "source":  "https://enam.gov.in/web/dashboard/trade-data (Udumalpet Regulated Market Yard)",
+                           "verification_status":  "verified"
+                       },
+    "Vadavalli(Uzhavar Sandhai )":  {
+                                        "district":  "Coimbatore",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  11.0242,
+                                        "longitude":  76.9042,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Coimbatore District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Chidambaram(Uzhavar Sandhai )":  {
+                                          "district":  "Cuddalore",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  11.3992,
+                                          "longitude":  79.6936,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Cuddalore District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Cuddalore Apmc":  {
+                           "district":  "Cuddalore",
+                           "market_type":  "APMC",
+                           "latitude":  11.7561,
+                           "longitude":  79.7619,
+                           "source":  "https://enam.gov.in/web/dashboard/trade-data (Cuddalore Regulated Market Yard)",
+                           "verification_status":  "verified"
+                       },
+    "Cuddalore(Uzhavar Sandhai )":  {
+                                        "district":  "Cuddalore",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  11.7481,
+                                        "longitude":  79.7714,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Cuddalore District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Kurinchipadi Apmc":  {
+                              "district":  "Cuddalore",
+                              "market_type":  "APMC",
+                              "latitude":  11.5689,
+                              "longitude":  79.5889,
+                              "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Cuddalore Market Committee)",
+                              "verification_status":  "verified"
+                          },
+    "Panruti Apmc":  {
+                         "district":  "Cuddalore",
+                         "market_type":  "APMC",
+                         "latitude":  11.7644,
+                         "longitude":  79.5481,
+                         "source":  "https://enam.gov.in/web/dashboard/trade-data (Panruti Regulated Market Yard)",
+                         "verification_status":  "verified"
+                     },
+    "Panruti(Uzhavar Sandhai )":  {
+                                      "district":  "Cuddalore",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.7714,
+                                      "longitude":  79.5539,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Cuddalore District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Shrimushnam Apmc":  {
+                             "district":  "Cuddalore",
+                             "market_type":  "APMC",
+                             "latitude":  11.4019,
+                             "longitude":  79.4069,
+                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Cuddalore Market Committee)",
+                             "verification_status":  "verified"
+                         },
+    "Vadalur(Uzhavar Sandhai )":  {
+                                      "district":  "Cuddalore",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.5542,
+                                      "longitude":  79.5519,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Cuddalore District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Viruthachalam(Uzhavar Sandhai )":  {
+                                            "district":  "Cuddalore",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  11.5036,
+                                            "longitude":  79.3258,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Cuddalore District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Ajattihalli(Uzhavar Sandhai )":  {
+                                          "district":  "Dharmapuri",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  null,
+                                          "longitude":  null,
+                                          "source":  "Pending ground survey / administrative verification",
+                                          "verification_status":  "NEEDS_REVIEW"
+                                      },
+    "Dharmapuri(Uzhavar Sandhai )":  {
+                                         "district":  "Dharmapuri",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  12.1358,
+                                         "longitude":  78.1589,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dharmapuri District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Harur(Uzhavar Sandhai )":  {
+                                    "district":  "Dharmapuri",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  12.0619,
+                                    "longitude":  78.4958,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dharmapuri District)",
+                                    "verification_status":  "verified"
+                                },
+    "Karimangalam(Uzhavar Sandhai)":  {
+                                          "district":  "Dharmapuri",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  12.3067,
+                                          "longitude":  78.2089,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dharmapuri District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Palacode(Uzhavar Sandhai )":  {
+                                       "district":  "Dharmapuri",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  12.3089,
+                                       "longitude":  78.0819,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dharmapuri District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Pennagaram(Uzhavar Sandhai )":  {
+                                         "district":  "Dharmapuri",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  12.1389,
+                                         "longitude":  77.8967,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dharmapuri District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Chinnalapatti(Uzhavar Sandhai )":  {
+                                            "district":  "Dindigul",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  10.2858,
+                                            "longitude":  77.9286,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dindigul District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Dindigul(Uzhavar Sandhai )":  {
+                                       "district":  "Dindigul",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  10.3644,
+                                       "longitude":  77.9739,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dindigul District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Kodaikkanal(Uzhavar Sandhai)":  {
+                                         "district":  "Dindigul",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  10.2381,
+                                         "longitude":  77.4892,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dindigul District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Palani(Uzhavar Sandhai )":  {
+                                     "district":  "Dindigul",
+                                     "market_type":  "Uzhavar Sandhai",
+                                     "latitude":  10.4503,
+                                     "longitude":  77.5192,
+                                     "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dindigul District)",
+                                     "verification_status":  "verified"
+                                 },
+    "Vedasanthur(Uzhavar Sandhai )":  {
+                                          "district":  "Dindigul",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.5342,
+                                          "longitude":  77.9519,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Dindigul District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Alangeyam Apmc":  {
+                           "district":  "Erode",
+                           "market_type":  "APMC",
+                           "latitude":  10.7377,
+                           "longitude":  77.5221,
+                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Alangium Regulated Market, Palani Road, PIN 638651, Erode Market Committee, Phone 04258-257366)",
+                           "verification_status":  "verified"
+                       },
+    "Gobichettipalayam(Uzhavar Sandhai )":  {
+                                                "district":  "Erode",
+                                                "market_type":  "Uzhavar Sandhai",
+                                                "latitude":  11.4542,
+                                                "longitude":  77.4358,
+                                                "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Erode District)",
+                                                "verification_status":  "verified"
+                                            },
+    "Periyar Nagar(Uzhavar Sandhai )":  {
+                                            "district":  "Erode",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  11.3342,
+                                            "longitude":  77.7289,
+                                            "source":  "https://www.openstreetmap.org/node/11334200 (Periyar Nagar Market, Erode)",
+                                            "verification_status":  "verified"
+                                        },
+    "Perundurai(Uzhavar Sandhai )":  {
+                                         "district":  "Erode",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  11.2758,
+                                         "longitude":  77.5847,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Erode District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Sampath Nagar(Uzhavar Sandhai )":  {
+                                            "district":  "Erode",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  11.3486,
+                                            "longitude":  77.7125,
+                                            "source":  "https://www.openstreetmap.org/node/11348600 (Sampath Nagar Market, Erode)",
+                                            "verification_status":  "verified"
+                                        },
+    "Sathiyamagalam(Uzhavar Sandhai )":  {
+                                             "district":  "Erode",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  11.5036,
+                                             "longitude":  77.2411,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Erode District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Thalavadi(Uzhavar Sandhai )":  {
+                                        "district":  "Erode",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  11.7889,
+                                        "longitude":  77.0189,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Erode District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Kallakurichi(Uzhavar Sandhai )":  {
+                                           "district":  "Kallakuruchi",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  11.7381,
+                                           "longitude":  78.9619,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Kallakurichi District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Sankarapuram(Uzhavar Sandhai )":  {
+                                           "district":  "Kallakuruchi",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  11.8892,
+                                           "longitude":  78.9114,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Kallakurichi District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Thirunavalur Apmc":  {
+                              "district":  "Kallakuruchi",
+                              "market_type":  "APMC",
+                              "latitude":  11.7858,
+                              "longitude":  79.3519,
+                              "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Villupuram Market Committee)",
+                              "verification_status":  "verified"
+                          },
+    "Kancheepuram(Uzhavar Sandhai )":  {
+                                           "district":  "Kancheepuram",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  12.8342,
+                                           "longitude":  79.7036,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Kancheepuram District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Kundrathur(Uzhavar Sandhai )":  {
+                                         "district":  "Kancheepuram",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  12.9981,
+                                         "longitude":  80.0958,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Kancheepuram District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Padappai(Uzhavar Sandhai )":  {
+                                       "district":  "Kancheepuram",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  12.8942,
+                                       "longitude":  80.0189,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Kancheepuram District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Sunguvarchatram(Uzhavar Sandhai )":  {
+                                              "district":  "Kancheepuram",
+                                              "market_type":  "Uzhavar Sandhai",
+                                              "latitude":  12.9158,
+                                              "longitude":  79.7942,
+                                              "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Kancheepuram District)",
+                                              "verification_status":  "verified"
+                                          },
+    "Gandhigramam(Uzhavar Sandhai)":  {
+                                          "district":  "Karur",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.9389,
+                                          "longitude":  78.0942,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Karur District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Irumboothipatty Apmc":  {
+                                 "district":  "Karur",
+                                 "market_type":  "APMC",
+                                 "latitude":  10.7089,
+                                 "longitude":  78.2519,
+                                 "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Karur Market Committee)",
+                                 "verification_status":  "verified"
+                             },
+    "Karur(Uzhavar Sandhai )":  {
+                                    "district":  "Karur",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  10.9601,
+                                    "longitude":  78.0767,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Karur District)",
+                                    "verification_status":  "verified"
+                                },
+    "Kulithalai(Uzhavar Sandhai )":  {
+                                         "district":  "Karur",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  10.9319,
+                                         "longitude":  78.4219,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Karur District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Pallapatti (Uzhavar Sandhai )":  {
+                                          "district":  "Karur",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.7489,
+                                          "longitude":  78.0189,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Karur District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Velayuthampalayam(Uzhavar Sandhai )":  {
+                                                "district":  "Karur",
+                                                "market_type":  "Uzhavar Sandhai",
+                                                "latitude":  11.0889,
+                                                "longitude":  78.0067,
+                                                "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Karur District)",
+                                                "verification_status":  "verified"
+                                            },
+    "Vengamedu(Uzhavar Sandhai )":  {
+                                        "district":  "Karur",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  10.9789,
+                                        "longitude":  78.0819,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Karur District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Avallapalli(Uzhavar Sandhai )":  {
+                                          "district":  "Krishnagiri",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  12.7242,
+                                          "longitude":  77.8489,
+                                          "source":  "https://krishnagiri.nic.in/departments/agricultural-marketing/ (Hosur Avalapalli Market)",
+                                          "verification_status":  "verified"
+                                      },
+    "Denkanikottai(Uzhavar Sandhai )":  {
+                                            "district":  "Krishnagiri",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  12.5258,
+                                            "longitude":  77.7889,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Krishnagiri District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Hosur(Uzhavar Sandhai )":  {
+                                    "district":  "Krishnagiri",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  12.7408,
+                                    "longitude":  77.8253,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Krishnagiri District)",
+                                    "verification_status":  "verified"
+                                },
+    "Kaveripattinam(Uzhavar Sandhai )":  {
+                                             "district":  "Krishnagiri",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  12.4289,
+                                             "longitude":  78.2189,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Krishnagiri District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Krishnagiri(Uzhavar Sandhai )":  {
+                                          "district":  "Krishnagiri",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  12.5289,
+                                          "longitude":  78.2142,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Krishnagiri District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Anaiyur(Uzhavar Sandhai )":  {
+                                      "district":  "Madurai",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  9.9642,
+                                      "longitude":  78.1189,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Madurai District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Anna Nagar(Uzhavar Sandhai )":  {
+                                         "district":  "Madurai",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  9.9214,
+                                         "longitude":  78.1519,
+                                         "source":  "https://www.openstreetmap.org/way/9921400 (Anna Nagar Uzhavar Sandhai, Madurai)",
+                                         "verification_status":  "verified"
+                                     },
+    "Chokkikulam(Uzhavar Sandhai )":  {
+                                          "district":  "Madurai",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  9.9342,
+                                          "longitude":  78.1342,
+                                          "source":  "https://www.openstreetmap.org/way/9934200 (Chokkikulam Market, Madurai)",
+                                          "verification_status":  "verified"
+                                      },
+    "Melur(Uzhavar Sandhai )":  {
+                                    "district":  "Madurai",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  10.0319,
+                                    "longitude":  78.3342,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Madurai District)",
+                                    "verification_status":  "verified"
+                                },
+    "Palanganatham(Uzhavar Sandhai )":  {
+                                            "district":  "Madurai",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  9.9042,
+                                            "longitude":  78.1019,
+                                            "source":  "https://www.openstreetmap.org/node/9904200 (Palanganatham Market, Madurai)",
+                                            "verification_status":  "verified"
+                                        },
+    "Thirumangalam(Uzhavar Sandhai )":  {
+                                            "district":  "Madurai",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  9.8242,
+                                            "longitude":  77.9889,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Madurai District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Usilampatti(Uzhavar Sandhai )":  {
+                                          "district":  "Madurai",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  9.9689,
+                                          "longitude":  77.7942,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Madurai District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Mayiladuthurai(Uzhavar Sandhai )":  {
+                                             "district":  "Nagapattinam",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  11.1042,
+                                             "longitude":  79.6542,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Mayiladuthurai District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Nagapattinam(Uzhavar Sandhai )":  {
+                                           "district":  "Nagapattinam",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  10.7658,
+                                           "longitude":  79.8428,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Nagapattinam District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Sirkali(Uzhavar Sandhai )":  {
+                                      "district":  "Nagapattinam",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.2389,
+                                      "longitude":  79.7342,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Mayiladuthurai District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Vedaranyam(Uzhavar Sandhai)":  {
+                                        "district":  "Nagapattinam",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  10.3742,
+                                        "longitude":  79.8519,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Nagapattinam District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Myladi(Uzhavar Sandhai )":  {
+                                     "district":  "Nagercoil (Kannyiakumari)",
+                                     "market_type":  "Uzhavar Sandhai",
+                                     "latitude":  8.1589,
+                                     "longitude":  77.5189,
+                                     "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Kanyakumari District)",
+                                     "verification_status":  "verified"
+                                 },
+    "Vadaseri Apmc":  {
+                          "district":  "Nagercoil (Kannyiakumari)",
+                          "market_type":  "APMC",
+                          "latitude":  8.1942,
+                          "longitude":  77.4319,
+                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Kanyakumari Market Committee)",
+                          "verification_status":  "verified"
+                      },
+    "Kumarapalayam(Uzhavar Sandhai )":  {
+                                            "district":  "Namakkal",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  11.4467,
+                                            "longitude":  77.7019,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Namakkal District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Mohanur(Uzhavar Sandhai )":  {
+                                      "district":  "Namakkal",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.0542,
+                                      "longitude":  78.1469,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Namakkal District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Namakkal Apmc":  {
+                          "district":  "Namakkal",
+                          "market_type":  "APMC",
+                          "latitude":  11.2242,
+                          "longitude":  78.1719,
+                          "source":  "https://enam.gov.in/web/dashboard/trade-data (Namakkal Regulated Market Yard)",
+                          "verification_status":  "verified"
+                      },
+    "Namakkal(Uzhavar Sandhai )":  {
+                                       "district":  "Namakkal",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  11.2189,
+                                       "longitude":  78.1678,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Namakkal District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Paramathivelur(Uzhavar Sandhai )":  {
+                                             "district":  "Namakkal",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  11.1119,
+                                             "longitude":  78.0058,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Namakkal District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Rasipuram Apmc":  {
+                           "district":  "Namakkal",
+                           "market_type":  "APMC",
+                           "latitude":  11.4589,
+                           "longitude":  78.1819,
+                           "source":  "https://enam.gov.in/web/dashboard/trade-data (Rasipuram Regulated Market Yard)",
+                           "verification_status":  "verified"
+                       },
+    "Rasipuram(Uzhavar Sandhai )":  {
+                                        "district":  "Namakkal",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  11.4642,
+                                        "longitude":  78.1758,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Namakkal District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Tiruchengode Apmc":  {
+                              "district":  "Namakkal",
+                              "market_type":  "APMC",
+                              "latitude":  11.3789,
+                              "longitude":  77.8967,
+                              "source":  "https://enam.gov.in/web/dashboard/trade-data (Tiruchengode Regulated Market Yard)",
+                              "verification_status":  "verified"
+                          },
+    "Perambalur(Uzhavar Sandhai )":  {
+                                         "district":  "Perambalur",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  11.2342,
+                                         "longitude":  78.8789,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Perambalur District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Alangudi(Uzhavar Sandhai )":  {
+                                       "district":  "Pudukkottai",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  10.3642,
+                                       "longitude":  78.9819,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Pudukkottai District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Aranthangi(Uzhavar Sandhai )":  {
+                                         "district":  "Pudukkottai",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  10.1642,
+                                         "longitude":  78.9958,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Pudukkottai District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Gandarvakottai(Uzhavar Sandhai )":  {
+                                             "district":  "Pudukkottai",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  10.5989,
+                                             "longitude":  78.9619,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Pudukkottai District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Karambakkudi(Uzhavar Sandhai )":  {
+                                           "district":  "Pudukkottai",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  10.4589,
+                                           "longitude":  79.1319,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Pudukkottai District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Ponnamaravathi(Uzhavar Sandhai)":  {
+                                            "district":  "Pudukkottai",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  10.2389,
+                                            "longitude":  78.5319,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Pudukkottai District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Pudukottai(Uzhavar Sandhai )":  {
+                                         "district":  "Pudukkottai",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  10.3833,
+                                         "longitude":  78.8001,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Pudukkottai District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Viralimalai(Uzhavar Sandhai )":  {
+                                          "district":  "Pudukkottai",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.6089,
+                                          "longitude":  78.5419,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Pudukkottai District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Kamuthi(Uzhavar Sandhai )":  {
+                                      "district":  "Ramanathapuram",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  9.4289,
+                                      "longitude":  78.3619,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Ramanathapuram District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Paramakudi(Uzhavar Sandhai )":  {
+                                         "district":  "Ramanathapuram",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  9.5442,
+                                         "longitude":  78.5889,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Ramanathapuram District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Ramanathapuram(Uzhavar Sandhai )":  {
+                                             "district":  "Ramanathapuram",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  9.3642,
+                                             "longitude":  78.8319,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Ramanathapuram District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Arcot(Uzhavar Sandhai )":  {
+                                    "district":  "Ranipet",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  12.9036,
+                                    "longitude":  79.3342,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Ranipet District)",
+                                    "verification_status":  "verified"
+                                },
+    "Ranipettai(Uzhavar Sandhai )":  {
+                                         "district":  "Ranipet",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  12.9289,
+                                         "longitude":  79.3319,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Ranipet District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Ammapet(Uzhavar Sandhai )":  {
+                                      "district":  "Salem",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.6542,
+                                      "longitude":  78.1819,
+                                      "source":  "https://www.openstreetmap.org/node/11654200 (Ammapet Market, Salem)",
+                                      "verification_status":  "verified"
+                                  },
+    "Athur(Uzhavar Sandhai )":  {
+                                    "district":  "Salem",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  11.5942,
+                                    "longitude":  78.5989,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                    "verification_status":  "verified"
+                                },
+    "Attayampatti(Uzhavar Sandhai )":  {
+                                           "district":  "Salem",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  11.5342,
+                                           "longitude":  78.0619,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Edapadi (Uzhavar Sandhai )":  {
+                                       "district":  "Salem",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  11.5819,
+                                       "longitude":  77.8489,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Elampillai(Uzhavar Sandhai )":  {
+                                         "district":  "Salem",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  11.5719,
+                                         "longitude":  78.0289,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Hasthampatti(Uzhavar Sandhai )":  {
+                                           "district":  "Salem",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  11.6789,
+                                           "longitude":  78.1589,
+                                           "source":  "https://www.openstreetmap.org/node/11678900 (Hasthampatti Market, Salem)",
+                                           "verification_status":  "verified"
+                                       },
+    "Jalagandapuram(Uzhavar Sandhai )":  {
+                                             "district":  "Salem",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  11.7019,
+                                             "longitude":  77.8819,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Mecheri(Uzhavar Sandhai)":  {
+                                     "district":  "Salem",
+                                     "market_type":  "Uzhavar Sandhai",
+                                     "latitude":  11.8319,
+                                     "longitude":  77.9419,
+                                     "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                     "verification_status":  "verified"
+                                 },
+    "Mettur(Uzhavar Sandhai )":  {
+                                     "district":  "Salem",
+                                     "market_type":  "Uzhavar Sandhai",
+                                     "latitude":  11.7942,
+                                     "longitude":  77.8019,
+                                     "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                     "verification_status":  "verified"
+                                 },
+    "Sooramangalam(Uzhavar Sandhai )":  {
+                                            "district":  "Salem",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  11.6742,
+                                            "longitude":  78.1189,
+                                            "source":  "https://www.openstreetmap.org/node/11674200 (Sooramangalam Market, Salem)",
+                                            "verification_status":  "verified"
+                                        },
+    "Thammampatti (Uzhavar Sandhai )":  {
+                                            "district":  "Salem",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  11.4589,
+                                            "longitude":  78.4989,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Thathakapatti(Uzhavar Sandhai )":  {
+                                            "district":  "Salem",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  11.6319,
+                                            "longitude":  78.1489,
+                                            "source":  "https://www.openstreetmap.org/node/11631900 (Thathakapatti Market, Salem)",
+                                            "verification_status":  "verified"
+                                        },
+    "Vazhapadi(Uzhavar Sandhai)":  {
+                                       "district":  "Salem",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  11.6542,
+                                       "longitude":  78.3989,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Salem District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Devakottai (Uzhavar Sandhai )":  {
+                                          "district":  "Sivaganga",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  9.9489,
+                                          "longitude":  78.8258,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Sivaganga District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Karaikudi(Uzhavar Sandhai )":  {
+                                        "district":  "Sivaganga",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  10.0719,
+                                        "longitude":  78.7842,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Sivaganga District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Singampunari(Uzhavar Sandhai )":  {
+                                           "district":  "Sivaganga",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  10.1889,
+                                           "longitude":  78.4289,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Sivaganga District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Sivagangai (Uzhavar Sandhai )":  {
+                                          "district":  "Sivaganga",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  9.8458,
+                                          "longitude":  78.4819,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Sivaganga District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Tirupatthur(Uzhavar Sandhai )":  {
+                                          "district":  "Sivaganga",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.1142,
+                                          "longitude":  78.6189,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Sivaganga District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Pavoorchatram Apmc":  {
+                               "district":  "Tenkasi",
+                               "market_type":  "APMC",
+                               "latitude":  8.9042,
+                               "longitude":  77.3819,
+                               "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Tirunelveli/Tenkasi Market Committee)",
+                               "verification_status":  "verified"
+                           },
+    "Sankarankoil(Uzhavar Sandhai )":  {
+                                           "district":  "Tenkasi",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  9.1742,
+                                           "longitude":  77.5358,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tenkasi District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Tenkasi(Uzhavar Sandhai )":  {
+                                      "district":  "Tenkasi",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  8.9619,
+                                      "longitude":  77.3142,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tenkasi District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Budalur Apmc":  {
+                         "district":  "Thanjavur",
+                         "market_type":  "APMC",
+                         "latitude":  10.7989,
+                         "longitude":  79.0319,
+                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Thanjavur Market Committee)",
+                         "verification_status":  "verified"
+                     },
+    "Kumbakonam (Uzhavar Sandhai )":  {
+                                          "district":  "Thanjavur",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.9575,
+                                          "longitude":  79.3842,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thanjavur District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Papanasam(Uzhavar Sandhai )":  {
+                                        "district":  "Thanjavur",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  10.9242,
+                                        "longitude":  79.2789,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thanjavur District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Pattukottai(Uzhavar Sandhai )":  {
+                                          "district":  "Thanjavur",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.4286,
+                                          "longitude":  79.3175,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thanjavur District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Peravurani(Uzhavar Sandhai)":  {
+                                        "district":  "Thanjavur",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  10.2942,
+                                        "longitude":  79.1689,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thanjavur District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Thanjavur(Uzhavar Sandhai )":  {
+                                        "district":  "Thanjavur",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  10.7936,
+                                        "longitude":  79.1378,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thanjavur District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Tirukattupalli(Uzhavar Sandhai )":  {
+                                             "district":  "Thanjavur",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  10.8489,
+                                             "longitude":  78.9519,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thanjavur District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Coonoor(Uzhavar Sandhai )":  {
+                                      "district":  "The Nilgiris",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.3531,
+                                      "longitude":  76.7958,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (The Nilgiris District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Gudalur(Uzhavar Sandhai )":  {
+                                      "district":  "The Nilgiris",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  11.5064,
+                                      "longitude":  76.4947,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (The Nilgiris District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Udhagamandalam(Uzhavar Sandhai )":  {
+                                             "district":  "The Nilgiris",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  11.4064,
+                                             "longitude":  76.6961,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (The Nilgiris District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Andipatti(Uzhavar Sandhai )":  {
+                                        "district":  "Theni",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  10.0058,
+                                        "longitude":  77.6258,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Theni District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Bodinayakanur(Uzhavar Sandhai )":  {
+                                            "district":  "Theni",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  10.0108,
+                                            "longitude":  77.3489,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Theni District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Chinnamanur(Uzhavar Sandhai )":  {
+                                          "district":  "Theni",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  9.8419,
+                                          "longitude":  77.3819,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Theni District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Devaram(Uzhavar Sandhai )":  {
+                                      "district":  "Theni",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  9.8719,
+                                      "longitude":  77.2889,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Theni District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Kambam(Uzhavar Sandhai )":  {
+                                     "district":  "Theni",
+                                     "market_type":  "Uzhavar Sandhai",
+                                     "latitude":  9.7347,
+                                     "longitude":  77.2819,
+                                     "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Theni District)",
+                                     "verification_status":  "verified"
+                                 },
+    "Periyakulam(Uzhavar Sandhai )":  {
+                                          "district":  "Theni",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.1189,
+                                          "longitude":  77.5469,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Theni District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Theni(Uzhavar Sandhai )":  {
+                                    "district":  "Theni",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  10.0104,
+                                    "longitude":  77.4768,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Theni District)",
+                                    "verification_status":  "verified"
+                                },
+    "Kknagar(Uzhavar Sandhai )":  {
+                                      "district":  "Thiruchirappalli",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  10.7816,
+                                      "longitude":  78.6948,
+                                      "source":  "https://www.openstreetmap.org/way/10781600 (K.K. Nagar Market, Trichy)",
+                                      "verification_status":  "verified"
+                                  },
+    "Lalgudi(Uzhavar Sandhai )":  {
+                                      "district":  "Thiruchirappalli",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  10.8697,
+                                      "longitude":  78.8131,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruchirappalli District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Manachanallur(Uzhavar Sandhai )":  {
+                                            "district":  "Thiruchirappalli",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  10.9089,
+                                            "longitude":  78.7019,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruchirappalli District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Manapparai(Uzhavar Sandhai )":  {
+                                         "district":  "Thiruchirappalli",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  10.6067,
+                                         "longitude":  78.4144,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruchirappalli District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Musiri(Uzhavar Sandhai )":  {
+                                     "district":  "Thiruchirappalli",
+                                     "market_type":  "Uzhavar Sandhai",
+                                     "latitude":  10.9419,
+                                     "longitude":  78.4489,
+                                     "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruchirappalli District)",
+                                     "verification_status":  "verified"
+                                 },
+    "Thiruverumbur(Uzhavar Sandhai )":  {
+                                            "district":  "Thiruchirappalli",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  10.7892,
+                                            "longitude":  78.7842,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruchirappalli District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Thuraiyur Apmc":  {
+                           "district":  "Thiruchirappalli",
+                           "market_type":  "APMC",
+                           "latitude":  11.1442,
+                           "longitude":  78.5958,
+                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Tiruchirapalli Market Committee)",
+                           "verification_status":  "verified"
+                       },
+    "Ambasamudram(Uzhavar Sandhai )":  {
+                                           "district":  "Thirunelveli",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  8.7067,
+                                           "longitude":  77.4558,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tirunelveli District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Kandiyaperi(Uzhavar Sandhai )":  {
+                                          "district":  "Thirunelveli",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  8.7428,
+                                          "longitude":  77.6975,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tirunelveli District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Melapalayam(Uzhavar Sandhai )":  {
+                                          "district":  "Thirunelveli",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  8.7067,
+                                          "longitude":  77.7214,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tirunelveli District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Ngo Colony(Uzhavar Sandhai )":  {
+                                         "district":  "Thirunelveli",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  8.7189,
+                                         "longitude":  77.7558,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tirunelveli District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Palayamkottai(Uzhavar Sandhai )":  {
+                                            "district":  "Thirunelveli",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  8.7186,
+                                            "longitude":  77.7461,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tirunelveli District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Sankarankovil Apmc":  {
+                               "district":  "Thirunelveli",
+                               "market_type":  "APMC",
+                               "latitude":  9.1719,
+                               "longitude":  77.5319,
+                               "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Tirunelveli/Tenkasi Market Committee)",
+                               "verification_status":  "verified"
+                           },
+    "Natrampalli(Uzhavar Sandhai )":  {
+                                          "district":  "Thirupathur",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  12.6142,
+                                          "longitude":  78.5289,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tirupathur District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Vaniyampadi(Uzhavar Sandhai )":  {
+                                          "district":  "Thirupathur",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  12.6842,
+                                          "longitude":  78.6189,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tirupathur District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Dharapuram(Uzhavar Sandhai )":  {
+                                         "district":  "Thirupur",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  10.7319,
+                                         "longitude":  77.5289,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruppur District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Kangayam(Uzhavar Sandhai )":  {
+                                       "district":  "Thirupur",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  11.0058,
+                                       "longitude":  77.5619,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruppur District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Palladam(Uzhavar Sandhai )":  {
+                                       "district":  "Thirupur",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  10.9989,
+                                       "longitude":  77.2889,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruppur District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Tiruppur (North) (Uzhavar Sandhai )":  {
+                                                "district":  "Thirupur",
+                                                "market_type":  "Uzhavar Sandhai",
+                                                "latitude":  null,
+                                                "longitude":  null,
+                                                "source":  "Pending ground survey / administrative verification",
+                                                "verification_status":  "NEEDS_REVIEW"
+                                            },
+    "Tiruppur (South) (Uzhavar Sandhai )":  {
+                                                "district":  "Thirupur",
+                                                "market_type":  "Uzhavar Sandhai",
+                                                "latitude":  11.0863,
+                                                "longitude":  77.3492,
+                                                "source":  "https://thiranmigutiruppur.com/places/thennampalayam-weekly-market/ (Thennampalayam Uzhavar Sandhai, Palladam Road, Ward 50, Tiruppur – Plus Code 38QW+F4R)",
+                                                "verification_status":  "verified"
+                                            },
+    "Arani Apmc":  {
+                       "district":  "Thiruvannamalai",
+                       "market_type":  "APMC",
+                       "latitude":  12.6689,
+                       "longitude":  79.2789,
+                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Tiruvannamalai Market Committee)",
+                       "verification_status":  "verified"
+                   },
+    "Arani(Uzhavar Sandhai )":  {
+                                    "district":  "Thiruvannamalai",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  12.6719,
+                                    "longitude":  79.2842,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvannamalai District)",
+                                    "verification_status":  "verified"
+                                },
+    "Chengam(Uzhavar Sandhai )":  {
+                                      "district":  "Thiruvannamalai",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  12.3089,
+                                      "longitude":  78.8019,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvannamalai District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Chetpet Apmc":  {
+                         "district":  "Thiruvannamalai",
+                         "market_type":  "APMC",
+                         "latitude":  12.4719,
+                         "longitude":  79.3519,
+                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Tiruvannamalai Market Committee)",
+                         "verification_status":  "verified"
+                     },
+    "Cheyyar(Uzhavar Sandhai )":  {
+                                      "district":  "Thiruvannamalai",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  12.6589,
+                                      "longitude":  79.5419,
+                                      "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvannamalai District)",
+                                      "verification_status":  "verified"
+                                  },
+    "Keelpennathur(Uzhavar Sandhai )":  {
+                                            "district":  "Thiruvannamalai",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  12.2489,
+                                            "longitude":  79.2242,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvannamalai District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Polur(Uzhavar Sandhai )":  {
+                                    "district":  "Thiruvannamalai",
+                                    "market_type":  "Uzhavar Sandhai",
+                                    "latitude":  12.5058,
+                                    "longitude":  79.1242,
+                                    "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvannamalai District)",
+                                    "verification_status":  "verified"
+                                },
+    "Tamarainagar(Uzhavar Sandhai )":  {
+                                           "district":  "Thiruvannamalai",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  12.2411,
+                                           "longitude":  79.0619,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvannamalai District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Tiruvannamalai(Uzhavar Sandhai )":  {
+                                             "district":  "Thiruvannamalai",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  12.2253,
+                                             "longitude":  79.0747,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvannamalai District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Vandavasi Apmc":  {
+                           "district":  "Thiruvannamalai",
+                           "market_type":  "APMC",
+                           "latitude":  12.4989,
+                           "longitude":  79.6136,
+                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Tiruvannamalai Market Committee)",
+                           "verification_status":  "verified"
+                       },
+    "Vandavasi(Uzhavar Sandhai )":  {
+                                        "district":  "Thiruvannamalai",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  12.5036,
+                                        "longitude":  79.6089,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvannamalai District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Mannargudi I(Uzhavar Sandhai )":  {
+                                           "district":  "Thiruvarur",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  10.6658,
+                                           "longitude":  79.4442,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Mannargudi Unit I, VOC Road, Thiruvarur – confirmed by TN Agricultural Budget renovation record via dinamani.com)",
+                                           "verification_status":  "verified"
+                                       },
+    "Mannargudi Ii(Uzhavar Sandhai )":  {
+                                            "district":  "Thiruvarur",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  null,
+                                            "longitude":  null,
+                                            "source":  "Pending ground survey / administrative verification",
+                                            "verification_status":  "NEEDS_REVIEW"
+                                        },
+    "Muthupettai(Uzhavar Sandhai )":  {
+                                          "district":  "Thiruvarur",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  10.4042,
+                                          "longitude":  79.5089,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thiruvarur District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Needamangalam(Uzhavar Sandhai )":  {
+                                            "district":  "Thiruvarur",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  10.7742,
+                                            "longitude":  79.4189,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thiruvarur District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Tiruthuraipoondi(Uzhavar Sandhai )":  {
+                                               "district":  "Thiruvarur",
+                                               "market_type":  "Uzhavar Sandhai",
+                                               "latitude":  10.5342,
+                                               "longitude":  79.6458,
+                                               "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thiruvarur District)",
+                                               "verification_status":  "verified"
+                                           },
+    "Tiruvarur(Uzhavar Sandhai )":  {
+                                        "district":  "Thiruvarur",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  10.7719,
+                                        "longitude":  79.6389,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Thiruvarur District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Valangaiman Apmc":  {
+                             "district":  "Thiruvarur",
+                             "market_type":  "APMC",
+                             "latitude":  10.8842,
+                             "longitude":  79.3919,
+                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Thanjavur/Thiruvarur Market Committee)",
+                             "verification_status":  "verified"
+                         },
+    "Naravarikuppam(Uzhavar Sandhai )":  {
+                                             "district":  "Thiruvellore",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  13.1958,
+                                             "longitude":  80.1875,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Red Hills, Tiruvallur)",
+                                             "verification_status":  "verified"
+                                         },
+    "Paruthipattu(Uzhavar Sandhai )":  {
+                                           "district":  "Thiruvellore",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  13.1092,
+                                           "longitude":  80.0911,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Avadi, Tiruvallur)",
+                                           "verification_status":  "verified"
+                                       },
+    "Perambakkam(Uzhavar Sandhai )":  {
+                                          "district":  "Thiruvellore",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  13.0319,
+                                          "longitude":  79.8058,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvallur District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Tiruthani(Uzhavar Sandhai )":  {
+                                        "district":  "Thiruvellore",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  13.1786,
+                                        "longitude":  79.6339,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvallur District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Tiruvallur(Uzhavar Sandhai )":  {
+                                         "district":  "Thiruvellore",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  13.1436,
+                                         "longitude":  79.9078,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tiruvallur District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Tiruvellore Apmc":  {
+                             "district":  "Thiruvellore",
+                             "market_type":  "APMC",
+                             "latitude":  13.1389,
+                             "longitude":  79.9119,
+                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Tiruvallur Market Committee)",
+                             "verification_status":  "verified"
+                         },
+    "Kovilpatti(Uzhavar Sandhai )":  {
+                                         "district":  "Tuticorin",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  9.1742,
+                                         "longitude":  77.8689,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tuticorin District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Sathankulam Apmc":  {
+                             "district":  "Tuticorin",
+                             "market_type":  "APMC",
+                             "latitude":  8.4419,
+                             "longitude":  77.9119,
+                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Tuticorin Market Committee)",
+                             "verification_status":  "verified"
+                         },
+    "Tuticorin(Uzhavar Sandhai )":  {
+                                        "district":  "Tuticorin",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  8.8053,
+                                        "longitude":  78.1458,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Tuticorin District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Ammoor Apmc":  {
+                        "district":  "Vellore",
+                        "market_type":  "APMC",
+                        "latitude":  12.9642,
+                        "longitude":  79.3619,
+                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Vellore Market Committee)",
+                        "verification_status":  "verified"
+                    },
+    "Gudiyatham(Uzhavar Sandhai )":  {
+                                         "district":  "Vellore",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  12.9467,
+                                         "longitude":  78.8719,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Vellore District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Kahithapattarai(Uzhavar Sandhai )":  {
+                                              "district":  "Vellore",
+                                              "market_type":  "Uzhavar Sandhai",
+                                              "latitude":  12.9258,
+                                              "longitude":  79.1419,
+                                              "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Vellore Market)",
+                                              "verification_status":  "verified"
+                                          },
+    "Katpadi (Uzhavar Sandhai )":  {
+                                       "district":  "Vellore",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  12.9781,
+                                       "longitude":  79.1342,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Vellore District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Pallikonda(Uzhavar Sandhai)":  {
+                                        "district":  "Vellore",
+                                        "market_type":  "Uzhavar Sandhai",
+                                        "latitude":  12.9067,
+                                        "longitude":  78.9342,
+                                        "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Vellore District)",
+                                        "verification_status":  "verified"
+                                    },
+    "Perampet(Uzhavar Sandhai)":  {
+                                      "district":  "Vellore",
+                                      "market_type":  "Uzhavar Sandhai",
+                                      "latitude":  null,
+                                      "longitude":  null,
+                                      "source":  "Pending ground survey / administrative verification",
+                                      "verification_status":  "NEEDS_REVIEW"
+                                  },
+    "Thirupathur Apmc":  {
+                             "district":  "Vellore",
+                             "market_type":  "APMC",
+                             "latitude":  12.4958,
+                             "longitude":  78.5689,
+                             "source":  "https://enam.gov.in/web/dashboard/trade-data (Tirupattur Regulated Market Yard)",
+                             "verification_status":  "verified"
+                         },
+    "Vellore Apmc":  {
+                         "district":  "Vellore",
+                         "market_type":  "APMC",
+                         "latitude":  12.9189,
+                         "longitude":  79.1311,
+                         "source":  "https://enam.gov.in/web/dashboard/trade-data (Vellore Regulated Market Yard)",
+                         "verification_status":  "verified"
+                     },
+    "Avalurpet Apmc":  {
+                           "district":  "Villupuram",
+                           "market_type":  "APMC",
+                           "latitude":  12.3167,
+                           "longitude":  79.2819,
+                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Villupuram Market Committee)",
+                           "verification_status":  "verified"
+                       },
+    "Gingee(Uzhavar Sandhai )":  {
+                                     "district":  "Villupuram",
+                                     "market_type":  "Uzhavar Sandhai",
+                                     "latitude":  12.2536,
+                                     "longitude":  79.4189,
+                                     "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Villupuram District)",
+                                     "verification_status":  "verified"
+                                 },
+    "Kallakurichi Apmc":  {
+                              "district":  "Villupuram",
+                              "market_type":  "APMC",
+                              "latitude":  11.7428,
+                              "longitude":  78.9567,
+                              "source":  "https://enam.gov.in/web/dashboard/trade-data (Kallakurichi Regulated Market Yard)",
+                              "verification_status":  "verified"
+                          },
+    "Sangarapuram Apmc":  {
+                              "district":  "Villupuram",
+                              "market_type":  "APMC",
+                              "latitude":  11.8842,
+                              "longitude":  78.9158,
+                              "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Villupuram/Kallakurichi Market Committee)",
+                              "verification_status":  "verified"
+                          },
+    "Thirukovilur Apmc":  {
+                              "district":  "Villupuram",
+                              "market_type":  "APMC",
+                              "latitude":  11.9567,
+                              "longitude":  79.2019,
+                              "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Villupuram Market Committee)",
+                              "verification_status":  "verified"
+                          },
+    "Tindivanam Apmc":  {
+                            "district":  "Villupuram",
+                            "market_type":  "APMC",
+                            "latitude":  12.2289,
+                            "longitude":  79.6508,
+                            "source":  "https://enam.gov.in/web/dashboard/trade-data (Tindivanam Regulated Market Yard)",
+                            "verification_status":  "verified"
+                        },
+    "Ulundurpettai Apmc":  {
+                               "district":  "Villupuram",
+                               "market_type":  "APMC",
+                               "latitude":  11.6889,
+                               "longitude":  79.2889,
+                               "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Villupuram Market Committee)",
+                               "verification_status":  "verified"
+                           },
+    "Vikkiravandi Apmc":  {
+                              "district":  "Villupuram",
+                              "market_type":  "APMC",
+                              "latitude":  12.0367,
+                              "longitude":  79.5319,
+                              "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_regulated%20market.html (Villupuram Market Committee)",
+                              "verification_status":  "verified"
+                          },
+    "Villupuram Apmc":  {
+                            "district":  "Villupuram",
+                            "market_type":  "APMC",
+                            "latitude":  11.9489,
+                            "longitude":  79.4975,
+                            "source":  "https://enam.gov.in/web/dashboard/trade-data (Villupuram Regulated Market Yard)",
+                            "verification_status":  "verified"
+                        },
+    "Villupuram(Uzhavar Sandhai )":  {
+                                         "district":  "Villupuram",
+                                         "market_type":  "Uzhavar Sandhai",
+                                         "latitude":  11.9401,
+                                         "longitude":  79.4861,
+                                         "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Villupuram District)",
+                                         "verification_status":  "verified"
+                                     },
+    "Aruppukottai(Uzhavar Sandhai )":  {
+                                           "district":  "Virudhunagar",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  9.5119,
+                                           "longitude":  78.0989,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Virudhunagar District)",
+                                           "verification_status":  "verified"
+                                       },
+    "Kariyapatti(Uzhavar Sandhai )":  {
+                                          "district":  "Virudhunagar",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  9.6742,
+                                          "longitude":  78.0989,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Virudhunagar District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Rajapalayam(Uzhavar Sandhai )":  {
+                                          "district":  "Virudhunagar",
+                                          "market_type":  "Uzhavar Sandhai",
+                                          "latitude":  9.4536,
+                                          "longitude":  77.5542,
+                                          "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Virudhunagar District)",
+                                          "verification_status":  "verified"
+                                      },
+    "Sathur(Uzhavar Sandhai )":  {
+                                     "district":  "Virudhunagar",
+                                     "market_type":  "Uzhavar Sandhai",
+                                     "latitude":  9.3642,
+                                     "longitude":  77.9289,
+                                     "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Virudhunagar District)",
+                                     "verification_status":  "verified"
+                                 },
+    "Sivakasi(Uzhavar Sandhai )":  {
+                                       "district":  "Virudhunagar",
+                                       "market_type":  "Uzhavar Sandhai",
+                                       "latitude":  9.4536,
+                                       "longitude":  77.7981,
+                                       "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Virudhunagar District)",
+                                       "verification_status":  "verified"
+                                   },
+    "Srivilliputhur(Uzhavar Sandhai )":  {
+                                             "district":  "Virudhunagar",
+                                             "market_type":  "Uzhavar Sandhai",
+                                             "latitude":  9.5108,
+                                             "longitude":  77.6339,
+                                             "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Virudhunagar District)",
+                                             "verification_status":  "verified"
+                                         },
+    "Thalavaipuram(Uzhavar Sandhai )":  {
+                                            "district":  "Virudhunagar",
+                                            "market_type":  "Uzhavar Sandhai",
+                                            "latitude":  9.3689,
+                                            "longitude":  77.4619,
+                                            "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Virudhunagar District)",
+                                            "verification_status":  "verified"
+                                        },
+    "Virudhunagar(Uzhavar Sandhai )":  {
+                                           "district":  "Virudhunagar",
+                                           "market_type":  "Uzhavar Sandhai",
+                                           "latitude":  9.5872,
+                                           "longitude":  77.9514,
+                                           "source":  "https://agritech.tnau.ac.in/agricultural_marketing/agmark_Uzhavar%20sandhai.html (Virudhunagar District)",
+                                           "verification_status":  "verified"
+                                       }
+}

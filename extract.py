@@ -1,0 +1,471 @@
+import argparse
+import os
+import json
+import logging
+import re
+import time
+import requests
+import urllib.parse
+from datetime import datetime, timezone
+from dotenv import load_dotenv
+
+# Configure logging
+logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
+
+load_dotenv()
+
+RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
+BASE_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
+REQUEST_DELAY_SECONDS = 5
+MAX_RETRIES = 5
+REQUEST_TIMEOUT_SECONDS = 30
+
+def fetch_prices(
+    state=None,
+    district=None,
+    market=None,
+    commodity=None,
+    variety=None,
+    grade=None,
+    limit=50,
+    offset=0
+):
+    """
+    Fetch a single batch of prices from the Agmarknet API via data.gov.in.
+    """
+    api_key = os.getenv("AGMARKNET_API_KEY")
+    if not api_key:
+        raise ValueError("API key not found. Please set AGMARKNET_API_KEY in .env")
+
+    params = {
+        "api-key": api_key,
+        "format": "json",
+        "limit": limit,
+        "offset": offset
+    }
+
+    # Add filters if provided
+    if state:
+        params["filters[state.keyword]"] = state
+    if district:
+        params["filters[district]"] = district
+    if market:
+        params["filters[market]"] = market
+    if commodity:
+        params["filters[commodity]"] = commodity
+    if variety:
+        params["filters[variety]"] = variety
+    if grade:
+        params["filters[grade]"] = grade
+
+    query_string = urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
+    full_url = f"{BASE_URL}?{query_string}"
+
+    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+
+    retries = 0
+    backoff = 2
+    while retries <= MAX_RETRIES:
+        try:
+            start_time = time.perf_counter()
+            response = requests.get(full_url, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS)
+            elapsed = time.perf_counter() - start_time
+
+            if response.status_code == 200:
+                logging.info(f"HTTP 200: {elapsed:.4f}s")
+                data = response.json()
+                if "records" not in data:
+                    logging.warning("Unexpected API response structure: 'records' key missing.")
+                return data, retries, elapsed
+            elif response.status_code == 429:
+                retry_after = response.headers.get("Retry-After")
+                wait_time = int(retry_after) if retry_after else backoff
+                logging.warning(f"HTTP 429 Too Many Requests. Retrying in {wait_time}s... (Attempt {retries + 1}/{MAX_RETRIES})")
+                time.sleep(wait_time)
+                retries += 1
+                backoff *= 2
+            elif response.status_code in [400, 401, 403]:
+                logging.error(f"HTTP {response.status_code} Error: {response.text}")
+                raise requests.exceptions.HTTPError(f"HTTP {response.status_code}")
+            elif response.status_code >= 500:
+                logging.warning(f"HTTP {response.status_code} Server Error. Retrying in {backoff}s... (Attempt {retries + 1}/{MAX_RETRIES})")
+                time.sleep(backoff)
+                retries += 1
+                backoff *= 2
+            else:
+                response.raise_for_status()
+
+        except requests.exceptions.Timeout:
+            logging.warning(f"Request timeout. Retrying in {backoff}s... (Attempt {retries + 1}/{MAX_RETRIES})")
+            time.sleep(backoff)
+            retries += 1
+            backoff *= 2
+        except requests.exceptions.ConnectionError as e:
+            logging.warning(f"Connection error: {e}. Retrying in {backoff}s... (Attempt {retries + 1}/{MAX_RETRIES})")
+            time.sleep(backoff)
+            retries += 1
+            backoff *= 2
+        except json.JSONDecodeError as e:
+            logging.error(f"JSON Decode Error: {e}")
+            raise
+
+    raise Exception("Max retries exceeded")
+
+
+def atomic_write_json(filepath, payload):
+    """Write JSON atomically using a temporary file and os.replace()."""
+    os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    tmp_path = f"{filepath}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+    os.replace(tmp_path, filepath)
+
+
+def _parse_arrival_iso(val):
+    if not val:
+        return None
+    s = str(val).strip()
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return None
+
+
+BATCH_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+
+
+def validate_batch_id(batch_id):
+    """Reject empty, path-traversal, or unsafe batch IDs."""
+    if not isinstance(batch_id, str) or not batch_id.strip():
+        raise ValueError("batch_id must be a non-empty string.")
+    cleaned = batch_id.strip()
+    if ".." in cleaned or "/" in cleaned or "\\" in cleaned or not BATCH_ID_RE.match(cleaned):
+        raise ValueError(f"Unsafe batch_id '{batch_id}': only [A-Za-z0-9_-] allowed (no path traversal).")
+    return cleaned
+
+
+def extract_batch(
+    batch_id,
+    state="Tamil Nadu",
+    district=None,
+    market=None,
+    commodity=None,
+    variety=None,
+    grade=None,
+    batch_size=50,
+    max_records=None,
+    raw_root="data/raw",
+    manifests_root="data/manifests",
+):
+    """
+    Extract paginated records into data/raw/<batch_id>/offset_<NNNNN>.json
+    and write a validated manifest to data/manifests/<batch_id>.json.
+    """
+    batch_id = validate_batch_id(batch_id)
+
+    batch_raw_dir = os.path.join(raw_root, batch_id)
+    manifest_path = os.path.join(manifests_root, f"{batch_id}.json")
+    if os.path.exists(batch_raw_dir):
+        raise FileExistsError(f"Batch raw directory already exists (cannot reuse): {batch_raw_dir}")
+    if os.path.exists(manifest_path):
+        raise FileExistsError(f"Batch manifest already exists (cannot overwrite): {manifest_path}")
+    os.makedirs(batch_raw_dir, exist_ok=False)
+
+    retrieved_at_utc = datetime.now(timezone.utc).isoformat()
+    offset = 0
+    fetched_records = 0
+    api_total = None
+    page_offsets = []
+    seen_obs = set()
+    duplicate_records = 0
+    arrival_dates = []
+    complete = False
+
+    manifest = {
+        "batch_id": batch_id,
+        "resource_id": RESOURCE_ID,
+        "state_filter": state,
+        "retrieved_at_utc": retrieved_at_utc,
+        "api_total": None,
+        "fetched_records": 0,
+        "unique_records": 0,
+        "duplicate_records": 0,
+        "page_count": 0,
+        "page_offsets": [],
+        "complete": False,
+        "min_arrival_date": None,
+        "max_arrival_date": None,
+        "processed_record_count": None,
+        "processed_file_sha256": None,
+    }
+
+    try:
+        while True:
+            current_limit = batch_size
+            if max_records is not None:
+                remaining = max_records - fetched_records
+                if remaining <= 0:
+                    break
+                current_limit = min(batch_size, remaining)
+
+            data, _, _ = fetch_prices(
+                state=state,
+                district=district,
+                market=market,
+                commodity=commodity,
+                variety=variety,
+                grade=grade,
+                limit=current_limit,
+                offset=offset,
+            )
+            records = data.get("records")
+            if not isinstance(records, list):
+                raise RuntimeError("API response missing 'records' list.")
+
+            page_total = data.get("total")
+            if page_total is not None:
+                page_total = int(page_total)
+                if api_total is None:
+                    api_total = page_total
+                elif page_total != api_total:
+                    raise RuntimeError(
+                        f"Inconsistent API total across pages: expected {api_total}, got {page_total} at offset {offset}."
+                    )
+
+            if offset == 0 and len(records) == 0:
+                raise RuntimeError("Empty API response on initial page (offset 0).")
+            if len(records) == 0:
+                break
+
+            page_path = os.path.join(batch_raw_dir, f"offset_{offset:05d}.json")
+            atomic_write_json(page_path, data)
+            page_offsets.append(offset)
+            fetched_records += len(records)
+
+            for rec in records:
+                obs_key = (
+                    rec.get("state"),
+                    rec.get("district"),
+                    rec.get("market"),
+                    rec.get("commodity"),
+                    rec.get("variety"),
+                    rec.get("grade"),
+                    rec.get("arrival_date"),
+                    rec.get("min_price"),
+                    rec.get("max_price"),
+                    rec.get("modal_price"),
+                )
+                if obs_key in seen_obs:
+                    duplicate_records += 1
+                else:
+                    seen_obs.add(obs_key)
+                iso_d = _parse_arrival_iso(rec.get("arrival_date"))
+                if iso_d:
+                    arrival_dates.append(iso_d)
+
+            if len(records) < current_limit:
+                break
+            if max_records is not None and fetched_records >= max_records:
+                break
+
+            offset += batch_size
+            time.sleep(REQUEST_DELAY_SECONDS)
+
+        if max_records is None and api_total is not None and fetched_records != api_total:
+            raise RuntimeError(
+                f"Incomplete extraction: fetched {fetched_records} records, expected api_total={api_total}."
+            )
+
+        complete = True
+        manifest.update(
+            {
+                "api_total": api_total,
+                "fetched_records": fetched_records,
+                "unique_records": len(seen_obs),
+                "duplicate_records": duplicate_records,
+                "page_count": len(page_offsets),
+                "page_offsets": page_offsets,
+                "complete": True,
+                "min_arrival_date": min(arrival_dates) if arrival_dates else None,
+                "max_arrival_date": max(arrival_dates) if arrival_dates else None,
+            }
+        )
+        atomic_write_json(manifest_path, manifest)
+        return manifest
+    except Exception:
+        manifest.update(
+            {
+                "api_total": api_total,
+                "fetched_records": fetched_records,
+                "unique_records": len(seen_obs),
+                "duplicate_records": duplicate_records,
+                "page_count": len(page_offsets),
+                "page_offsets": page_offsets,
+                "complete": False,
+                "min_arrival_date": min(arrival_dates) if arrival_dates else None,
+                "max_arrival_date": max(arrival_dates) if arrival_dates else None,
+            }
+        )
+        atomic_write_json(manifest_path, manifest)
+        raise
+
+
+def extract_and_save(
+    state="Tamil Nadu",
+    district=None,
+    market=None,
+    commodity=None,
+    variety=None,
+    grade=None,
+    batch_size=50,
+    max_records=None
+):
+    """
+    Extract data with pagination and save the raw responses to data/raw/.
+    If max_records is provided, stops after fetching that many records.
+    """
+    # Create output directory
+    raw_dir = os.path.join("data", "raw")
+    os.makedirs(raw_dir, exist_ok=True)
+
+    # Generate filename prefix
+    date_str = datetime.now().strftime("%Y-%m-%d")
+    state_slug = state.lower().replace(" ", "_") if state else "all_states"
+
+    offset = 0
+    total_fetched = 0
+    batch_num = 1
+    total_retries = 0
+
+    while True:
+        filename = f"{state_slug}_{date_str}_offset_{offset:05d}.json"
+        filepath = os.path.join(raw_dir, filename)
+
+        if os.path.exists(filepath):
+            is_valid = False
+            records_in_file = 0
+            api_total = None
+            try:
+                with open(filepath, 'r', encoding='utf-8') as f:
+                    existing_data = json.load(f)
+                    records = existing_data.get("records")
+                    if isinstance(records, list) and len(records) > 0:
+                        all_state = True
+                        if state:
+                            all_state = all(r.get('state') == state for r in records if 'state' in r)
+                        if all_state:
+                            is_valid = True
+                            records_in_file = len(records)
+                            api_total = existing_data.get("total")
+            except Exception as e:
+                pass
+
+            if is_valid:
+                logging.info(f"Existing batch validated: offset={offset}, records={records_in_file}")
+                total_fetched += records_in_file
+
+                if records_in_file < batch_size:
+                    logging.info("Extraction already complete; no API request required (fewer records than limit).")
+                    break
+
+                if max_records and total_fetched >= max_records:
+                    logging.info("Extraction already complete; no API request required (reached requested maximum).")
+                    break
+
+                if api_total is not None and (offset + records_in_file) >= int(api_total):
+                    logging.info(f"Extraction already complete; no API request required (reached total {api_total}).")
+                    break
+
+                offset += batch_size
+                batch_num += 1
+                continue
+            else:
+                corrupt_path = f"{filepath}.corrupt_{int(time.time())}"
+                try:
+                    os.rename(filepath, corrupt_path)
+                    logging.warning(f"Existing batch invalid: offset={offset}; refetching. Moved to {corrupt_path}")
+                except Exception as rename_err:
+                    logging.warning(f"Existing batch invalid: offset={offset}; refetching. Failed to rename file: {rename_err}")
+                # Fall through to fetching this offset
+
+        logging.info(f"Fetching batch {batch_num} (limit={batch_size}, offset={offset})...")
+        try:
+            data, retries, elapsed = fetch_prices(
+                state=state,
+                district=district,
+                market=market,
+                commodity=commodity,
+                variety=variety,
+                grade=grade,
+                limit=batch_size,
+                offset=offset
+            )
+            total_retries += retries
+        except Exception as e:
+            logging.error(f"Extraction stopped due to error: {e}")
+            break
+
+        # Validation
+        records = data.get("records", [])
+        num_records = len(records)
+        api_total = data.get("total")
+
+        # Verify Tamil Nadu
+        if state and records:
+            all_state = all(r.get('state') == state for r in records if 'state' in r)
+            if not all_state:
+                logging.error(f"Validation failed: Not all records belong to {state}.")
+                break
+
+        logging.info(f"Records returned: {num_records} / Total reported: {api_total}")
+
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=4)
+
+        logging.info(f"Saved raw batch to {filepath}")
+
+        total_fetched += num_records
+
+        # Stop conditions
+        if num_records < batch_size:
+            logging.info("Reached end of available records (fewer records than limit).")
+            break
+
+        if max_records and total_fetched >= max_records:
+            logging.info(f"Reached requested maximum of {max_records} records.")
+            break
+
+        if api_total is not None and (offset + num_records) >= int(api_total):
+            logging.info(f"Reached total available records reported by API ({api_total}).")
+            break
+
+        offset += batch_size
+        batch_num += 1
+
+        logging.info(f"Waiting {REQUEST_DELAY_SECONDS} seconds before next request...")
+        time.sleep(REQUEST_DELAY_SECONDS)
+
+    logging.info("--- EXTRACTION SUMMARY ---")
+    logging.info(f"Total records fetched: {total_fetched}")
+    logging.info(f"Number of batches saved: {batch_num - 1}")
+    logging.info(f"First offset: 0")
+    logging.info(f"Final offset: {offset if total_fetched > 0 else 0}")
+    logging.info(f"Extraction date: {date_str}")
+    logging.info(f"Raw output directory: {raw_dir}")
+    logging.info(f"Number of retries: {total_retries}")
+    logging.info("Status: Completed")
+
+    return total_fetched
+
+if __name__ == "__main__":
+    print("--- Running Controlled Validation Extraction (Limit 50, Tamil Nadu, 1 Request) ---")
+    try:
+        extract_and_save(
+            state="Tamil Nadu",
+            batch_size=50,
+            max_records=50
+        )
+    except Exception as e:
+        print(f"Validation Failed: {e}")

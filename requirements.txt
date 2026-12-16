@@ -1,0 +1,6 @@
+requests==2.32.3
+python-dotenv==1.0.1
+psycopg[binary]==3.3.4
+pandas==2.3.3
+numpy==2.3.5
+certifi==2026.6.17
