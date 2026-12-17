@@ -23,3 +23,14 @@ data/processed/
 data/manifests/
 data/processed_prices.csv
 data/enriched_prices.csv
+
+# Local diagnostic & ad-hoc benchmark scripts
+/diag.py
+/diagnostic_req.py
+/run_full_test.py
+/run_tests.py
+/scratch.py
+/test_timeout.py
+/test_two_pages.py
+/test_variety_api.py
+/tools/
