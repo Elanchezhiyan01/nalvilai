@@ -145,11 +145,11 @@ def validate_data(df, stats):
         logging.info(f"Min arrival_date: {df['arrival_date'].min()}")
         logging.info(f"Max arrival_date: {df['arrival_date'].max()}")
 
-def save_processed_data(df, output_path="data/processed_prices.csv"):
+def save_processed_data(df, output_path="data/processed_prices.csv", allow_empty=False):
     """
     Save the cleaned DataFrame to CSV atomically.
     """
-    if df.empty:
+    if df.empty and not allow_empty:
         logging.warning("DataFrame is empty. Nothing to save.")
         return None
 
@@ -297,7 +297,7 @@ def transform_batch(input_dir, output_csv, manifest_path=None, mapping_path=None
     q_unique_count = len(df_quarantine.drop(columns=["quarantine_reason"]).drop_duplicates()) if q_count > 0 else 0
     q_reason_counts = df_quarantine["quarantine_reason"].value_counts().to_dict() if q_count > 0 else {}
     if quarantine_csv:
-        save_processed_data(df_quarantine, output_path=quarantine_csv)
+        save_processed_data(df_quarantine, output_path=quarantine_csv, allow_empty=True)
         quarantine_sha256 = compute_file_sha256(quarantine_csv)
 
     if manifest_path and manifest is not None:

@@ -73,11 +73,95 @@ def test_transform_batch_mapping_quarantine_and_manifest(tmp_path):
     assert df_out.loc[0, "target_district"] == "Chengalpattu"
     assert df_out.loc[0, "target_market_id"] == 101
 
+    df_q = pd.read_csv(q_csv)
+    expected_q_headers = [
+        "state", "district", "market", "commodity", "variety", "grade",
+        "arrival_date", "min_price", "max_price", "modal_price",
+        "batch_id", "quarantine_reason",
+    ]
+    assert list(df_q.columns) == expected_q_headers
+    assert len(df_q) == 4
+
     with open(manifest_path, "r", encoding="utf-8") as f:
         m = json.load(f)
     assert m["transformation_complete"] is True
     assert m["processed_file_sha256"] == compute_file_sha256(str(out_csv))
     assert m["quarantine_file_sha256"] == compute_file_sha256(str(q_csv))
+
+
+def test_transform_batch_zero_quarantine_writes_headers_and_checksum(tmp_path):
+    import pandas as pd
+
+    records = [
+        # All records map cleanly; includes an exact duplicate pair
+        {"state": "Tamil Nadu", "district": "Chengalpet", "market": "Pallavaram(Uzhavar Sandhai )", "commodity": "Tomato", "variety": "Local", "grade": "FAQ", "arrival_date": "10/12/2026", "min_price": "100", "max_price": "200", "modal_price": "150"},
+        {"state": "Tamil Nadu", "district": "Chengalpet", "market": "Pallavaram(Uzhavar Sandhai )", "commodity": "Tomato", "variety": "Local", "grade": "FAQ", "arrival_date": "10/12/2026", "min_price": "100", "max_price": "200", "modal_price": "150"},
+        {"state": "Tamil Nadu", "district": "Chengalpet", "market": "Pallavaram(Uzhavar Sandhai )", "commodity": "Onion", "variety": "Local", "grade": "FAQ", "arrival_date": "10/12/2026", "min_price": "200", "max_price": "300", "modal_price": "250"},
+    ]
+    raw_dir, manifest_path, mapping_path = _write_batch(tmp_path, "batch_zero_q", records)
+    out_csv = tmp_path / "processed" / "batch_zero_q.csv"
+    q_csv = tmp_path / "quarantine" / "batch_zero_q_unresolved.csv"
+
+    res = transform_batch(
+        str(raw_dir),
+        str(out_csv),
+        manifest_path=str(manifest_path),
+        mapping_path=str(mapping_path),
+        quarantine_csv=str(q_csv),
+    )
+
+    assert res["processed_input_record_count"] == 3
+    assert res["processed_record_count"] == 2
+    assert res["processed_duplicates_removed"] == 1
+    assert res["quarantine_record_count"] == 0
+    assert res["quarantine_unique_record_count"] == 0
+    assert res["quarantine_reason_counts"] == {}
+    assert q_csv.is_file()
+
+    expected_q_headers = [
+        "state", "district", "market", "commodity", "variety", "grade",
+        "arrival_date", "min_price", "max_price", "modal_price",
+        "batch_id", "quarantine_reason",
+    ]
+    df_q = pd.read_csv(q_csv)
+    assert list(df_q.columns) == expected_q_headers
+    assert len(df_q) == 0
+
+    expected_q_sha = compute_file_sha256(str(q_csv))
+    assert res["quarantine_file_sha256"] == expected_q_sha
+
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        m = json.load(f)
+    assert m["transformation_complete"] is True
+    assert m["processed_input_record_count"] == 3
+    assert m["processed_record_count"] == 2
+    assert m["processed_duplicates_removed"] == 1
+    assert m["processed_file_sha256"] == compute_file_sha256(str(out_csv))
+    assert m["quarantine_record_count"] == 0
+    assert m["quarantine_unique_record_count"] == 0
+    assert m["quarantine_reason_counts"] == {}
+    assert m["quarantine_file_sha256"] == expected_q_sha
+    assert m["quarantine_file_path"] == str(q_csv).replace("\\", "/")
+
+    # Existing overwrite prevention must also protect an empty quarantine CSV
+    with pytest.raises(FileExistsError):
+        transform_batch(
+            str(raw_dir),
+            str(tmp_path / "processed" / "batch_zero_q_retry.csv"),
+            manifest_path=str(manifest_path),
+            mapping_path=str(mapping_path),
+            quarantine_csv=str(q_csv),
+        )
+
+
+def test_save_processed_data_default_skips_empty(tmp_path):
+    import pandas as pd
+    from transform import save_processed_data
+
+    empty_df = pd.DataFrame(columns=["state", "district"])
+    target = tmp_path / "empty.csv"
+    assert save_processed_data(empty_df, str(target)) is None
+    assert not target.exists()
 
 
 def test_normalization_collision_gate_stops(tmp_path):

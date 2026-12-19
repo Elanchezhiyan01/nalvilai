@@ -1,0 +1,579 @@
+name: Crop Pipeline ETL and Public JSON Export
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_id:
+        description: "New unique batch ID ([A-Za-z0-9_-], e.g. tamil_nadu_20261220_refresh_01). Completed batches are blocked."
+        required: true
+        type: string
+      state:
+        description: "State filter passed to extract.extract_batch"
+        required: false
+        type: string
+        default: "Tamil Nadu"
+      load_mode:
+        description: "Loader mode (defaults to dry-run; production commit also requires confirmation text and environment approval)"
+        required: true
+        type: choice
+        default: "dry-run"
+        options:
+          - dry-run
+          - commit
+      confirm_production_commit:
+        description: "Type COMMIT_PRODUCTION to authorize production load and public JSON export when load_mode=commit"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crop-pipeline-etl
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.13"
+  APPROVED_MAPPING_PATH: "data/mappings/tamil_nadu_20261209_refresh_01_scenario_a_v2.json"
+
+jobs:
+  validate-and-test:
+    name: Validate Inputs & Run CI-Safe Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Verify no .env file exists in runner workspace
+        run: |
+          if [ -e ".env" ]; then
+            echo "SECURITY ABORT: Unexpected .env file present in repository checkout." >&2
+            exit 1
+          fi
+
+      - name: Validate workflow inputs and approved mapping file
+        env:
+          INPUT_BATCH_ID: ${{ inputs.batch_id }}
+          INPUT_STATE: ${{ inputs.state }}
+          INPUT_LOAD_MODE: ${{ inputs.load_mode }}
+          INPUT_CONFIRM: ${{ inputs.confirm_production_commit }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import extract
+
+          raw_batch_id = os.environ.get("INPUT_BATCH_ID", "")
+          batch_id = extract.validate_batch_id(raw_batch_id)
+
+          blocked_batches = {
+              "tamil_nadu_20260910_baseline",
+              "tamil_nadu_20261209_refresh_01",
+              "tamil_nadu_20261209_refresh_01_scenario_a_v2",
+          }
+          if batch_id.lower() in blocked_batches or "20261209" in batch_id.lower():
+              raise SystemExit(
+                  f"ABORT: Refusing to rerun or reload completed batch '{batch_id}'."
+              )
+
+          state_filter = (os.environ.get("INPUT_STATE") or "").strip()
+          if not state_filter:
+              raise SystemExit("ABORT: 'state' input must not be empty.")
+
+          load_mode = (os.environ.get("INPUT_LOAD_MODE") or "").strip()
+          confirm = (os.environ.get("INPUT_CONFIRM") or "").strip()
+          if load_mode not in ("dry-run", "commit"):
+              raise SystemExit(f"ABORT: Invalid load_mode '{load_mode}'.")
+          if load_mode == "commit" and confirm != "COMMIT_PRODUCTION":
+              raise SystemExit(
+                  "ABORT: load_mode=commit requires confirm_production_commit='COMMIT_PRODUCTION'."
+              )
+
+          mapping_path = os.environ["APPROVED_MAPPING_PATH"]
+          if not os.path.isfile(mapping_path):
+              raise SystemExit(f"ABORT: Approved mapping file missing: {mapping_path}")
+          with open(mapping_path, "r", encoding="utf-8") as f:
+              mapping_doc = json.load(f)
+          if mapping_doc.get("scenario") != "SCENARIO_A":
+              raise SystemExit("ABORT: Mapping scenario is not SCENARIO_A.")
+          if not isinstance(mapping_doc.get("mappings"), list) or not mapping_doc["mappings"]:
+              raise SystemExit("ABORT: Mapping file contains no approved mappings.")
+
+          print(
+              f"Validated inputs: batch_id={batch_id} state={state_filter} "
+              f"load_mode={load_mode} mapping_version={mapping_doc.get('mapping_version')} "
+              f"accepted_mappings={len(mapping_doc['mappings'])}"
+          )
+          PY
+
+      - name: Run CI-safe exporter, loader, and transform tests
+        run: |
+          pytest test_export_public_json.py test_load_8g15.py test_transform_8g13.py test_transform_8g18.py -v
+
+  extract-and-transform:
+    name: Extract, Transform & Validate Batch
+    needs: validate-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Extract AGMARKNET batch
+        env:
+          AGMARKNET_API_KEY: ${{ secrets.AGMARKNET_API_KEY }}
+          BATCH_ID: ${{ inputs.batch_id }}
+          STATE_FILTER: ${{ inputs.state }}
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          import extract
+
+          if os.path.exists(".env"):
+              raise SystemExit("SECURITY ABORT: .env files are forbidden in GitHub Actions.")
+
+          api_key = os.environ.get("AGMARKNET_API_KEY") or ""
+          if not api_key.strip():
+              raise SystemExit("ABORT: AGMARKNET_API_KEY secret is not configured.")
+
+          batch_id = extract.validate_batch_id(os.environ["BATCH_ID"])
+          state_filter = os.environ["STATE_FILTER"].strip()
+
+          try:
+              manifest = extract.extract_batch(
+                  batch_id=batch_id,
+                  state=state_filter,
+                  batch_size=50,
+                  max_records=None,
+                  raw_root="data/raw",
+                  manifests_root="data/manifests",
+              )
+          except Exception as exc:
+              safe_msg = str(exc).replace(api_key, "<REDACTED>")
+              print(f"ERROR: Extraction failed ({type(exc).__name__}): {safe_msg}", file=sys.stderr)
+              sys.exit(1)
+
+          if manifest.get("complete") is not True:
+              raise SystemExit("ABORT: Extraction manifest is not marked complete=True.")
+          fetched = manifest.get("fetched_records")
+          api_total = manifest.get("api_total")
+          if not fetched or fetched <= 0:
+              raise SystemExit("ABORT: Extraction returned zero records.")
+          if api_total is None or fetched != api_total:
+              raise SystemExit(
+                  f"ABORT: Incomplete extraction (fetched_records={fetched}, api_total={api_total})."
+              )
+
+          print(
+              f"Extraction complete: batch_id={batch_id} fetched={fetched} "
+              f"api_total={api_total} unique={manifest.get('unique_records')} "
+              f"duplicates={manifest.get('duplicate_records')} "
+              f"min_date={manifest.get('min_arrival_date')} max_date={manifest.get('max_arrival_date')}"
+          )
+          PY
+
+      - name: Transform batch with approved Scenario A V2 mapping
+        env:
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: |
+          python transform.py \
+            --input-dir "data/raw/${BATCH_ID}" \
+            --output-csv "data/processed/${BATCH_ID}.csv" \
+            --manifest "data/manifests/${BATCH_ID}.json" \
+            --mapping "${APPROVED_MAPPING_PATH}" \
+            --quarantine-csv "data/quarantine/${BATCH_ID}_unresolved.csv"
+
+      - name: Validate manifest, processed CSV, and quarantine accounting
+        env:
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: |
+          python - <<'PY'
+          import csv
+          import hashlib
+          import json
+          import os
+
+          batch_id = os.environ["BATCH_ID"].strip()
+          manifest_path = os.path.join("data", "manifests", f"{batch_id}.json")
+          processed_path = os.path.join("data", "processed", f"{batch_id}.csv")
+          quarantine_path = os.path.join("data", "quarantine", f"{batch_id}_unresolved.csv")
+
+          def sha256_file(path):
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(65536), b""):
+                      h.update(chunk)
+              return h.hexdigest()
+
+          def count_csv_rows(path):
+              with open(path, "r", encoding="utf-8", newline="") as f:
+                  return sum(1 for _ in csv.DictReader(f))
+
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              manifest = json.load(f)
+
+          if manifest.get("batch_id") != batch_id:
+              raise SystemExit("ABORT: Manifest batch_id mismatch.")
+          if manifest.get("complete") is not True:
+              raise SystemExit("ABORT: Manifest complete != True.")
+          if manifest.get("transformation_complete") is not True:
+              raise SystemExit("ABORT: Manifest transformation_complete != True.")
+
+          fetched = manifest.get("fetched_records")
+          api_total = manifest.get("api_total")
+          if api_total is None or fetched != api_total:
+              raise SystemExit(
+                  f"ABORT: fetched_records ({fetched}) != api_total ({api_total})."
+              )
+
+          proc_input = manifest.get("processed_input_record_count")
+          proc_count = manifest.get("processed_record_count")
+          quar_count = manifest.get("quarantine_record_count")
+          if None in (proc_input, proc_count, quar_count):
+              raise SystemExit("ABORT: Missing required reconciliation counts in manifest.")
+          if proc_count <= 0:
+              raise SystemExit("ABORT: Processed record count must be > 0.")
+          if proc_input + quar_count != fetched:
+              raise SystemExit(
+                  f"ABORT: Reconciliation mismatch: processed_input ({proc_input}) + "
+                  f"quarantine ({quar_count}) != fetched ({fetched})."
+              )
+
+          if not os.path.isfile(processed_path):
+              raise SystemExit(f"ABORT: Processed CSV missing: {processed_path}")
+          if count_csv_rows(processed_path) != proc_count:
+              raise SystemExit("ABORT: Processed CSV row count does not match manifest.")
+          actual_proc_sha = sha256_file(processed_path)
+          if actual_proc_sha != manifest.get("processed_file_sha256"):
+              raise SystemExit("ABORT: Processed CSV SHA-256 mismatch.")
+
+          if quar_count > 0:
+              if not os.path.isfile(quarantine_path):
+                  raise SystemExit(f"ABORT: Quarantine CSV missing: {quarantine_path}")
+              if count_csv_rows(quarantine_path) != quar_count:
+                  raise SystemExit("ABORT: Quarantine CSV row count does not match manifest.")
+              if sha256_file(quarantine_path) != manifest.get("quarantine_file_sha256"):
+                  raise SystemExit("ABORT: Quarantine CSV SHA-256 mismatch.")
+
+          min_date = manifest.get("min_arrival_date")
+          max_date = manifest.get("max_arrival_date")
+          if min_date == "2026-12-09" and max_date == "2026-12-09":
+              print(
+                  "WARNING: Extracted records are exclusively from the already-completed "
+                  "2026-12-09 arrival date. Production commit job will block this batch."
+              )
+
+          if os.path.exists(".env"):
+              raise SystemExit("SECURITY ABORT: .env file detected after transform.")
+
+          print(
+              f"Validation passed: batch_id={batch_id} fetched={fetched} "
+              f"processed_input={proc_input} processed={proc_count} "
+              f"quarantined={quar_count} dates={min_date}..{max_date} "
+              f"processed_sha256={actual_proc_sha} "
+              f"quarantine_reasons={json.dumps(manifest.get('quarantine_reason_counts', {}), sort_keys=True)}"
+          )
+          PY
+
+      - name: Upload validated batch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch-validated-${{ inputs.batch_id }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            data/manifests/${{ inputs.batch_id }}.json
+            data/processed/${{ inputs.batch_id }}.csv
+            data/quarantine/${{ inputs.batch_id }}_unresolved.csv
+
+  load-dry-run:
+    name: Load Dry-Run (Rollback Guaranteed)
+    needs: extract-and-transform
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download validated batch artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: batch-validated-${{ inputs.batch_id }}
+          path: data
+
+      - name: Verify downloaded batch files
+        env:
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: |
+          if [ ! -f "data/manifests/${BATCH_ID}.json" ] || [ ! -f "data/processed/${BATCH_ID}.csv" ]; then
+            echo "ABORT: Expected downloaded manifest and processed CSV under data/." >&2
+            exit 1
+          fi
+
+      - name: Run loader in dry-run mode (no --commit)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: |
+          if [ -e ".env" ]; then
+            echo "SECURITY ABORT: .env files are forbidden in GitHub Actions." >&2
+            exit 1
+          fi
+          if [ -z "${DATABASE_URL}" ]; then
+            echo "ABORT: DATABASE_URL secret (crop_pipeline_app) is not configured." >&2
+            exit 1
+          fi
+          python load.py \
+            --csv "data/processed/${BATCH_ID}.csv" \
+            --batch-id "${BATCH_ID}" \
+            --manifest "data/manifests/${BATCH_ID}.json"
+
+  load-production:
+    name: Production Database Load (Manual Approval Required)
+    needs:
+      - validate-and-test
+      - extract-and-transform
+      - load-dry-run
+    if: inputs.load_mode == 'commit' && inputs.confirm_production_commit == 'COMMIT_PRODUCTION'
+    environment: production-load
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download validated batch artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: batch-validated-${{ inputs.batch_id }}
+          path: data
+
+      - name: Verify downloaded batch files
+        env:
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: |
+          if [ ! -f "data/manifests/${BATCH_ID}.json" ] || [ ! -f "data/processed/${BATCH_ID}.csv" ]; then
+            echo "ABORT: Expected downloaded manifest and processed CSV under data/." >&2
+            exit 1
+          fi
+
+      - name: Guard against reloading completed December 9, 2026 batch
+        env:
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          batch_id = os.environ["BATCH_ID"].strip()
+          manifest_path = os.path.join("data", "manifests", f"{batch_id}.json")
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              manifest = json.load(f)
+
+          if manifest.get("batch_id") != batch_id:
+              raise SystemExit("ABORT: Manifest batch_id mismatch.")
+          if manifest.get("complete") is not True or manifest.get("transformation_complete") is not True:
+              raise SystemExit("ABORT: Manifest is not complete and transformed.")
+          if manifest.get("min_arrival_date") == "2026-12-09" and manifest.get("max_arrival_date") == "2026-12-09":
+              raise SystemExit(
+                  "ABORT: Refusing to commit data exclusively from the already-completed 2026-12-09 batch."
+              )
+          print(
+              f"Pre-commit guard passed: batch_id={batch_id} "
+              f"dates={manifest.get('min_arrival_date')}..{manifest.get('max_arrival_date')} "
+              f"processed_record_count={manifest.get('processed_record_count')}"
+          )
+          PY
+
+      - name: Commit validated batch to production PostgreSQL
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: |
+          if [ -e ".env" ]; then
+            echo "SECURITY ABORT: .env files are forbidden in GitHub Actions." >&2
+            exit 1
+          fi
+          if [ -z "${DATABASE_URL}" ]; then
+            echo "ABORT: DATABASE_URL secret (crop_pipeline_app) is not configured." >&2
+            exit 1
+          fi
+          python load.py \
+            --csv "data/processed/${BATCH_ID}.csv" \
+            --batch-id "${BATCH_ID}" \
+            --manifest "data/manifests/${BATCH_ID}.json" \
+            --commit
+
+  export-public-json:
+    name: Export & Validate Public JSON Snapshot
+    needs:
+      - validate-and-test
+      - extract-and-transform
+      - load-dry-run
+      - load-production
+    if: |
+      always() &&
+      !cancelled() &&
+      needs.validate-and-test.result == 'success' &&
+      needs.extract-and-transform.result == 'success' &&
+      needs.load-dry-run.result == 'success' &&
+      (
+        (inputs.load_mode == 'dry-run' && needs.load-production.result == 'skipped') ||
+        (inputs.load_mode == 'commit' && inputs.confirm_production_commit == 'COMMIT_PRODUCTION' && needs.load-production.result == 'success')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Export public JSON snapshot (read-only crop_public_exporter)
+        env:
+          EXPORT_DATABASE_URL: ${{ secrets.EXPORT_DATABASE_URL }}
+          EXPORT_EXPECTED_HOST: ${{ secrets.EXPORT_EXPECTED_HOST }}
+        run: |
+          if [ -e ".env" ]; then
+            echo "SECURITY ABORT: .env files are forbidden in GitHub Actions." >&2
+            exit 1
+          fi
+          if [ -z "${EXPORT_DATABASE_URL}" ] || [ -z "${EXPORT_EXPECTED_HOST}" ]; then
+            echo "ABORT: EXPORT_DATABASE_URL and EXPORT_EXPECTED_HOST secrets are required." >&2
+            exit 1
+          fi
+          python export_public_json.py --output-dir build/data
+
+      - name: Validate exported JSON snapshots and scan for sensitive strings
+        run: |
+          python - <<'PY'
+          import hashlib
+          import os
+          import export_public_json as exporter
+
+          out_dir = os.path.join("build", "data")
+          expected_files = ("manifest.json", "markets.json", "prices_latest.json")
+          actual_files = sorted(os.listdir(out_dir))
+          if actual_files != sorted(expected_files):
+              raise SystemExit(f"ABORT: Unexpected files in {out_dir}: {actual_files}")
+
+          leftover = [p for p in os.listdir("build") if p.startswith(".export_")]
+          if leftover:
+              raise SystemExit(f"ABORT: Leftover staging/backup dirs in build/: {leftover}")
+
+          manifest = exporter.validate_staged_snapshot(out_dir)
+
+          forbidden_substrings = (
+              "postgresql://",
+              "postgres://",
+              "neon.tech",
+              "ep-soft-poetry",
+              "npg_",
+              "password",
+              "database_url",
+              "agmarknet_api_key",
+          )
+          for name in expected_files:
+              path = os.path.join(out_dir, name)
+              raw = open(path, "rb").read()
+              lower_text = raw.decode("utf-8").lower()
+              for token in forbidden_substrings:
+                  if token in lower_text:
+                      raise SystemExit(
+                          f"SECURITY ABORT: Forbidden substring '{token}' detected in {name}."
+                      )
+              print(f"FILE: {name} | bytes={len(raw)} | sha256={hashlib.sha256(raw).hexdigest()}")
+
+          print(
+              f"Snapshot validated: markets={manifest['counts']['markets']} "
+              f"prices_total={manifest['counts']['prices_total']} "
+              f"prices_latest={manifest['counts']['prices_latest']} "
+              f"latest_arrival_date={manifest['date_range']['latest_arrival_date']} "
+              f"days_since_latest={manifest['freshness']['days_since_latest']}"
+          )
+          PY
+
+      - name: Upload public JSON snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-json-snapshot-${{ inputs.batch_id }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            build/data/manifest.json
+            build/data/markets.json
+            build/data/prices_latest.json

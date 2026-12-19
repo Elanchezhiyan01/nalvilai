@@ -23,6 +23,7 @@ data/processed/
 data/manifests/
 data/processed_prices.csv
 data/enriched_prices.csv
+/build/
 
 # Local diagnostic & ad-hoc benchmark scripts
 /diag.py
