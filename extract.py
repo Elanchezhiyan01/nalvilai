@@ -20,6 +20,9 @@ REQUEST_DELAY_SECONDS = 5
 MAX_RETRIES = 5
 MAX_RETRY_WAIT_SECONDS = 60
 REQUEST_TIMEOUT_SECONDS = 30
+MAX_PAGE_ANOMALY_RETRIES = 2
+PAGE_ANOMALY_BACKOFF_SECONDS = (2, 4)
+_NON_NEG_INT_RE = re.compile(r"^[0-9]+$")
 
 
 def _redact_secret(text, secret):
@@ -209,6 +212,100 @@ def validate_batch_id(batch_id):
     return cleaned
 
 
+def _parse_strict_int(value, *, allow_zero=False):
+    """Parse an exact integer (or ASCII digit string), rejecting bool and float."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        parsed = value
+    elif isinstance(value, str):
+        cleaned = value.strip()
+        if not _NON_NEG_INT_RE.match(cleaned):
+            return None
+        parsed = int(cleaned)
+    else:
+        return None
+    if parsed < 0 or (parsed == 0 and not allow_zero):
+        return None
+    return parsed
+
+
+def _format_page_metadata(data, expected_limit, expected_offset, api_total, api_key=None):
+    """Format sanitized pagination/status metadata without exposing records or secrets."""
+    if not isinstance(data, dict):
+        return (
+            f"payload_type={type(data).__name__}, "
+            f"requested_limit={expected_limit}, requested_offset={expected_offset}, "
+            f"expected_total={api_total}"
+        )
+    raw_records = data.get("records")
+    records_info = len(raw_records) if isinstance(raw_records, list) else f"invalid({type(raw_records).__name__})"
+    raw_total = data.get("total")
+    raw_message = data.get("message")
+    msg_str = repr(raw_message[:200]) if isinstance(raw_message, str) else repr(raw_message)
+    parts = (
+        f"requested_limit={expected_limit}, requested_offset={expected_offset}, "
+        f"expected_total={api_total}, status={data.get('status')!r}, "
+        f"message={msg_str}, total={raw_total!r} ({type(raw_total).__name__}), "
+        f"count={data.get('count')!r}, records_len={records_info}, "
+        f"echoed_limit={data.get('limit')!r}, echoed_offset={data.get('offset')!r}"
+    )
+    return _redact_secret(parts, api_key)
+
+
+def _validate_page_payload(data, expected_limit, expected_offset, api_total, api_key=None):
+    """Validate HTTP 200 page payload metadata and records list; raise RuntimeError on anomaly."""
+    meta = _format_page_metadata(data, expected_limit, expected_offset, api_total, api_key=api_key)
+    if not isinstance(data, dict):
+        raise RuntimeError(f"API response is not a JSON object at offset {expected_offset} [{meta}].")
+
+    records = data.get("records")
+    if not isinstance(records, list):
+        raise RuntimeError(f"API response missing 'records' list at offset {expected_offset} [{meta}].")
+
+    if "status" in data and data.get("status") != "ok":
+        raise RuntimeError(f"API response status is not 'ok' at offset {expected_offset} [{meta}].")
+
+    if "total" not in data:
+        raise RuntimeError(f"API response missing 'total' at offset {expected_offset} [{meta}].")
+
+    page_total = _parse_strict_int(data.get("total"), allow_zero=False)
+    if page_total is None:
+        raise RuntimeError(f"Invalid API total at offset {expected_offset} [{meta}].")
+
+    if api_total is not None and page_total != api_total:
+        raise RuntimeError(
+            f"Inconsistent API total across pages: expected {api_total}, got {page_total} "
+            f"at offset {expected_offset} [{meta}]."
+        )
+
+    if "count" in data:
+        count_val = _parse_strict_int(data.get("count"), allow_zero=True)
+        if count_val is None or count_val != len(records):
+            raise RuntimeError(
+                f"API count mismatch at offset {expected_offset}: "
+                f"count={data.get('count')!r}, len(records)={len(records)} [{meta}]."
+            )
+
+    if "offset" in data:
+        echoed_offset = _parse_strict_int(data.get("offset"), allow_zero=True)
+        if echoed_offset is None or echoed_offset != expected_offset:
+            raise RuntimeError(
+                f"API offset mismatch at offset {expected_offset}: "
+                f"echoed_offset={data.get('offset')!r} [{meta}]."
+            )
+
+    if "limit" in data:
+        echoed_limit = _parse_strict_int(data.get("limit"), allow_zero=False)
+        if echoed_limit is None or echoed_limit != expected_limit:
+            raise RuntimeError(
+                f"API limit mismatch at offset {expected_offset}: "
+                f"echoed_limit={data.get('limit')!r}, expected_limit={expected_limit} [{meta}]."
+            )
+
+    return records, page_total
+
+
 def extract_batch(
     batch_id,
     state="Tamil Nadu",
@@ -237,6 +334,7 @@ def extract_batch(
     os.makedirs(batch_raw_dir, exist_ok=False)
 
     retrieved_at_utc = datetime.now(timezone.utc).isoformat()
+    api_key = os.getenv("AGMARKNET_API_KEY")
     offset = 0
     fetched_records = 0
     api_total = None
@@ -273,29 +371,46 @@ def extract_batch(
                     break
                 current_limit = min(batch_size, remaining)
 
-            data, _, _ = fetch_prices(
-                state=state,
-                district=district,
-                market=market,
-                commodity=commodity,
-                variety=variety,
-                grade=grade,
-                limit=current_limit,
-                offset=offset,
-            )
-            records = data.get("records")
-            if not isinstance(records, list):
-                raise RuntimeError("API response missing 'records' list.")
-
-            page_total = data.get("total")
-            if page_total is not None:
-                page_total = int(page_total)
-                if api_total is None:
-                    api_total = page_total
-                elif page_total != api_total:
-                    raise RuntimeError(
-                        f"Inconsistent API total across pages: expected {api_total}, got {page_total} at offset {offset}."
+            anomaly_retries = 0
+            while True:
+                data, _, _ = fetch_prices(
+                    state=state,
+                    district=district,
+                    market=market,
+                    commodity=commodity,
+                    variety=variety,
+                    grade=grade,
+                    limit=current_limit,
+                    offset=offset,
+                )
+                try:
+                    records, page_total = _validate_page_payload(
+                        data,
+                        expected_limit=current_limit,
+                        expected_offset=offset,
+                        api_total=api_total,
+                        api_key=api_key,
                     )
+                    break
+                except RuntimeError as exc:
+                    if anomaly_retries >= MAX_PAGE_ANOMALY_RETRIES:
+                        logging.error(
+                            f"Anomalous HTTP 200 payload persisted after "
+                            f"{anomaly_retries}/{MAX_PAGE_ANOMALY_RETRIES} retries "
+                            f"at offset {offset}: {exc}"
+                        )
+                        raise
+                    wait_time = PAGE_ANOMALY_BACKOFF_SECONDS[anomaly_retries]
+                    anomaly_retries += 1
+                    logging.warning(
+                        f"Anomalous HTTP 200 payload at offset {offset}: {exc} "
+                        f"Retrying same offset in {wait_time}s... "
+                        f"(Anomaly retry {anomaly_retries}/{MAX_PAGE_ANOMALY_RETRIES})"
+                    )
+                    time.sleep(wait_time)
+
+            if api_total is None:
+                api_total = page_total
 
             if offset == 0 and len(records) == 0:
                 raise RuntimeError("Empty API response on initial page (offset 0).")

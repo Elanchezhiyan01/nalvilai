@@ -1,5 +1,6 @@
 """CI-safe mocked unit tests for extract.fetch_prices() retry, backoff, diagnostics, and redaction."""
 
+import json
 import logging
 import urllib.parse
 from unittest.mock import MagicMock, patch
@@ -199,3 +200,170 @@ def test_http_500_exhaustion_no_final_sleep(monkeypatch, caplog):
     assert sleep_calls == [2, 4, 8, 16, 32]
     assert "HTTP 503 Server Error" in caplog.text
     assert "6/5" not in caplog.text
+
+
+def _make_record(market="Chennai", commodity="Tomato", arrival_date="21/12/2026"):
+    return {
+        "state": "Tamil Nadu",
+        "district": "Chennai",
+        "market": market,
+        "commodity": commodity,
+        "variety": "Local",
+        "grade": "FAQ",
+        "arrival_date": arrival_date,
+        "min_price": 1000,
+        "max_price": 1500,
+        "modal_price": 1200,
+    }
+
+
+def _make_page(total=4, records=None, status="ok", count=None, limit="2", offset="0", message="Resource lists"):
+    recs = records if records is not None else [_make_record(market=f"M{i}") for i in range(2)]
+    payload = {"total": total, "records": recs}
+    if status is not None:
+        payload["status"] = status
+    if message is not None:
+        payload["message"] = message
+    payload["count"] = len(recs) if count is None else count
+    if limit is not None:
+        payload["limit"] = limit
+    if offset is not None:
+        payload["offset"] = offset
+    return payload
+
+
+def test_validate_page_payload_accepts_valid_full_and_minimal_pages():
+    full = _make_page(total=7082, records=[_make_record()], count=1, limit="50", offset="100")
+    recs, total = extract._validate_page_payload(full, expected_limit=50, expected_offset=100, api_total=7082)
+    assert len(recs) == 1
+    assert total == 7082
+
+    minimal = {"total": "7082", "records": [_make_record()]}
+    recs_m, total_m = extract._validate_page_payload(minimal, expected_limit=50, expected_offset=0, api_total=None)
+    assert len(recs_m) == 1
+    assert total_m == 7082
+
+
+@pytest.mark.parametrize(
+    "bad_payload,expected_match",
+    [
+        ({"status": "ok", "total": 0, "count": 0, "limit": "50", "offset": "100", "records": []}, "Invalid API total"),
+        ({"status": "ok", "total": "0", "count": 0, "limit": "50", "offset": "100", "records": []}, "Invalid API total"),
+        ({"status": "ok", "total": 0.0, "count": 0, "limit": "50", "offset": "100", "records": []}, "Invalid API total"),
+        ({"status": "ok", "count": 0, "limit": "50", "offset": "100", "records": []}, "missing 'total'"),
+        ({"status": "ok", "total": None, "count": 0, "limit": "50", "offset": "100", "records": []}, "Invalid API total"),
+        ({"status": "ok", "total": "", "count": 0, "limit": "50", "offset": "100", "records": []}, "Invalid API total"),
+        ({"status": "ok", "total": "abc", "count": 0, "limit": "50", "offset": "100", "records": []}, "Invalid API total"),
+        ({"status": "ok", "total": -10, "count": 0, "limit": "50", "offset": "100", "records": []}, "Invalid API total"),
+        ({"status": "ok", "total": True, "count": 1, "limit": "50", "offset": "100", "records": [_make_record()]}, "Invalid API total"),
+        ({"status": "ok", "total": False, "count": 0, "limit": "50", "offset": "100", "records": []}, "Invalid API total"),
+        ({"status": "ok", "total": 7082.0, "count": 1, "limit": "50", "offset": "100", "records": [_make_record()]}, "Invalid API total"),
+        ({"status": "ok", "total": 7082.5, "count": 1, "limit": "50", "offset": "100", "records": [_make_record()]}, "Invalid API total"),
+        ({"status": "error", "total": 7082, "count": 1, "limit": "50", "offset": "100", "records": [_make_record()]}, "status is not 'ok'"),
+        ({"status": None, "total": 7082, "count": 1, "limit": "50", "offset": "100", "records": [_make_record()]}, "status is not 'ok'"),
+        ({"status": "ok", "total": 7082, "count": 1, "limit": "50", "offset": "100", "records": "not-a-list"}, "missing 'records' list"),
+        ({"status": "ok", "total": 7085, "count": 1, "limit": "50", "offset": "100", "records": [_make_record()]}, "Inconsistent API total across pages: expected 7082, got 7085"),
+        ({"status": "ok", "total": 7082, "count": 2, "limit": "50", "offset": "100", "records": [_make_record()]}, "count mismatch"),
+        ({"status": "ok", "total": 7082, "count": None, "limit": "50", "offset": "100", "records": [_make_record()]}, "count mismatch"),
+        ({"status": "ok", "total": 7082, "count": True, "limit": "50", "offset": "100", "records": [_make_record()]}, "count mismatch"),
+        ({"status": "ok", "total": 7082, "count": 1, "limit": "50", "offset": "50", "records": [_make_record()]}, "offset mismatch"),
+        ({"status": "ok", "total": 7082, "count": 1, "limit": "50", "offset": False, "records": [_make_record()]}, "offset mismatch"),
+        ({"status": "ok", "total": 7082, "count": 1, "limit": "25", "offset": "100", "records": [_make_record()]}, "limit mismatch"),
+        ({"status": "ok", "total": 7082, "count": 1, "limit": 50.0, "offset": "100", "records": [_make_record()]}, "limit mismatch"),
+        (["not", "a", "dict"], "not a JSON object"),
+    ],
+)
+def test_validate_page_payload_rejects_anomalies(bad_payload, expected_match):
+    with pytest.raises(RuntimeError, match=expected_match):
+        extract._validate_page_payload(bad_payload, expected_limit=50, expected_offset=100, api_total=7082)
+
+
+def test_extract_batch_recovers_from_transient_total_zero(tmp_path, caplog):
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+    page_0 = _make_page(total=3, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    bad_page_2 = _make_page(total=0, records=[], count=0, limit="2", offset="2", message="transient glitch")
+    good_page_2 = _make_page(total=3, records=[_make_record(market="C")], limit="2", offset="2")
+    sleep_calls = []
+
+    with caplog.at_level(logging.WARNING), \
+         patch(
+             "extract.fetch_prices",
+             side_effect=[(page_0, 0, 0.1), (bad_page_2, 0, 0.1), (good_page_2, 0, 0.1)],
+         ) as mock_fetch, \
+         patch("extract.time.sleep", side_effect=sleep_calls.append):
+        manifest = extract.extract_batch(
+            "batch_recover_01",
+            batch_size=2,
+            raw_root=raw_root,
+            manifests_root=man_root,
+        )
+
+    assert mock_fetch.call_count == 3
+    assert [call.kwargs["offset"] for call in mock_fetch.call_args_list] == [0, 2, 2]
+    assert sleep_calls == [extract.REQUEST_DELAY_SECONDS, 2]
+    assert manifest["complete"] is True
+    assert manifest["api_total"] == 3
+    assert manifest["fetched_records"] == 3
+    assert manifest["page_offsets"] == [0, 2]
+    assert "Anomaly retry 1/2" in caplog.text
+
+    saved_page_2 = json.load(open(tmp_path / "raw" / "batch_recover_01" / "offset_00002.json", encoding="utf-8"))
+    assert saved_page_2["total"] == 3
+    assert len(saved_page_2["records"]) == 1
+
+
+def test_extract_batch_exhausts_anomaly_retries_without_writing_bad_page_or_leaking_secrets(
+    tmp_path, monkeypatch, caplog
+):
+    secret = "SECRET_BATCH_KEY_456"
+    record_marker = "PRIVATE_RECORD_MARKER_DO_NOT_LOG"
+    monkeypatch.setenv("AGMARKNET_API_KEY", secret)
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+
+    page_0 = _make_page(total=4, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    bad_page_2 = _make_page(
+        total=0,
+        records=[_make_record(market=record_marker)],
+        count=1,
+        limit="2",
+        offset="2",
+        message=f"upstream error for key {secret}",
+    )
+    sleep_calls = []
+
+    with caplog.at_level(logging.WARNING), \
+         patch(
+             "extract.fetch_prices",
+             side_effect=[(page_0, 0, 0.1), (bad_page_2, 0, 0.1), (bad_page_2, 0, 0.1), (bad_page_2, 0, 0.1)],
+         ) as mock_fetch, \
+         patch("extract.time.sleep", side_effect=sleep_calls.append):
+        with pytest.raises(RuntimeError, match="Invalid API total") as exc_info:
+            extract.extract_batch(
+                "batch_bad_01",
+                batch_size=2,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    assert mock_fetch.call_count == 1 + (1 + extract.MAX_PAGE_ANOMALY_RETRIES)
+    assert [call.kwargs["offset"] for call in mock_fetch.call_args_list] == [0, 2, 2, 2]
+    assert sleep_calls == [extract.REQUEST_DELAY_SECONDS, 2, 4]
+    assert not (tmp_path / "raw" / "batch_bad_01" / "offset_00002.json").exists()
+
+    manifest = json.load(open(tmp_path / "manifests" / "batch_bad_01.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["api_total"] == 4
+    assert manifest["fetched_records"] == 2
+    assert manifest["page_offsets"] == [0]
+
+    err_msg = str(exc_info.value)
+    assert "total=0 (int)" in err_msg
+    assert "records_len=1" in err_msg
+    assert "status='ok'" in err_msg
+    assert "<REDACTED>" in err_msg
+    assert secret not in err_msg
+    assert secret not in caplog.text
+    assert record_marker not in err_msg
+    assert record_marker not in caplog.text
