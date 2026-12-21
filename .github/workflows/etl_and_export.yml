@@ -127,7 +127,7 @@ jobs:
 
       - name: Run CI-safe exporter, loader, and transform tests
         run: |
-          pytest test_export_public_json.py test_load_8g15.py test_transform_8g13.py test_transform_8g18.py -v
+          pytest test_export_public_json.py test_extract_retries.py test_load_8g15.py test_transform_8g13.py test_transform_8g18.py -v
 
   extract-and-transform:
     name: Extract, Transform & Validate Batch

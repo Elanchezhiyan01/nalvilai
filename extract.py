@@ -18,7 +18,37 @@ RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
 BASE_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
 REQUEST_DELAY_SECONDS = 5
 MAX_RETRIES = 5
+MAX_RETRY_WAIT_SECONDS = 60
 REQUEST_TIMEOUT_SECONDS = 30
+
+
+def _redact_secret(text, secret):
+    """Redact raw and URL-encoded secret occurrences from log and error messages."""
+    sanitized = str(text)
+    if secret:
+        sanitized = sanitized.replace(secret, "<REDACTED>")
+        encoded = urllib.parse.quote(secret, safe="")
+        if encoded != secret:
+            sanitized = sanitized.replace(encoded, "<REDACTED>")
+    return sanitized
+
+
+def _parse_retry_after(header_value, default_wait, max_wait=MAX_RETRY_WAIT_SECONDS):
+    """Safely parse Retry-After as non-negative integer seconds, capped at max_wait."""
+    fallback = min(default_wait, max_wait)
+    if header_value is None:
+        return fallback
+    raw = str(header_value).strip()
+    if not raw:
+        return fallback
+    try:
+        parsed = int(raw)
+    except ValueError:
+        return fallback
+    if parsed < 0:
+        return fallback
+    return min(parsed, max_wait)
+
 
 def fetch_prices(
     state=None,
@@ -65,9 +95,11 @@ def fetch_prices(
 
     retries = 0
     backoff = 2
-    while retries <= MAX_RETRIES:
+    while True:
+        retry_reason = None
+        wait_time = None
+        start_time = time.perf_counter()
         try:
-            start_time = time.perf_counter()
             response = requests.get(full_url, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS)
             elapsed = time.perf_counter() - start_time
 
@@ -78,38 +110,69 @@ def fetch_prices(
                     logging.warning("Unexpected API response structure: 'records' key missing.")
                 return data, retries, elapsed
             elif response.status_code == 429:
-                retry_after = response.headers.get("Retry-After")
-                wait_time = int(retry_after) if retry_after else backoff
-                logging.warning(f"HTTP 429 Too Many Requests. Retrying in {wait_time}s... (Attempt {retries + 1}/{MAX_RETRIES})")
-                time.sleep(wait_time)
-                retries += 1
-                backoff *= 2
+                wait_time = _parse_retry_after(response.headers.get("Retry-After"), backoff)
+                retry_reason = (
+                    f"HTTP 429 Too Many Requests after {elapsed:.2f}s "
+                    f"(limit={limit}, offset={offset})"
+                )
             elif response.status_code in [400, 401, 403]:
-                logging.error(f"HTTP {response.status_code} Error: {response.text}")
+                safe_body = _redact_secret(response.text, api_key)
+                logging.error(
+                    f"HTTP {response.status_code} Error (limit={limit}, offset={offset}): {safe_body}"
+                )
                 raise requests.exceptions.HTTPError(f"HTTP {response.status_code}")
             elif response.status_code >= 500:
-                logging.warning(f"HTTP {response.status_code} Server Error. Retrying in {backoff}s... (Attempt {retries + 1}/{MAX_RETRIES})")
-                time.sleep(backoff)
-                retries += 1
-                backoff *= 2
+                wait_time = min(backoff, MAX_RETRY_WAIT_SECONDS)
+                retry_reason = (
+                    f"HTTP {response.status_code} Server Error after {elapsed:.2f}s "
+                    f"(limit={limit}, offset={offset})"
+                )
             else:
-                response.raise_for_status()
+                try:
+                    response.raise_for_status()
+                except requests.exceptions.HTTPError as e:
+                    safe_err = _redact_secret(e, api_key)
+                    logging.error(
+                        f"HTTP {response.status_code} Error (limit={limit}, offset={offset}): {safe_err}"
+                    )
+                    raise requests.exceptions.HTTPError(safe_err) from None
 
-        except requests.exceptions.Timeout:
-            logging.warning(f"Request timeout. Retrying in {backoff}s... (Attempt {retries + 1}/{MAX_RETRIES})")
-            time.sleep(backoff)
-            retries += 1
-            backoff *= 2
+        except requests.exceptions.Timeout as e:
+            elapsed = time.perf_counter() - start_time
+            safe_err = _redact_secret(e, api_key)
+            wait_time = min(backoff, MAX_RETRY_WAIT_SECONDS)
+            retry_reason = (
+                f"Request timeout ({type(e).__name__}) after {elapsed:.2f}s "
+                f"(limit={limit}, offset={offset}): {safe_err}"
+            )
         except requests.exceptions.ConnectionError as e:
-            logging.warning(f"Connection error: {e}. Retrying in {backoff}s... (Attempt {retries + 1}/{MAX_RETRIES})")
-            time.sleep(backoff)
-            retries += 1
-            backoff *= 2
+            elapsed = time.perf_counter() - start_time
+            safe_err = _redact_secret(e, api_key)
+            wait_time = min(backoff, MAX_RETRY_WAIT_SECONDS)
+            retry_reason = (
+                f"Connection error ({type(e).__name__}) after {elapsed:.2f}s "
+                f"(limit={limit}, offset={offset}): {safe_err}"
+            )
         except json.JSONDecodeError as e:
-            logging.error(f"JSON Decode Error: {e}")
+            logging.error(
+                f"JSON Decode Error (limit={limit}, offset={offset}): {_redact_secret(e, api_key)}"
+            )
             raise
 
-    raise Exception("Max retries exceeded")
+        if retries >= MAX_RETRIES:
+            logging.error(
+                f"{retry_reason}. Max retries exhausted ({retries}/{MAX_RETRIES} retries, "
+                f"{retries + 1} attempts)."
+            )
+            raise RuntimeError(
+                f"Max retries exceeded ({MAX_RETRIES} retries after {retries + 1} attempts): "
+                f"{retry_reason}"
+            ) from None
+
+        retries += 1
+        logging.warning(f"{retry_reason}. Retrying in {wait_time}s... (Retry {retries}/{MAX_RETRIES})")
+        time.sleep(wait_time)
+        backoff = min(backoff * 2, MAX_RETRY_WAIT_SECONDS)
 
 
 def atomic_write_json(filepath, payload):
