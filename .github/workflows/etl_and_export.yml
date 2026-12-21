@@ -177,7 +177,7 @@ jobs:
               manifest = extract.extract_batch(
                   batch_id=batch_id,
                   state=state_filter,
-                  batch_size=50,
+                  batch_size=100,
                   max_records=None,
                   raw_root="data/raw",
                   manifests_root="data/manifests",
