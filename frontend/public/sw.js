@@ -1,5 +1,11 @@
-const CACHE_NAME = "nalvilai-shell-v1";
-const SHELL_ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./pwa-icon.svg"];
+const CACHE_NAME = "nalvilai-shell-v2";
+const SHELL_ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./pwa-icon-192.png",
+  "./logo.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

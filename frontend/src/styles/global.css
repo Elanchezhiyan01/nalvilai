@@ -389,13 +389,22 @@ body::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
+  padding: 2px;
   border-radius: 10px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
+  background: #ffffff;
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 3px rgba(9, 19, 26, 0.08);
   flex-shrink: 0;
-  color: var(--accent-ink);
+  overflow: hidden;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-text-group {
