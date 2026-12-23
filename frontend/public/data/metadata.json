@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "source_batch_id": "sample_dev_fixture_20261209",
+  "price_unit": "per_quintal",
+  "generated_at_utc": "2026-12-09T11:30:00Z",
+  "min_arrival_date": "2026-12-03",
+  "max_arrival_date": "2026-12-09",
+  "distinct_dates_count": 7,
+  "total_price_observations": 1612,
+  "total_master_markets": 210,
+  "verified_markets_count": 206,
+  "active_markets_count": 164,
+  "total_commodities": 79,
+  "total_districts": 36,
+  "historical_trends_supported": true
+}

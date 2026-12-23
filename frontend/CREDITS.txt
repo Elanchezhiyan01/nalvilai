@@ -1,0 +1,2 @@
+Source: Microsoft Fluent Emoji (MIT), https://github.com/microsoft/fluentui-emoji
+Modified: chilli.svg is the hot pepper recoloured green; turmeric.svg is the ginger root recoloured orange.

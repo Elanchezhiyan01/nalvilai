@@ -1,0 +1,143 @@
+name: Deploy Frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy_pages.yml"
+  workflow_run:
+    workflows: ["Crop Pipeline ETL and Public JSON Export"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: read
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest public JSON snapshot artifact (if available)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import io, json, os, shutil, urllib.request, zipfile
+
+          repo = os.environ["REPO"]
+          token = os.environ["GH_TOKEN"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "nalvilai-pages-deploy",
+          }
+
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/artifacts?per_page=30",
+              headers=headers,
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  payload = json.loads(resp.read().decode("utf-8"))
+          except Exception as exc:
+              print(f"WARNING: Could not query artifacts ({exc}); keeping committed fallback data.")
+              raise SystemExit(0)
+
+          candidates = [
+              a for a in payload.get("artifacts", [])
+              if a.get("name", "").startswith("public-json-snapshot-") and not a.get("expired")
+          ]
+          if not candidates:
+              print("INFO: No active public-json-snapshot artifact found; keeping committed fallback data.")
+              raise SystemExit(0)
+
+          candidates.sort(key=lambda a: a.get("created_at", ""), reverse=True)
+          latest = candidates[0]
+          print(f"Downloading snapshot artifact: {latest['name']} (created {latest['created_at']})")
+
+          dl_req = urllib.request.Request(latest["archive_download_url"], headers=headers)
+          with urllib.request.urlopen(dl_req, timeout=30) as resp:
+              archive_bytes = resp.read()
+
+          out_dir = os.path.join("frontend", "public", "data")
+          tmp_dir = os.path.join("frontend", ".tmp_snapshot")
+          if os.path.exists(tmp_dir):
+              shutil.rmtree(tmp_dir)
+          os.makedirs(tmp_dir, exist_ok=True)
+
+          with zipfile.ZipFile(io.BytesIO(archive_bytes)) as zf:
+              zf.extractall(tmp_dir)
+
+          required = ("manifest.json", "markets.json", "prices_latest.json")
+          found = {}
+          for root, _, files in os.walk(tmp_dir):
+              for f in files:
+                  if f in required:
+                      found[f] = os.path.join(root, f)
+
+          if set(found.keys()) != set(required):
+              shutil.rmtree(tmp_dir)
+              print(f"WARNING: Artifact missing required files (found {sorted(found.keys())}); keeping fallback data.")
+              raise SystemExit(0)
+
+          os.makedirs(out_dir, exist_ok=True)
+          # Remove legacy sample metadata.json so loadData.js uses the real manifest.json
+          for legacy in ("metadata.json", "commodities.json", "prices.json"):
+              legacy_path = os.path.join(out_dir, legacy)
+              if os.path.exists(legacy_path):
+                  os.remove(legacy_path)
+
+          for name, src_path in found.items():
+              shutil.copy2(src_path, os.path.join(out_dir, name))
+
+          shutil.rmtree(tmp_dir)
+          print("SUCCESS: Installed latest backend JSON snapshot into frontend/public/data/")
+          PY
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Run frontend unit tests
+        working-directory: frontend
+        run: npm test
+
+      - name: Build frontend for GitHub Pages
+        working-directory: frontend
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@source "../../node_modules/@tamildesignsystem/react/dist";
+@import "@tamildesignsystem/react/styles.css";
+
+:root {
+  --background: #f3faff;
+  --foreground: #09131a;
+  --card: #ffffff;
+  --card-foreground: #09131a;
+  --popover: #ffffff;
+  --popover-foreground: #09131a;
+  --primary: #00a33d;
+  --primary-foreground: #f3faff;
+  --secondary: #e0edf8;
+  --secondary-foreground: #202a32;
+  --muted: #e0edf8;
+  --muted-foreground: #4c575f;
+  --accent: #28bc5e;
+  --accent-foreground: #f3faff;
+  --destructive: #f22a36;
+  --destructive-foreground: #f3faff;
+  --border: #d3e0ea;
+  --input: #d3e0ea;
+  --ring: #00a33d;
+  --chart-1: #00a33d;
+  --chart-2: #0083e0;
+  --chart-3: #f46800;
+  --chart-4: #a264f6;
+  --chart-5: #f83e54;
+  --sidebar: #f3faff;
+  --sidebar-foreground: #09131a;
+  --sidebar-primary: #00a33d;
+  --sidebar-primary-foreground: #f3faff;
+  --sidebar-accent: #28bc5e;
+  --sidebar-accent-foreground: #f3faff;
+  --sidebar-border: #d3e0ea;
+  --sidebar-ring: #00a33d;
+  --font-sans: "Mukta Malar", "Space Grotesk", "Noto Sans Tamil", ui-sans-serif, sans-serif, system-ui;
+  --font-serif: "PT Serif", "Mukta Malar", "Noto Sans Tamil", ui-serif, serif;
+  --font-mono: "Space Mono", "Mukta Malar", "Noto Sans Tamil", ui-monospace, monospace;
+  --radius: 0.75rem;
+  --shadow-color: oklch(0 0 0);
+  --shadow-opacity: 0.1;
+  --shadow-blur: 3px;
+  --shadow-spread: 0px;
+  --shadow-offset-x: 0;
+  --shadow-offset-y: 1px;
+  --letter-spacing: 0em;
+  --spacing: 0.25rem;
+
+  /* Tamil Design System compatibility aliases */
+  --brand: var(--primary);
+  --brand-foreground: var(--primary-foreground);
+  --brand-muted: rgba(0, 163, 61, 0.1);
+  --font-inter: var(--font-sans);
+  --font-noto-sans-tamil: "Mukta Malar", "Noto Sans Tamil";
+  --font-geist-mono: var(--font-mono);
+  --success: #00a33d;
+  --warning: #f46800;
+  --info: #0083e0;
+}
+
+.dark {
+  --background: #02080e;
+  --foreground: #e9f0f5;
+  --card: #09131a;
+  --card-foreground: #e9f0f5;
+  --popover: #09131a;
+  --popover-foreground: #e9f0f5;
+  --primary: #2fbc5b;
+  --primary-foreground: #000408;
+  --secondary: #172128;
+  --secondary-foreground: #e9f0f5;
+  --muted: #172128;
+  --muted-foreground: #85919a;
+  --accent: #32c364;
+  --accent-foreground: #000408;
+  --destructive: #f22a36;
+  --destructive-foreground: #f3faff;
+  --border: #202a32;
+  --input: #202a32;
+  --ring: #2fbc5b;
+  --chart-1: #2fbc5b;
+  --chart-2: #319cfc;
+  --chart-3: #ff7f16;
+  --chart-4: #b478ff;
+  --chart-5: #ff5969;
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.275 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+  --font-sans: "Mukta Malar", "Space Grotesk", "Noto Sans Tamil", ui-sans-serif, sans-serif, system-ui;
+  --font-serif: "PT Serif", "Mukta Malar", "Noto Sans Tamil", ui-serif, serif;
+  --font-mono: "Space Mono", "Mukta Malar", "Noto Sans Tamil", ui-monospace, monospace;
+  --radius: 0.625rem;
+  --shadow-color: oklch(0 0 0);
+  --shadow-opacity: 0.1;
+  --shadow-blur: 3px;
+  --shadow-spread: 0px;
+  --shadow-offset-x: 0;
+  --shadow-offset-y: 1px;
+  --letter-spacing: 0em;
+  --spacing: 0.25rem;
+
+  --brand: var(--primary);
+  --brand-foreground: var(--primary-foreground);
+  --brand-muted: rgba(47, 188, 91, 0.14);
+  --success: #2fbc5b;
+  --warning: #ff7f16;
+  --info: #319cfc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-font-sans: var(--font-sans);
+  --color-font-serif: var(--font-serif);
+  --color-font-mono: var(--font-mono);
+  --color-radius: var(--radius);
+  --color-shadow-color: var(--shadow-color);
+  --color-shadow-opacity: var(--shadow-opacity);
+  --color-shadow-blur: var(--shadow-blur);
+  --color-shadow-spread: var(--shadow-spread);
+  --color-shadow-offset-x: var(--shadow-offset-x);
+  --color-shadow-offset-y: var(--shadow-offset-y);
+  --color-letter-spacing: var(--letter-spacing);
+  --color-spacing: var(--spacing);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  :lang(ta),
+  [lang="ta"],
+  .font-tamil {
+    font-family: "Mukta Malar", "Noto Sans Tamil", "Space Grotesk", sans-serif, system-ui;
+    letter-spacing: var(--letter-spacing, 0em);
+    word-spacing: 0px;
+    min-height: 0;
+  }
+
+  :is(:lang(ta), [lang="ta"], .font-tamil)
+    :is(p, li, td, th, dt, dd, span, blockquote, figcaption, caption, summary) {
+    line-height: 1.6;
+    word-break: normal;
+  }
+
+  .tamil-heading {
+    font-family: "Mukta Malar", "Noto Sans Tamil", "Space Grotesk", sans-serif, system-ui;
+    line-height: 1.35;
+    letter-spacing: var(--letter-spacing, 0em);
+  }
+
+  .tamil-body {
+    font-family: "Mukta Malar", "Noto Sans Tamil", "Space Grotesk", sans-serif, system-ui;
+    line-height: 1.6;
+    letter-spacing: var(--letter-spacing, 0em);
+    word-break: normal;
+  }
+
+  .tamil-label {
+    font-family: "Mukta Malar", "Noto Sans Tamil", "Space Grotesk", sans-serif, system-ui;
+    line-height: 1.4;
+    letter-spacing: var(--letter-spacing, 0em);
+  }
+}
