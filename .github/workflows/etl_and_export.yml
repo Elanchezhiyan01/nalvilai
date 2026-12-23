@@ -1,6 +1,11 @@
 name: Crop Pipeline ETL and Public JSON Export
 
 on:
+  schedule:
+    # Every 3 hours at :30 UTC (:00 IST; IST has no DST).
+    # True minimum 72 elapsed hours since the previous successful dry-run completion
+    # (plus a 6-hour failed-run cooldown) is enforced persistently by `schedule-gate`.
+    - cron: "30 */3 * * *"
   workflow_dispatch:
     inputs:
       batch_id:
@@ -36,10 +41,56 @@ concurrency:
 env:
   PYTHON_VERSION: "3.13"
   APPROVED_MAPPING_PATH: "data/mappings/tamil_nadu_20261209_refresh_01_scenario_a_v2.json"
+  WORKFLOW_FILE: "etl_and_export.yml"
+  SCHEDULE_ANCHOR_UTC: "2026-12-24T00:30:00Z"
+  SCHEDULE_INTERVAL_HOURS: "72"
+  SCHEDULE_RETRY_COOLDOWN_HOURS: "6"
+  SCHEDULE_STATE: "Tamil Nadu"
 
 jobs:
+  schedule-gate:
+    name: Check Schedule Eligibility (72h Elapsed Interval)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      should_run: ${{ steps.gate.outputs.should_run }}
+      is_scheduled: ${{ steps.gate.outputs.is_scheduled }}
+      batch_id: ${{ steps.gate.outputs.batch_id }}
+      state: ${{ steps.gate.outputs.state }}
+      load_mode: ${{ steps.gate.outputs.load_mode }}
+      reason: ${{ steps.gate.outputs.reason }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Verify no .env file exists in runner workspace
+        run: |
+          if [ -e ".env" ]; then
+            echo "SECURITY ABORT: Unexpected .env file present in repository checkout." >&2
+            exit 1
+          fi
+
+      - name: Evaluate schedule eligibility
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.event_name == 'schedule' && github.token || '' }}
+          INPUT_BATCH_ID: ${{ inputs.batch_id }}
+          INPUT_STATE: ${{ inputs.state }}
+          INPUT_LOAD_MODE: ${{ inputs.load_mode }}
+        run: python schedule_gate.py
+
   validate-and-test:
     name: Validate Inputs & Run CI-Safe Tests
+    needs: schedule-gate
+    if: needs.schedule-gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -71,9 +122,10 @@ jobs:
 
       - name: Validate workflow inputs and approved mapping file
         env:
-          INPUT_BATCH_ID: ${{ inputs.batch_id }}
-          INPUT_STATE: ${{ inputs.state }}
-          INPUT_LOAD_MODE: ${{ inputs.load_mode }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_BATCH_ID: ${{ needs.schedule-gate.outputs.batch_id }}
+          INPUT_STATE: ${{ needs.schedule-gate.outputs.state }}
+          INPUT_LOAD_MODE: ${{ needs.schedule-gate.outputs.load_mode }}
           INPUT_CONFIRM: ${{ inputs.confirm_production_commit }}
         run: |
           python - <<'PY'
@@ -82,6 +134,7 @@ jobs:
           import sys
           import extract
 
+          event_name = (os.environ.get("EVENT_NAME") or "").strip()
           raw_batch_id = os.environ.get("INPUT_BATCH_ID", "")
           batch_id = extract.validate_batch_id(raw_batch_id)
 
@@ -103,7 +156,12 @@ jobs:
           confirm = (os.environ.get("INPUT_CONFIRM") or "").strip()
           if load_mode not in ("dry-run", "commit"):
               raise SystemExit(f"ABORT: Invalid load_mode '{load_mode}'.")
-          if load_mode == "commit" and confirm != "COMMIT_PRODUCTION":
+          if event_name == "schedule":
+              if load_mode != "dry-run":
+                  raise SystemExit("SECURITY ABORT: Scheduled runs are strictly limited to load_mode='dry-run'.")
+              if confirm != "":
+                  raise SystemExit("SECURITY ABORT: Scheduled runs must not carry production commit confirmation.")
+          elif load_mode == "commit" and confirm != "COMMIT_PRODUCTION":
               raise SystemExit(
                   "ABORT: load_mode=commit requires confirm_production_commit='COMMIT_PRODUCTION'."
               )
@@ -125,13 +183,15 @@ jobs:
           )
           PY
 
-      - name: Run CI-safe exporter, loader, and transform tests
+      - name: Run CI-safe exporter, loader, transform, and schedule-gate tests
         run: |
-          pytest test_export_public_json.py test_extract_retries.py test_load_8g15.py test_transform_8g13.py test_transform_8g18.py -v
+          pytest test_export_public_json.py test_extract_retries.py test_load_8g15.py test_transform_8g13.py test_transform_8g18.py test_schedule_gate.py -v
 
   extract-and-transform:
     name: Extract, Transform & Validate Batch
-    needs: validate-and-test
+    needs:
+      - schedule-gate
+      - validate-and-test
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -155,8 +215,8 @@ jobs:
       - name: Extract AGMARKNET batch
         env:
           AGMARKNET_API_KEY: ${{ secrets.AGMARKNET_API_KEY }}
-          BATCH_ID: ${{ inputs.batch_id }}
-          STATE_FILTER: ${{ inputs.state }}
+          BATCH_ID: ${{ needs.schedule-gate.outputs.batch_id }}
+          STATE_FILTER: ${{ needs.schedule-gate.outputs.state }}
         run: |
           python - <<'PY'
           import os
@@ -208,7 +268,7 @@ jobs:
 
       - name: Transform batch with approved Scenario A V2 mapping
         env:
-          BATCH_ID: ${{ inputs.batch_id }}
+          BATCH_ID: ${{ needs.schedule-gate.outputs.batch_id }}
         run: |
           python transform.py \
             --input-dir "data/raw/${BATCH_ID}" \
@@ -219,7 +279,7 @@ jobs:
 
       - name: Validate manifest, processed CSV, and quarantine accounting
         env:
-          BATCH_ID: ${{ inputs.batch_id }}
+          BATCH_ID: ${{ needs.schedule-gate.outputs.batch_id }}
         run: |
           python - <<'PY'
           import csv
@@ -312,17 +372,19 @@ jobs:
       - name: Upload validated batch artifact
         uses: actions/upload-artifact@v4
         with:
-          name: batch-validated-${{ inputs.batch_id }}
+          name: batch-validated-${{ needs.schedule-gate.outputs.batch_id }}
           retention-days: 14
           if-no-files-found: error
           path: |
-            data/manifests/${{ inputs.batch_id }}.json
-            data/processed/${{ inputs.batch_id }}.csv
-            data/quarantine/${{ inputs.batch_id }}_unresolved.csv
+            data/manifests/${{ needs.schedule-gate.outputs.batch_id }}.json
+            data/processed/${{ needs.schedule-gate.outputs.batch_id }}.csv
+            data/quarantine/${{ needs.schedule-gate.outputs.batch_id }}_unresolved.csv
 
   load-dry-run:
     name: Load Dry-Run (Rollback Guaranteed)
-    needs: extract-and-transform
+    needs:
+      - schedule-gate
+      - extract-and-transform
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -346,12 +408,12 @@ jobs:
       - name: Download validated batch artifact
         uses: actions/download-artifact@v4
         with:
-          name: batch-validated-${{ inputs.batch_id }}
+          name: batch-validated-${{ needs.schedule-gate.outputs.batch_id }}
           path: data
 
       - name: Verify downloaded batch files
         env:
-          BATCH_ID: ${{ inputs.batch_id }}
+          BATCH_ID: ${{ needs.schedule-gate.outputs.batch_id }}
         run: |
           if [ ! -f "data/manifests/${BATCH_ID}.json" ] || [ ! -f "data/processed/${BATCH_ID}.csv" ]; then
             echo "ABORT: Expected downloaded manifest and processed CSV under data/." >&2
@@ -361,7 +423,7 @@ jobs:
       - name: Run loader in dry-run mode (no --commit)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          BATCH_ID: ${{ inputs.batch_id }}
+          BATCH_ID: ${{ needs.schedule-gate.outputs.batch_id }}
         run: |
           if [ -e ".env" ]; then
             echo "SECURITY ABORT: .env files are forbidden in GitHub Actions." >&2
@@ -382,7 +444,7 @@ jobs:
       - validate-and-test
       - extract-and-transform
       - load-dry-run
-    if: inputs.load_mode == 'commit' && inputs.confirm_production_commit == 'COMMIT_PRODUCTION'
+    if: github.event_name == 'workflow_dispatch' && inputs.load_mode == 'commit' && inputs.confirm_production_commit == 'COMMIT_PRODUCTION'
     environment: production-load
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -451,7 +513,12 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           BATCH_ID: ${{ inputs.batch_id }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
+          if [ "${EVENT_NAME}" != "workflow_dispatch" ]; then
+            echo "SECURITY ABORT: Production commits are strictly forbidden outside manual workflow_dispatch." >&2
+            exit 1
+          fi
           if [ -e ".env" ]; then
             echo "SECURITY ABORT: .env files are forbidden in GitHub Actions." >&2
             exit 1
@@ -476,6 +543,7 @@ jobs:
     if: |
       always() &&
       !cancelled() &&
+      github.event_name == 'workflow_dispatch' &&
       needs.validate-and-test.result == 'success' &&
       needs.extract-and-transform.result == 'success' &&
       needs.load-dry-run.result == 'success' &&
