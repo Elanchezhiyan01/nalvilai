@@ -1,0 +1,946 @@
+[
+  {
+    "commodity": "Amaranthus",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Local"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Amla(Nelli Kai)",
+    "varieties": [
+      "Desi",
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Apple",
+    "varieties": [
+      "Other",
+      "Shimla"
+    ],
+    "grades": [
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Arecanut(Betelnut/Supari)",
+    "varieties": [
+      "Other",
+      "Red"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Arhar (Tur/Red Gram)(Whole)",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Ashgourd",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Bajra(Pearl Millet/Cumbu)",
+    "varieties": [
+      "Hybrid",
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Banana",
+    "varieties": [
+      "Nendran",
+      "Poovan",
+      "Red Banana"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 34
+  },
+  {
+    "commodity": "Banana - Green",
+    "varieties": [
+      "Local",
+      "Nendran"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Beans",
+    "varieties": [
+      "Local",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Beetroot",
+    "varieties": [
+      "Local",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Bengal Gram(Gram)(Whole)",
+    "varieties": [
+      "Desi",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Betal Leaves",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Bhindi(Ladies Finger)",
+    "varieties": [
+      "Hybrid",
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Bitter gourd",
+    "varieties": [
+      "Local",
+      "Long"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Black Gram (Urd Beans)(Whole)",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Black pepper",
+    "varieties": [
+      "Malabar",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Bottle gourd",
+    "varieties": [
+      "Local",
+      "Long"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Brinjal",
+    "varieties": [
+      "Long",
+      "Round"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Local"
+    ],
+    "observation_count": 34
+  },
+  {
+    "commodity": "Cabbage",
+    "varieties": [
+      "Green",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Capsicum",
+    "varieties": [
+      "Green",
+      "Other"
+    ],
+    "grades": [
+      "FAQ"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Cardamoms",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Carrot",
+    "varieties": [
+      "Local",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Cashewnuts",
+    "varieties": [
+      "Other",
+      "Whole"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Castor Seed",
+    "varieties": [
+      "Hybrid",
+      "Local"
+    ],
+    "grades": [
+      "FAQ"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Cauliflower",
+    "varieties": [
+      "Local",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Chikoos(Sapota)",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Chili Red",
+    "varieties": [
+      "Guntur",
+      "Local",
+      "Ramanathapuram Mundu"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Chow Chow",
+    "varieties": [
+      "Local",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Cluster beans",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Coconut",
+    "varieties": [
+      "Other",
+      "Tall"
+    ],
+    "grades": [
+      "Big",
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 35
+  },
+  {
+    "commodity": "Colacasia",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Coriander(Leaves)",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Local"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Corriander seed",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Cotton",
+    "varieties": [
+      "MCU-5",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Cowpea(Veg)",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Cucumbar(Kheera)",
+    "varieties": [
+      "Hybrid",
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Curry Leaves",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Local"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Drumstick",
+    "varieties": [
+      "Local",
+      "PKM-1"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Elephant Yam (Suran)",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Garlic",
+    "varieties": [
+      "Local",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Ginger(Green)",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Grapes",
+    "varieties": [
+      "Black",
+      "Green"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Green Chilli",
+    "varieties": [
+      "Guntur",
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 34
+  },
+  {
+    "commodity": "Green Gram (Moong)(Whole)",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Green Peas",
+    "varieties": [
+      "Local",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Groundnut",
+    "varieties": [
+      "TMV-7",
+      "VRI-2"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 34
+  },
+  {
+    "commodity": "Guava",
+    "varieties": [
+      "Local",
+      "Lucknow"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Jaggery",
+    "varieties": [
+      "Cane",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Jowar(Sorghum)",
+    "varieties": [
+      "Red",
+      "White"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Karbuja(Musk Melon)",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Knool Khol",
+    "varieties": [
+      "Local",
+      "Ooty"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Lemon",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Little gourd (Kundru)",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Maize",
+    "varieties": [
+      "Hybrid",
+      "Yellow"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Mango",
+    "varieties": [
+      "Alphonso",
+      "Banganapalli",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Mint(Pudina)",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Local"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Mousambi(Sweet Lime)",
+    "varieties": [
+      "Local",
+      "Other"
+    ],
+    "grades": [
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Mustard",
+    "varieties": [
+      "Black",
+      "Other"
+    ],
+    "grades": [
+      "FAQ"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Onion",
+    "varieties": [
+      "Big",
+      "Small (Sambar)"
+    ],
+    "grades": [
+      "FAQ",
+      "Local",
+      "Medium"
+    ],
+    "observation_count": 35
+  },
+  {
+    "commodity": "Onion Green",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Orange",
+    "varieties": [
+      "Nagpur",
+      "Other"
+    ],
+    "grades": [
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Paddy(Dhan)(Common)",
+    "varieties": [
+      "ADT-43",
+      "BPT-5204",
+      "IR-20"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 34
+  },
+  {
+    "commodity": "Papaya",
+    "varieties": [
+      "Local",
+      "Red Lady"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Pineapple",
+    "varieties": [
+      "Mauritius",
+      "Other"
+    ],
+    "grades": [
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Pomegranate",
+    "varieties": [
+      "Bhagwa",
+      "Other"
+    ],
+    "grades": [
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Potato",
+    "varieties": [
+      "Ooty"
+    ],
+    "grades": [
+      "Big",
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 34
+  },
+  {
+    "commodity": "Pumpkin",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Raddish",
+    "varieties": [
+      "Local",
+      "White"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Ragi (Finger Millet)",
+    "varieties": [
+      "CO-15",
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Rice",
+    "varieties": [
+      "Coarse",
+      "Ponni"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Ridgeguard(Tori)",
+    "varieties": [
+      "Local",
+      "Long"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Sesamum(Sesame,Gingelly,Til)",
+    "varieties": [
+      "Black",
+      "White"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Snakeguard",
+    "varieties": [
+      "Local",
+      "Long"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Spinach",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Local"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Sweet Potato",
+    "varieties": [
+      "Local"
+    ],
+    "grades": [
+      "FAQ",
+      "Medium"
+    ],
+    "observation_count": 18
+  },
+  {
+    "commodity": "Tamarind Fruit",
+    "varieties": [
+      "Desi",
+      "Other"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A"
+    ],
+    "observation_count": 19
+  },
+  {
+    "commodity": "Tomato",
+    "varieties": [
+      "Desi (Nattu)",
+      "Hybrid"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Local",
+      "Medium"
+    ],
+    "observation_count": 37
+  },
+  {
+    "commodity": "Turmeric",
+    "varieties": [
+      "Bulb",
+      "Finger"
+    ],
+    "grades": [
+      "FAQ",
+      "Grade A",
+      "Medium"
+    ],
+    "observation_count": 34
+  }
+]

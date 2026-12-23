@@ -1,0 +1,2102 @@
+[
+  {
+    "market_id": 211,
+    "state": "Tamil Nadu",
+    "district": "Ariyalur",
+    "market_name": "Ariyalur(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.1401,
+    "longitude": 79.0754,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 212,
+    "state": "Tamil Nadu",
+    "district": "Ariyalur",
+    "market_name": "Jeyankondam (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.2163,
+    "longitude": 79.3908,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 213,
+    "state": "Tamil Nadu",
+    "district": "Chengalpattu",
+    "market_name": "Chengalpet(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.6931,
+    "longitude": 79.9754,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 214,
+    "state": "Tamil Nadu",
+    "district": "Chengalpattu",
+    "market_name": "Guduvancheri(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.8467,
+    "longitude": 80.0631,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 215,
+    "state": "Tamil Nadu",
+    "district": "Chengalpattu",
+    "market_name": "Jameenrayapettai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9519,
+    "longitude": 80.1419,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 216,
+    "state": "Tamil Nadu",
+    "district": "Chengalpattu",
+    "market_name": "Madhuranthagam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.5089,
+    "longitude": 79.8842,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 217,
+    "state": "Tamil Nadu",
+    "district": "Chengalpattu",
+    "market_name": "Medavakkam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9186,
+    "longitude": 80.1914,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 218,
+    "state": "Tamil Nadu",
+    "district": "Chengalpattu",
+    "market_name": "Nanganallur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9819,
+    "longitude": 80.1878,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 219,
+    "state": "Tamil Nadu",
+    "district": "Chengalpattu",
+    "market_name": "Pallavaram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.968,
+    "longitude": 80.1503,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 220,
+    "state": "Tamil Nadu",
+    "district": "Chengalpattu",
+    "market_name": "Thirukalukundram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.6089,
+    "longitude": 80.0558,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 221,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Kurichi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9458,
+    "longitude": 76.9689,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 222,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Mettupalayam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.2989,
+    "longitude": 76.9458,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 223,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Pollachi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.6589,
+    "longitude": 77.0089,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 224,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Rspuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": null,
+    "longitude": null,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 225,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Singanallur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.0042,
+    "longitude": 77.0243,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 226,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Sulur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.0289,
+    "longitude": 77.1289,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 227,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Sundarapuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9619,
+    "longitude": 76.9742,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 228,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Udumalpet Apmc",
+    "market_type": "APMC",
+    "latitude": null,
+    "longitude": null,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 229,
+    "state": "Tamil Nadu",
+    "district": "Coimbatore",
+    "market_name": "Vadavalli(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.0242,
+    "longitude": 76.9042,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 230,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Chidambaram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.3992,
+    "longitude": 79.6936,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 231,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Cuddalore Apmc",
+    "market_type": "APMC",
+    "latitude": 11.7561,
+    "longitude": 79.7619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 232,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Cuddalore(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.7481,
+    "longitude": 79.7714,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 233,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Kurinchipadi Apmc",
+    "market_type": "APMC",
+    "latitude": 11.5689,
+    "longitude": 79.5889,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 234,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Panruti Apmc",
+    "market_type": "APMC",
+    "latitude": 11.7644,
+    "longitude": 79.5481,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 235,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Panruti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.7714,
+    "longitude": 79.5539,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 236,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Shrimushnam Apmc",
+    "market_type": "APMC",
+    "latitude": 11.4019,
+    "longitude": 79.4069,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 237,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Vadalur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.5542,
+    "longitude": 79.5519,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 238,
+    "state": "Tamil Nadu",
+    "district": "Cuddalore",
+    "market_name": "Viruthachalam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.5036,
+    "longitude": 79.3258,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 239,
+    "state": "Tamil Nadu",
+    "district": "Dharmapuri",
+    "market_name": "Ajattihalli(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": null,
+    "longitude": null,
+    "verification_status": "NEEDS_REVIEW"
+  },
+  {
+    "market_id": 240,
+    "state": "Tamil Nadu",
+    "district": "Dharmapuri",
+    "market_name": "Dharmapuri(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.1358,
+    "longitude": 78.1589,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 241,
+    "state": "Tamil Nadu",
+    "district": "Dharmapuri",
+    "market_name": "Harur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.0619,
+    "longitude": 78.4958,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 242,
+    "state": "Tamil Nadu",
+    "district": "Dharmapuri",
+    "market_name": "Karimangalam(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.3067,
+    "longitude": 78.2089,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 243,
+    "state": "Tamil Nadu",
+    "district": "Dharmapuri",
+    "market_name": "Palacode(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.3089,
+    "longitude": 78.0819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 244,
+    "state": "Tamil Nadu",
+    "district": "Dharmapuri",
+    "market_name": "Pennagaram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.1389,
+    "longitude": 77.8967,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 245,
+    "state": "Tamil Nadu",
+    "district": "Dindigul",
+    "market_name": "Chinnalapatti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.2858,
+    "longitude": 77.9286,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 246,
+    "state": "Tamil Nadu",
+    "district": "Dindigul",
+    "market_name": "Dindigul(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.3644,
+    "longitude": 77.9739,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 247,
+    "state": "Tamil Nadu",
+    "district": "Dindigul",
+    "market_name": "Kodaikkanal(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.2381,
+    "longitude": 77.4892,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 248,
+    "state": "Tamil Nadu",
+    "district": "Dindigul",
+    "market_name": "Palani(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.4503,
+    "longitude": 77.5192,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 249,
+    "state": "Tamil Nadu",
+    "district": "Dindigul",
+    "market_name": "Vedasanthur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.5342,
+    "longitude": 77.9519,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 250,
+    "state": "Tamil Nadu",
+    "district": "Erode",
+    "market_name": "Alangeyam Apmc",
+    "market_type": "APMC",
+    "latitude": 10.7377,
+    "longitude": 77.5221,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 251,
+    "state": "Tamil Nadu",
+    "district": "Erode",
+    "market_name": "Gobichettipalayam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.4542,
+    "longitude": 77.4358,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 252,
+    "state": "Tamil Nadu",
+    "district": "Erode",
+    "market_name": "Periyar Nagar(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.3342,
+    "longitude": 77.7289,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 253,
+    "state": "Tamil Nadu",
+    "district": "Erode",
+    "market_name": "Perundurai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.2758,
+    "longitude": 77.5847,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 254,
+    "state": "Tamil Nadu",
+    "district": "Erode",
+    "market_name": "Sampath Nagar(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.3486,
+    "longitude": 77.7125,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 255,
+    "state": "Tamil Nadu",
+    "district": "Erode",
+    "market_name": "Sathiyamagalam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.5036,
+    "longitude": 77.2411,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 256,
+    "state": "Tamil Nadu",
+    "district": "Erode",
+    "market_name": "Thalavadi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.7889,
+    "longitude": 77.0189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 257,
+    "state": "Tamil Nadu",
+    "district": "Kallakuruchi",
+    "market_name": "Kallakurichi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.7381,
+    "longitude": 78.9619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 258,
+    "state": "Tamil Nadu",
+    "district": "Kallakuruchi",
+    "market_name": "Sankarapuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.8892,
+    "longitude": 78.9114,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 259,
+    "state": "Tamil Nadu",
+    "district": "Kallakuruchi",
+    "market_name": "Thirunavalur Apmc",
+    "market_type": "APMC",
+    "latitude": 11.7858,
+    "longitude": 79.3519,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 260,
+    "state": "Tamil Nadu",
+    "district": "Kancheepuram",
+    "market_name": "Kancheepuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.8342,
+    "longitude": 79.7036,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 261,
+    "state": "Tamil Nadu",
+    "district": "Kancheepuram",
+    "market_name": "Kundrathur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9981,
+    "longitude": 80.0958,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 262,
+    "state": "Tamil Nadu",
+    "district": "Kancheepuram",
+    "market_name": "Padappai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.8942,
+    "longitude": 80.0189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 263,
+    "state": "Tamil Nadu",
+    "district": "Kancheepuram",
+    "market_name": "Sunguvarchatram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9158,
+    "longitude": 79.7942,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 264,
+    "state": "Tamil Nadu",
+    "district": "Karur",
+    "market_name": "Gandhigramam(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9389,
+    "longitude": 78.0942,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 265,
+    "state": "Tamil Nadu",
+    "district": "Karur",
+    "market_name": "Irumboothipatty Apmc",
+    "market_type": "APMC",
+    "latitude": 10.7089,
+    "longitude": 78.2519,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 266,
+    "state": "Tamil Nadu",
+    "district": "Karur",
+    "market_name": "Karur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9601,
+    "longitude": 78.0767,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 267,
+    "state": "Tamil Nadu",
+    "district": "Karur",
+    "market_name": "Kulithalai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9319,
+    "longitude": 78.4219,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 268,
+    "state": "Tamil Nadu",
+    "district": "Karur",
+    "market_name": "Pallapatti (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.7489,
+    "longitude": 78.0189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 269,
+    "state": "Tamil Nadu",
+    "district": "Karur",
+    "market_name": "Velayuthampalayam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.0889,
+    "longitude": 78.0067,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 270,
+    "state": "Tamil Nadu",
+    "district": "Karur",
+    "market_name": "Vengamedu(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9789,
+    "longitude": 78.0819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 271,
+    "state": "Tamil Nadu",
+    "district": "Krishnagiri",
+    "market_name": "Avallapalli(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.7242,
+    "longitude": 77.8489,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 272,
+    "state": "Tamil Nadu",
+    "district": "Krishnagiri",
+    "market_name": "Denkanikottai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.5258,
+    "longitude": 77.7889,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 273,
+    "state": "Tamil Nadu",
+    "district": "Krishnagiri",
+    "market_name": "Hosur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.7408,
+    "longitude": 77.8253,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 274,
+    "state": "Tamil Nadu",
+    "district": "Krishnagiri",
+    "market_name": "Kaveripattinam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.4289,
+    "longitude": 78.2189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 275,
+    "state": "Tamil Nadu",
+    "district": "Krishnagiri",
+    "market_name": "Krishnagiri(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.5289,
+    "longitude": 78.2142,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 276,
+    "state": "Tamil Nadu",
+    "district": "Madurai",
+    "market_name": "Anaiyur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.9642,
+    "longitude": 78.1189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 277,
+    "state": "Tamil Nadu",
+    "district": "Madurai",
+    "market_name": "Anna Nagar(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.9214,
+    "longitude": 78.1519,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 278,
+    "state": "Tamil Nadu",
+    "district": "Madurai",
+    "market_name": "Chokkikulam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.9342,
+    "longitude": 78.1342,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 279,
+    "state": "Tamil Nadu",
+    "district": "Madurai",
+    "market_name": "Melur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.0319,
+    "longitude": 78.3342,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 280,
+    "state": "Tamil Nadu",
+    "district": "Madurai",
+    "market_name": "Palanganatham(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.9042,
+    "longitude": 78.1019,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 281,
+    "state": "Tamil Nadu",
+    "district": "Madurai",
+    "market_name": "Thirumangalam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.8242,
+    "longitude": 77.9889,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 282,
+    "state": "Tamil Nadu",
+    "district": "Madurai",
+    "market_name": "Usilampatti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.9689,
+    "longitude": 77.7942,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 283,
+    "state": "Tamil Nadu",
+    "district": "Nagapattinam",
+    "market_name": "Mayiladuthurai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.1042,
+    "longitude": 79.6542,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 284,
+    "state": "Tamil Nadu",
+    "district": "Nagapattinam",
+    "market_name": "Nagapattinam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.7658,
+    "longitude": 79.8428,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 285,
+    "state": "Tamil Nadu",
+    "district": "Nagapattinam",
+    "market_name": "Sirkali(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.2389,
+    "longitude": 79.7342,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 286,
+    "state": "Tamil Nadu",
+    "district": "Nagapattinam",
+    "market_name": "Vedaranyam(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.3742,
+    "longitude": 79.8519,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 287,
+    "state": "Tamil Nadu",
+    "district": "Nagercoil (Kannyiakumari)",
+    "market_name": "Myladi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 8.1589,
+    "longitude": 77.5189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 288,
+    "state": "Tamil Nadu",
+    "district": "Nagercoil (Kannyiakumari)",
+    "market_name": "Vadaseri Apmc",
+    "market_type": "APMC",
+    "latitude": 8.1942,
+    "longitude": 77.4319,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 289,
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "market_name": "Kumarapalayam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.4467,
+    "longitude": 77.7019,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 290,
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "market_name": "Mohanur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.0542,
+    "longitude": 78.1469,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 291,
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "market_name": "Namakkal Apmc",
+    "market_type": "APMC",
+    "latitude": 11.2242,
+    "longitude": 78.1719,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 292,
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "market_name": "Namakkal(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.2189,
+    "longitude": 78.1678,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 293,
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "market_name": "Paramathivelur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.1119,
+    "longitude": 78.0058,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 294,
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "market_name": "Rasipuram Apmc",
+    "market_type": "APMC",
+    "latitude": 11.4589,
+    "longitude": 78.1819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 295,
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "market_name": "Rasipuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.4642,
+    "longitude": 78.1758,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 296,
+    "state": "Tamil Nadu",
+    "district": "Namakkal",
+    "market_name": "Tiruchengode Apmc",
+    "market_type": "APMC",
+    "latitude": 11.3789,
+    "longitude": 77.8967,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 297,
+    "state": "Tamil Nadu",
+    "district": "Perambalur",
+    "market_name": "Perambalur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.2342,
+    "longitude": 78.8789,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 298,
+    "state": "Tamil Nadu",
+    "district": "Pudukkottai",
+    "market_name": "Alangudi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.3642,
+    "longitude": 78.9819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 299,
+    "state": "Tamil Nadu",
+    "district": "Pudukkottai",
+    "market_name": "Aranthangi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.1642,
+    "longitude": 78.9958,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 300,
+    "state": "Tamil Nadu",
+    "district": "Pudukkottai",
+    "market_name": "Gandarvakottai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.5989,
+    "longitude": 78.9619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 301,
+    "state": "Tamil Nadu",
+    "district": "Pudukkottai",
+    "market_name": "Karambakkudi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.4589,
+    "longitude": 79.1319,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 302,
+    "state": "Tamil Nadu",
+    "district": "Pudukkottai",
+    "market_name": "Ponnamaravathi(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.2389,
+    "longitude": 78.5319,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 303,
+    "state": "Tamil Nadu",
+    "district": "Pudukkottai",
+    "market_name": "Pudukottai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.3833,
+    "longitude": 78.8001,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 304,
+    "state": "Tamil Nadu",
+    "district": "Pudukkottai",
+    "market_name": "Viralimalai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.6089,
+    "longitude": 78.5419,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 305,
+    "state": "Tamil Nadu",
+    "district": "Ramanathapuram",
+    "market_name": "Kamuthi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.4289,
+    "longitude": 78.3619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 306,
+    "state": "Tamil Nadu",
+    "district": "Ramanathapuram",
+    "market_name": "Paramakudi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.5442,
+    "longitude": 78.5889,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 307,
+    "state": "Tamil Nadu",
+    "district": "Ramanathapuram",
+    "market_name": "Ramanathapuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.3642,
+    "longitude": 78.8319,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 308,
+    "state": "Tamil Nadu",
+    "district": "Ranipet",
+    "market_name": "Arcot(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9036,
+    "longitude": 79.3342,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 309,
+    "state": "Tamil Nadu",
+    "district": "Ranipet",
+    "market_name": "Ranipettai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9289,
+    "longitude": 79.3319,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 310,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Ammapet(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.6542,
+    "longitude": 78.1819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 311,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Athur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.5942,
+    "longitude": 78.5989,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 312,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Attayampatti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.5342,
+    "longitude": 78.0619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 313,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Edapadi (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.5819,
+    "longitude": 77.8489,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 314,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Elampillai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.5719,
+    "longitude": 78.0289,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 315,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Hasthampatti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.6789,
+    "longitude": 78.1589,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 316,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Jalagandapuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.7019,
+    "longitude": 77.8819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 317,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Mecheri(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.8319,
+    "longitude": 77.9419,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 318,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Mettur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.7942,
+    "longitude": 77.8019,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 319,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Sooramangalam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.6742,
+    "longitude": 78.1189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 320,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Thammampatti (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.4589,
+    "longitude": 78.4989,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 321,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Thathakapatti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.6319,
+    "longitude": 78.1489,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 322,
+    "state": "Tamil Nadu",
+    "district": "Salem",
+    "market_name": "Vazhapadi(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.6542,
+    "longitude": 78.3989,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 323,
+    "state": "Tamil Nadu",
+    "district": "Sivaganga",
+    "market_name": "Devakottai (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.9489,
+    "longitude": 78.8258,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 324,
+    "state": "Tamil Nadu",
+    "district": "Sivaganga",
+    "market_name": "Karaikudi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.0719,
+    "longitude": 78.7842,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 325,
+    "state": "Tamil Nadu",
+    "district": "Sivaganga",
+    "market_name": "Singampunari(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.1889,
+    "longitude": 78.4289,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 326,
+    "state": "Tamil Nadu",
+    "district": "Sivaganga",
+    "market_name": "Sivagangai (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.8458,
+    "longitude": 78.4819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 327,
+    "state": "Tamil Nadu",
+    "district": "Sivaganga",
+    "market_name": "Tirupatthur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.1142,
+    "longitude": 78.6189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 328,
+    "state": "Tamil Nadu",
+    "district": "Tenkasi",
+    "market_name": "Pavoorchatram Apmc",
+    "market_type": "APMC",
+    "latitude": 8.9042,
+    "longitude": 77.3819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 329,
+    "state": "Tamil Nadu",
+    "district": "Tenkasi",
+    "market_name": "Sankarankoil(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.1742,
+    "longitude": 77.5358,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 330,
+    "state": "Tamil Nadu",
+    "district": "Tenkasi",
+    "market_name": "Tenkasi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 8.9619,
+    "longitude": 77.3142,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 331,
+    "state": "Tamil Nadu",
+    "district": "Thanjavur",
+    "market_name": "Budalur Apmc",
+    "market_type": "APMC",
+    "latitude": 10.7989,
+    "longitude": 79.0319,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 332,
+    "state": "Tamil Nadu",
+    "district": "Thanjavur",
+    "market_name": "Kumbakonam (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9575,
+    "longitude": 79.3842,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 333,
+    "state": "Tamil Nadu",
+    "district": "Thanjavur",
+    "market_name": "Papanasam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9242,
+    "longitude": 79.2789,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 334,
+    "state": "Tamil Nadu",
+    "district": "Thanjavur",
+    "market_name": "Pattukottai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.4286,
+    "longitude": 79.3175,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 335,
+    "state": "Tamil Nadu",
+    "district": "Thanjavur",
+    "market_name": "Peravurani(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.2942,
+    "longitude": 79.1689,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 336,
+    "state": "Tamil Nadu",
+    "district": "Thanjavur",
+    "market_name": "Thanjavur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.7936,
+    "longitude": 79.1378,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 337,
+    "state": "Tamil Nadu",
+    "district": "Thanjavur",
+    "market_name": "Tirukattupalli(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.8489,
+    "longitude": 78.9519,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 338,
+    "state": "Tamil Nadu",
+    "district": "The Nilgiris",
+    "market_name": "Coonoor(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.3531,
+    "longitude": 76.7958,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 339,
+    "state": "Tamil Nadu",
+    "district": "The Nilgiris",
+    "market_name": "Gudalur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.5064,
+    "longitude": 76.4947,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 340,
+    "state": "Tamil Nadu",
+    "district": "The Nilgiris",
+    "market_name": "Udhagamandalam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.4064,
+    "longitude": 76.6961,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 341,
+    "state": "Tamil Nadu",
+    "district": "Theni",
+    "market_name": "Andipatti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.0058,
+    "longitude": 77.6258,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 342,
+    "state": "Tamil Nadu",
+    "district": "Theni",
+    "market_name": "Bodinayakanur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.0108,
+    "longitude": 77.3489,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 343,
+    "state": "Tamil Nadu",
+    "district": "Theni",
+    "market_name": "Chinnamanur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.8419,
+    "longitude": 77.3819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 344,
+    "state": "Tamil Nadu",
+    "district": "Theni",
+    "market_name": "Devaram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.8719,
+    "longitude": 77.2889,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 345,
+    "state": "Tamil Nadu",
+    "district": "Theni",
+    "market_name": "Kambam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.7347,
+    "longitude": 77.2819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 346,
+    "state": "Tamil Nadu",
+    "district": "Theni",
+    "market_name": "Periyakulam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.1189,
+    "longitude": 77.5469,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 347,
+    "state": "Tamil Nadu",
+    "district": "Theni",
+    "market_name": "Theni(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.0104,
+    "longitude": 77.4768,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 348,
+    "state": "Tamil Nadu",
+    "district": "Thiruchirappalli",
+    "market_name": "Kknagar(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.7816,
+    "longitude": 78.6948,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 349,
+    "state": "Tamil Nadu",
+    "district": "Thiruchirappalli",
+    "market_name": "Lalgudi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.8697,
+    "longitude": 78.8131,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 350,
+    "state": "Tamil Nadu",
+    "district": "Thiruchirappalli",
+    "market_name": "Manachanallur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9089,
+    "longitude": 78.7019,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 351,
+    "state": "Tamil Nadu",
+    "district": "Thiruchirappalli",
+    "market_name": "Manapparai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.6067,
+    "longitude": 78.4144,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 352,
+    "state": "Tamil Nadu",
+    "district": "Thiruchirappalli",
+    "market_name": "Musiri(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9419,
+    "longitude": 78.4489,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 353,
+    "state": "Tamil Nadu",
+    "district": "Thiruchirappalli",
+    "market_name": "Thiruverumbur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.7892,
+    "longitude": 78.7842,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 354,
+    "state": "Tamil Nadu",
+    "district": "Thiruchirappalli",
+    "market_name": "Thuraiyur Apmc",
+    "market_type": "APMC",
+    "latitude": 11.1442,
+    "longitude": 78.5958,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 355,
+    "state": "Tamil Nadu",
+    "district": "Thirunelveli",
+    "market_name": "Ambasamudram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 8.7067,
+    "longitude": 77.4558,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 356,
+    "state": "Tamil Nadu",
+    "district": "Thirunelveli",
+    "market_name": "Kandiyaperi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 8.7428,
+    "longitude": 77.6975,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 357,
+    "state": "Tamil Nadu",
+    "district": "Thirunelveli",
+    "market_name": "Melapalayam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 8.7067,
+    "longitude": 77.7214,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 358,
+    "state": "Tamil Nadu",
+    "district": "Thirunelveli",
+    "market_name": "Ngo Colony(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 8.7189,
+    "longitude": 77.7558,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 359,
+    "state": "Tamil Nadu",
+    "district": "Thirunelveli",
+    "market_name": "Palayamkottai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 8.7186,
+    "longitude": 77.7461,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 360,
+    "state": "Tamil Nadu",
+    "district": "Thirunelveli",
+    "market_name": "Sankarankovil Apmc",
+    "market_type": "APMC",
+    "latitude": 9.1719,
+    "longitude": 77.5319,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 361,
+    "state": "Tamil Nadu",
+    "district": "Thirupathur",
+    "market_name": "Natrampalli(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.6142,
+    "longitude": 78.5289,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 362,
+    "state": "Tamil Nadu",
+    "district": "Thirupathur",
+    "market_name": "Vaniyampadi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.6842,
+    "longitude": 78.6189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 363,
+    "state": "Tamil Nadu",
+    "district": "Thirupur",
+    "market_name": "Dharapuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.7319,
+    "longitude": 77.5289,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 364,
+    "state": "Tamil Nadu",
+    "district": "Thirupur",
+    "market_name": "Kangayam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.0058,
+    "longitude": 77.5619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 365,
+    "state": "Tamil Nadu",
+    "district": "Thirupur",
+    "market_name": "Palladam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.9989,
+    "longitude": 77.2889,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 366,
+    "state": "Tamil Nadu",
+    "district": "Thirupur",
+    "market_name": "Tiruppur (North) (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": null,
+    "longitude": null,
+    "verification_status": "NEEDS_REVIEW"
+  },
+  {
+    "market_id": 367,
+    "state": "Tamil Nadu",
+    "district": "Thirupur",
+    "market_name": "Tiruppur (South) (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.0863,
+    "longitude": 77.3492,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 368,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Arani Apmc",
+    "market_type": "APMC",
+    "latitude": 12.6689,
+    "longitude": 79.2789,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 369,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Arani(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.6719,
+    "longitude": 79.2842,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 370,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Chengam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.3089,
+    "longitude": 78.8019,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 371,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Chetpet Apmc",
+    "market_type": "APMC",
+    "latitude": 12.4719,
+    "longitude": 79.3519,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 372,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Cheyyar(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.6589,
+    "longitude": 79.5419,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 373,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Keelpennathur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.2489,
+    "longitude": 79.2242,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 374,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Polur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.5058,
+    "longitude": 79.1242,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 375,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Tamarainagar(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.2411,
+    "longitude": 79.0619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 376,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Tiruvannamalai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.2253,
+    "longitude": 79.0747,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 377,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Vandavasi Apmc",
+    "market_type": "APMC",
+    "latitude": 12.4989,
+    "longitude": 79.6136,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 378,
+    "state": "Tamil Nadu",
+    "district": "Thiruvannamalai",
+    "market_name": "Vandavasi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.5036,
+    "longitude": 79.6089,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 379,
+    "state": "Tamil Nadu",
+    "district": "Thiruvarur",
+    "market_name": "Mannargudi I(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.6658,
+    "longitude": 79.4442,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 380,
+    "state": "Tamil Nadu",
+    "district": "Thiruvarur",
+    "market_name": "Mannargudi Ii(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": null,
+    "longitude": null,
+    "verification_status": "NEEDS_REVIEW"
+  },
+  {
+    "market_id": 381,
+    "state": "Tamil Nadu",
+    "district": "Thiruvarur",
+    "market_name": "Muthupettai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.4042,
+    "longitude": 79.5089,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 382,
+    "state": "Tamil Nadu",
+    "district": "Thiruvarur",
+    "market_name": "Needamangalam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.7742,
+    "longitude": 79.4189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 383,
+    "state": "Tamil Nadu",
+    "district": "Thiruvarur",
+    "market_name": "Tiruthuraipoondi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.5342,
+    "longitude": 79.6458,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 384,
+    "state": "Tamil Nadu",
+    "district": "Thiruvarur",
+    "market_name": "Tiruvarur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 10.7719,
+    "longitude": 79.6389,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 385,
+    "state": "Tamil Nadu",
+    "district": "Thiruvarur",
+    "market_name": "Valangaiman Apmc",
+    "market_type": "APMC",
+    "latitude": 10.8842,
+    "longitude": 79.3919,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 386,
+    "state": "Tamil Nadu",
+    "district": "Thiruvellore",
+    "market_name": "Naravarikuppam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 13.1958,
+    "longitude": 80.1875,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 387,
+    "state": "Tamil Nadu",
+    "district": "Thiruvellore",
+    "market_name": "Paruthipattu(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 13.1092,
+    "longitude": 80.0911,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 388,
+    "state": "Tamil Nadu",
+    "district": "Thiruvellore",
+    "market_name": "Perambakkam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 13.0319,
+    "longitude": 79.8058,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 389,
+    "state": "Tamil Nadu",
+    "district": "Thiruvellore",
+    "market_name": "Tiruthani(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 13.1786,
+    "longitude": 79.6339,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 390,
+    "state": "Tamil Nadu",
+    "district": "Thiruvellore",
+    "market_name": "Tiruvallur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 13.1436,
+    "longitude": 79.9078,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 391,
+    "state": "Tamil Nadu",
+    "district": "Thiruvellore",
+    "market_name": "Tiruvellore Apmc",
+    "market_type": "APMC",
+    "latitude": 13.1389,
+    "longitude": 79.9119,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 392,
+    "state": "Tamil Nadu",
+    "district": "Tuticorin",
+    "market_name": "Kovilpatti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.1742,
+    "longitude": 77.8689,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 393,
+    "state": "Tamil Nadu",
+    "district": "Tuticorin",
+    "market_name": "Sathankulam Apmc",
+    "market_type": "APMC",
+    "latitude": 8.4419,
+    "longitude": 77.9119,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 394,
+    "state": "Tamil Nadu",
+    "district": "Tuticorin",
+    "market_name": "Tuticorin(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 8.8053,
+    "longitude": 78.1458,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 395,
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "market_name": "Ammoor Apmc",
+    "market_type": "APMC",
+    "latitude": 12.9642,
+    "longitude": 79.3619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 396,
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "market_name": "Gudiyatham(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9467,
+    "longitude": 78.8719,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 397,
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "market_name": "Kahithapattarai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9258,
+    "longitude": 79.1419,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 398,
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "market_name": "Katpadi (Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9781,
+    "longitude": 79.1342,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 399,
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "market_name": "Pallikonda(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.9067,
+    "longitude": 78.9342,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 400,
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "market_name": "Perampet(Uzhavar Sandhai)",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": null,
+    "longitude": null,
+    "verification_status": "NEEDS_REVIEW"
+  },
+  {
+    "market_id": 401,
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "market_name": "Thirupathur Apmc",
+    "market_type": "APMC",
+    "latitude": 12.4958,
+    "longitude": 78.5689,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 402,
+    "state": "Tamil Nadu",
+    "district": "Vellore",
+    "market_name": "Vellore Apmc",
+    "market_type": "APMC",
+    "latitude": 12.9189,
+    "longitude": 79.1311,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 403,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Avalurpet Apmc",
+    "market_type": "APMC",
+    "latitude": 12.3167,
+    "longitude": 79.2819,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 404,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Gingee(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 12.2536,
+    "longitude": 79.4189,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 405,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Kallakurichi Apmc",
+    "market_type": "APMC",
+    "latitude": 11.7428,
+    "longitude": 78.9567,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 406,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Sangarapuram Apmc",
+    "market_type": "APMC",
+    "latitude": 11.8842,
+    "longitude": 78.9158,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 407,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Thirukovilur Apmc",
+    "market_type": "APMC",
+    "latitude": 11.9567,
+    "longitude": 79.2019,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 408,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Tindivanam Apmc",
+    "market_type": "APMC",
+    "latitude": 12.2289,
+    "longitude": 79.6508,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 409,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Ulundurpettai Apmc",
+    "market_type": "APMC",
+    "latitude": 11.6889,
+    "longitude": 79.2889,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 410,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Vikkiravandi Apmc",
+    "market_type": "APMC",
+    "latitude": 12.0367,
+    "longitude": 79.5319,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 411,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Villupuram Apmc",
+    "market_type": "APMC",
+    "latitude": 11.9489,
+    "longitude": 79.4975,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 412,
+    "state": "Tamil Nadu",
+    "district": "Villupuram",
+    "market_name": "Villupuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 11.9401,
+    "longitude": 79.4861,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 413,
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "market_name": "Aruppukottai(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.5119,
+    "longitude": 78.0989,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 414,
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "market_name": "Kariyapatti(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.6742,
+    "longitude": 78.0989,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 415,
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "market_name": "Rajapalayam(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.4536,
+    "longitude": 77.5542,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 416,
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "market_name": "Sathur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.3642,
+    "longitude": 77.9289,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 417,
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "market_name": "Sivakasi(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.4536,
+    "longitude": 77.7981,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 418,
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "market_name": "Srivilliputhur(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.5108,
+    "longitude": 77.6339,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 419,
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "market_name": "Thalavaipuram(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.3689,
+    "longitude": 77.4619,
+    "verification_status": "verified"
+  },
+  {
+    "market_id": 420,
+    "state": "Tamil Nadu",
+    "district": "Virudhunagar",
+    "market_name": "Virudhunagar(Uzhavar Sandhai )",
+    "market_type": "Uzhavar Sandhai",
+    "latitude": 9.5872,
+    "longitude": 77.9514,
+    "verification_status": "verified"
+  }
+]

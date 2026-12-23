@@ -1,0 +1,177 @@
+:root {
+  /* Light Surfaces & Ice Neutral Ramp */
+  --bg-page: var(--background);
+  --bg-sidebar: var(--sidebar);
+  --bg-card: var(--card);
+  --bg-raised: var(--secondary);
+  --bg-hover: #d3e5f4;
+  --pill-glass: rgba(255, 255, 255, 0.88);
+  --drawer-backdrop: rgba(9, 19, 26, 0.36);
+
+  /* Ink Roles */
+  --text-primary: var(--foreground);
+  --text-secondary: var(--secondary-foreground);
+  --text-muted: var(--muted-foreground);
+
+  /* Hairlines */
+  --border-hairline: var(--border);
+  --border-strong: rgba(9, 19, 26, 0.22);
+  --border-subtle: rgba(9, 19, 26, 0.06);
+
+  /* Primary Living Accent: Emerald (#00a33d / #28bc5e) */
+  --accent-surface: var(--primary);
+  --accent-hover: #008932;
+  --accent-ink: #007a2e;
+  --accent-soft: rgba(0, 163, 61, 0.1);
+  --accent-border: rgba(0, 163, 61, 0.3);
+  --on-accent: var(--primary-foreground);
+
+  --brand: #166534;
+  --paper: #fffdf7;
+  --crate-wood: #9a6a35;
+  --crate-wood-dark: #7a5226;
+  --accent-yellow: #e6b422;
+  --accent-yellow-ink: #2a2208;
+  --ink: var(--foreground);
+  --muted-ink: var(--muted-foreground);
+
+  /* Semantic Status Tones */
+  --positive: #00a33d;
+  --positive-ink: #007a2e;
+  --positive-bg: rgba(0, 163, 61, 0.09);
+  --positive-border: rgba(0, 163, 61, 0.28);
+
+  --negative: var(--destructive);
+  --negative-ink: #b91c26;
+  --negative-bg: rgba(242, 42, 54, 0.09);
+  --negative-border: rgba(242, 42, 54, 0.28);
+
+  --warning: var(--chart-3);
+  --warning-ink: #b44b00;
+  --warning-bg: rgba(244, 104, 0, 0.09);
+  --warning-border: rgba(244, 104, 0, 0.28);
+
+  /* Chart Series Tokens */
+  --chart-neutral: #c3d4e2;
+  --chart-neutral-strong: #6e7d87;
+  --chart-accent: var(--chart-1);
+  --chart-charcoal: var(--chart-2);
+  --chart-grid: rgba(9, 19, 26, 0.08);
+  --chart-axis: rgba(9, 19, 26, 0.18);
+
+  /* Typography */
+  --font-en: var(--font-sans);
+  --font-ta: "Mukta Malar", "Noto Sans Tamil", "Space Grotesk", sans-serif;
+  --font-serif-active: var(--font-serif);
+  --font-active: var(--font-ta);
+
+  --leading-body: 1.6;
+  --leading-heading: 1.35;
+  --tracking-display: var(--letter-spacing, 0em);
+
+  /* 4px Spacing Scale */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Nested Radii keyed to --radius (0.75rem light / 0.625rem dark) */
+  --radius-xs: calc(var(--radius) * 0.45);
+  --radius-sm: calc(var(--radius) * 0.72);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.33);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-offset-x) var(--shadow-offset-y) var(--shadow-blur)
+    var(--shadow-spread) rgba(9, 19, 26, 0.08);
+  --shadow-md: 0 8px 24px rgba(9, 19, 26, 0.1);
+
+  /* Z-index */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-modal: 100;
+
+  /* Single Motion Curve */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+}
+
+.dark {
+  --bg-page: var(--background);
+  --bg-sidebar: var(--sidebar);
+  --bg-card: var(--card);
+  --bg-raised: var(--secondary);
+  --bg-hover: #212e38;
+  --pill-glass: rgba(9, 19, 26, 0.88);
+  --drawer-backdrop: rgba(2, 8, 14, 0.65);
+
+  --text-primary: var(--foreground);
+  --text-secondary: var(--secondary-foreground);
+  --text-muted: var(--muted-foreground);
+
+  --border-hairline: var(--border);
+  --border-strong: rgba(233, 240, 245, 0.18);
+  --border-subtle: rgba(233, 240, 245, 0.07);
+
+  --accent-surface: var(--primary);
+  --accent-hover: #32c364;
+  --accent-ink: #32c364;
+  --accent-soft: rgba(47, 188, 91, 0.14);
+  --accent-border: rgba(47, 188, 91, 0.36);
+  --on-accent: var(--primary-foreground);
+
+  --brand: #4ade80;
+  --paper: #20281f;
+  --crate-wood: #7a5329;
+  --crate-wood-dark: #5c3e1e;
+  --accent-yellow: #e6b422;
+  --accent-yellow-ink: #2a2208;
+  --ink: var(--foreground);
+  --muted-ink: var(--muted-foreground);
+
+  --positive: #2fbc5b;
+  --positive-ink: #32c364;
+  --positive-bg: rgba(47, 188, 91, 0.12);
+  --positive-border: rgba(47, 188, 91, 0.32);
+
+  --negative: #f22a36;
+  --negative-ink: #ff6975;
+  --negative-bg: rgba(242, 42, 54, 0.14);
+  --negative-border: rgba(242, 42, 54, 0.34);
+
+  --warning: var(--chart-3);
+  --warning-ink: #ff9c47;
+  --warning-bg: rgba(255, 127, 22, 0.14);
+  --warning-border: rgba(255, 127, 22, 0.34);
+
+  --chart-neutral: #283642;
+  --chart-neutral-strong: #85919a;
+  --chart-accent: var(--chart-1);
+  --chart-charcoal: var(--chart-2);
+  --chart-grid: rgba(233, 240, 245, 0.09);
+  --chart-axis: rgba(233, 240, 245, 0.2);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+html[lang="en"] {
+  --font-active: var(--font-en);
+  --leading-body: 1.55;
+  --leading-heading: 1.2;
+}
+
+html[lang="ta"] {
+  --font-active: var(--font-ta);
+  --leading-body: 1.6;
+  --leading-heading: 1.35;
+}
