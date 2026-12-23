@@ -34,7 +34,7 @@ const baseProps = {
   focusable: "false",
 };
 
-export function BrandMark({ size = 28, className = "" }) {
+export function BrandMark({ size = 44, className = "" }) {
   const base =
     typeof import.meta !== "undefined" && import.meta.env?.BASE_URL
       ? import.meta.env.BASE_URL
@@ -42,7 +42,7 @@ export function BrandMark({ size = 28, className = "" }) {
   const normalizedBase = base.endsWith("/") ? base : `${base}/`;
   return (
     <img
-      src={`${normalizedBase}pwa-icon-192.png`}
+      src={`${normalizedBase}logo.png`}
       alt=""
       width={size}
       height={size}
