@@ -34,8 +34,22 @@ const baseProps = {
   focusable: "false",
 };
 
-export function BrandMark({ size = 18, className = "" }) {
-  return <Scale size={size} className={className} {...baseProps} />;
+export function BrandMark({ size = 44, className = "" }) {
+  const base =
+    typeof import.meta !== "undefined" && import.meta.env?.BASE_URL
+      ? import.meta.env.BASE_URL
+      : "/";
+  const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+  return (
+    <img
+      src={`${normalizedBase}logo.png`}
+      alt=""
+      width={size}
+      height={size}
+      className={`brand-logo-img ${className}`.trim()}
+      aria-hidden="true"
+    />
+  );
 }
 
 export function HomeIcon({ size = 16, className = "" }) {

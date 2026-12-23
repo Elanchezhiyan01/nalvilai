@@ -27,7 +27,9 @@ async function getJsonOrNull(name, options, version) {
   try {
     const response = await fetch(`${normalizedBase}data/${name}.json${query}`, options);
     if (!response.ok) return null;
-    return response.json();
+    const contentType = response.headers?.get?.("content-type") || "";
+    if (contentType && !contentType.includes("json")) return null;
+    return await response.json();
   } catch {
     return null;
   }
