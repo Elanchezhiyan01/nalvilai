@@ -2,6 +2,7 @@ import argparse
 import os
 import json
 import logging
+import math
 import re
 import time
 import requests
@@ -19,7 +20,10 @@ BASE_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
 REQUEST_DELAY_SECONDS = 5
 MAX_RETRIES = 5
 MAX_RETRY_WAIT_SECONDS = 60
-REQUEST_TIMEOUT_SECONDS = 30
+CONNECT_TIMEOUT_SECONDS = 15
+READ_TIMEOUT_SECONDS = 30
+REQUEST_TIMEOUT_SECONDS = READ_TIMEOUT_SECONDS
+REQUEST_TIMEOUT = (CONNECT_TIMEOUT_SECONDS, READ_TIMEOUT_SECONDS)
 MAX_PAGE_ANOMALY_RETRIES = 2
 PAGE_ANOMALY_BACKOFF_SECONDS = (2, 4)
 _NON_NEG_INT_RE = re.compile(r"^[0-9]+$")
@@ -98,12 +102,15 @@ def fetch_prices(
 
     retries = 0
     backoff = 2
+    max_attempts = MAX_RETRIES + 1
     while True:
         retry_reason = None
+        failure_class = None
         wait_time = None
+        attempt_num = retries + 1
         start_time = time.perf_counter()
         try:
-            response = requests.get(full_url, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS)
+            response = requests.get(full_url, headers=headers, timeout=REQUEST_TIMEOUT)
             elapsed = time.perf_counter() - start_time
 
             if response.status_code == 200:
@@ -114,21 +121,24 @@ def fetch_prices(
                 return data, retries, elapsed
             elif response.status_code == 429:
                 wait_time = _parse_retry_after(response.headers.get("Retry-After"), backoff)
+                failure_class = "HTTP_429"
                 retry_reason = (
                     f"HTTP 429 Too Many Requests after {elapsed:.2f}s "
-                    f"(limit={limit}, offset={offset})"
+                    f"(limit={limit}, offset={offset}, attempt={attempt_num}/{max_attempts})"
                 )
             elif response.status_code in [400, 401, 403]:
                 safe_body = _redact_secret(response.text, api_key)
                 logging.error(
-                    f"HTTP {response.status_code} Error (limit={limit}, offset={offset}): {safe_body}"
+                    f"HTTP {response.status_code} Error [classification=HTTP_CLIENT_ERROR] "
+                    f"(limit={limit}, offset={offset}, attempt={attempt_num}/{max_attempts}): {safe_body}"
                 )
                 raise requests.exceptions.HTTPError(f"HTTP {response.status_code}")
             elif response.status_code >= 500:
                 wait_time = min(backoff, MAX_RETRY_WAIT_SECONDS)
+                failure_class = "HTTP_SERVER_ERROR"
                 retry_reason = (
                     f"HTTP {response.status_code} Server Error after {elapsed:.2f}s "
-                    f"(limit={limit}, offset={offset})"
+                    f"(limit={limit}, offset={offset}, attempt={attempt_num}/{max_attempts})"
                 )
             else:
                 try:
@@ -136,7 +146,8 @@ def fetch_prices(
                 except requests.exceptions.HTTPError as e:
                     safe_err = _redact_secret(e, api_key)
                     logging.error(
-                        f"HTTP {response.status_code} Error (limit={limit}, offset={offset}): {safe_err}"
+                        f"HTTP {response.status_code} Error [classification=HTTP_ERROR] "
+                        f"(limit={limit}, offset={offset}, attempt={attempt_num}/{max_attempts}): {safe_err}"
                     )
                     raise requests.exceptions.HTTPError(safe_err) from None
 
@@ -144,36 +155,45 @@ def fetch_prices(
             elapsed = time.perf_counter() - start_time
             safe_err = _redact_secret(e, api_key)
             wait_time = min(backoff, MAX_RETRY_WAIT_SECONDS)
+            failure_class = "TIMEOUT"
             retry_reason = (
                 f"Request timeout ({type(e).__name__}) after {elapsed:.2f}s "
-                f"(limit={limit}, offset={offset}): {safe_err}"
+                f"(timeout={REQUEST_TIMEOUT}, limit={limit}, offset={offset}, "
+                f"attempt={attempt_num}/{max_attempts}): {safe_err}"
             )
         except requests.exceptions.ConnectionError as e:
             elapsed = time.perf_counter() - start_time
             safe_err = _redact_secret(e, api_key)
             wait_time = min(backoff, MAX_RETRY_WAIT_SECONDS)
+            failure_class = "CONNECTION_ERROR"
             retry_reason = (
                 f"Connection error ({type(e).__name__}) after {elapsed:.2f}s "
-                f"(limit={limit}, offset={offset}): {safe_err}"
+                f"(timeout={REQUEST_TIMEOUT}, limit={limit}, offset={offset}, "
+                f"attempt={attempt_num}/{max_attempts}): {safe_err}"
             )
         except json.JSONDecodeError as e:
             logging.error(
-                f"JSON Decode Error (limit={limit}, offset={offset}): {_redact_secret(e, api_key)}"
+                f"JSON Decode Error [classification=INVALID_JSON] "
+                f"(limit={limit}, offset={offset}, attempt={attempt_num}/{max_attempts}): "
+                f"{_redact_secret(e, api_key)}"
             )
             raise
 
         if retries >= MAX_RETRIES:
             logging.error(
-                f"{retry_reason}. Max retries exhausted ({retries}/{MAX_RETRIES} retries, "
-                f"{retries + 1} attempts)."
+                f"{retry_reason} [classification={failure_class}]. "
+                f"Max retries exhausted ({retries}/{MAX_RETRIES} retries, {attempt_num} attempts)."
             )
             raise RuntimeError(
-                f"Max retries exceeded ({MAX_RETRIES} retries after {retries + 1} attempts): "
-                f"{retry_reason}"
+                f"Max retries exceeded ({MAX_RETRIES} retries after {attempt_num} attempts) "
+                f"[classification={failure_class}]: {retry_reason}"
             ) from None
 
         retries += 1
-        logging.warning(f"{retry_reason}. Retrying in {wait_time}s... (Retry {retries}/{MAX_RETRIES})")
+        logging.warning(
+            f"{retry_reason} [classification={failure_class}]. "
+            f"Retrying in {wait_time}s... (Retry {retries}/{MAX_RETRIES})"
+        )
         time.sleep(wait_time)
         backoff = min(backoff * 2, MAX_RETRY_WAIT_SECONDS)
 
@@ -230,8 +250,33 @@ def _parse_strict_int(value, *, allow_zero=False):
     return parsed
 
 
+def _parse_iso_utc_timestamp(value):
+    """Parse a timezone-aware ISO-8601 timestamp string into canonical UTC form, else None."""
+    if not isinstance(value, str):
+        return None
+    raw = value.strip()
+    if not raw:
+        return None
+    normalized = raw[:-1] + "+00:00" if raw.endswith(("Z", "z")) else raw
+    try:
+        dt = datetime.fromisoformat(normalized)
+    except ValueError:
+        return None
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        return None
+    return dt.astimezone(timezone.utc)
+
+
+def _format_utc_z(dt):
+    """Format a timezone-aware datetime as canonical ISO-8601 UTC string ending in Z."""
+    dt_utc = dt.astimezone(timezone.utc)
+    if dt_utc.microsecond:
+        return dt_utc.isoformat().replace("+00:00", "Z")
+    return dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _format_page_metadata(data, expected_limit, expected_offset, api_total, api_key=None):
-    """Format sanitized pagination/status metadata without exposing records or secrets."""
+    """Format sanitized pagination/status/snapshot metadata without exposing records or secrets."""
     if not isinstance(data, dict):
         return (
             f"payload_type={type(data).__name__}, "
@@ -248,35 +293,133 @@ def _format_page_metadata(data, expected_limit, expected_offset, api_total, api_
         f"expected_total={api_total}, status={data.get('status')!r}, "
         f"message={msg_str}, total={raw_total!r} ({type(raw_total).__name__}), "
         f"count={data.get('count')!r}, records_len={records_info}, "
-        f"echoed_limit={data.get('limit')!r}, echoed_offset={data.get('offset')!r}"
+        f"echoed_limit={data.get('limit')!r}, echoed_offset={data.get('offset')!r}, "
+        f"updated={data.get('updated')!r}, updated_date={data.get('updated_date')!r}"
     )
     return _redact_secret(parts, api_key)
 
 
-def _validate_page_payload(data, expected_limit, expected_offset, api_total, api_key=None):
-    """Validate HTTP 200 page payload metadata and records list; raise RuntimeError on anomaly."""
+def _validate_snapshot_metadata(
+    data,
+    expected_offset,
+    meta,
+    *,
+    expected_updated=None,
+    expected_updated_date=None,
+):
+    """
+    Validate required AGMARKNET snapshot metadata ('updated' and 'updated_date').
+
+    Fails closed when either field is missing, invalid, or changes across pages.
+    Returns `(page_updated_int, canonical_updated_date_utc_str)`.
+    """
+    if "updated" not in data:
+        raise RuntimeError(
+            f"API response missing required snapshot metadata 'updated' at offset {expected_offset} "
+            f"[classification=INVALID_SNAPSHOT_METADATA] [{meta}]."
+        )
+    page_updated = _parse_strict_int(data.get("updated"), allow_zero=False)
+    if page_updated is None:
+        raise RuntimeError(
+            f"Invalid snapshot metadata 'updated' at offset {expected_offset} "
+            f"[classification=INVALID_SNAPSHOT_METADATA] [{meta}]."
+        )
+
+    if "updated_date" not in data:
+        raise RuntimeError(
+            f"API response missing required snapshot metadata 'updated_date' at offset {expected_offset} "
+            f"[classification=INVALID_SNAPSHOT_METADATA] [{meta}]."
+        )
+    parsed_updated_dt = _parse_iso_utc_timestamp(data.get("updated_date"))
+    if parsed_updated_dt is None:
+        raise RuntimeError(
+            f"Invalid snapshot metadata 'updated_date' at offset {expected_offset} "
+            f"[classification=INVALID_SNAPSHOT_METADATA] [{meta}]."
+        )
+    page_updated_date = _format_utc_z(parsed_updated_dt)
+
+    if expected_updated is not None and page_updated != expected_updated:
+        raise RuntimeError(
+            f"Snapshot metadata mismatch for 'updated' across pages: expected {expected_updated}, "
+            f"got {page_updated} at offset {expected_offset} "
+            f"[classification=SNAPSHOT_MISMATCH] [{meta}]."
+        )
+
+    if expected_updated_date is not None:
+        expected_dt = _parse_iso_utc_timestamp(expected_updated_date)
+        if expected_dt is None or parsed_updated_dt != expected_dt:
+            raise RuntimeError(
+                f"Snapshot metadata mismatch for 'updated_date' across pages: "
+                f"expected {expected_updated_date!r}, got {page_updated_date!r} "
+                f"at offset {expected_offset} "
+                f"[classification=SNAPSHOT_MISMATCH] [{meta}]."
+            )
+
+    return page_updated, page_updated_date
+
+
+def _validate_page_payload(
+    data,
+    expected_limit,
+    expected_offset,
+    api_total,
+    api_key=None,
+    *,
+    expected_updated=None,
+    expected_updated_date=None,
+):
+    """Validate HTTP 200 page payload metadata, snapshot fields, and records list; raise RuntimeError on anomaly."""
     meta = _format_page_metadata(data, expected_limit, expected_offset, api_total, api_key=api_key)
     if not isinstance(data, dict):
-        raise RuntimeError(f"API response is not a JSON object at offset {expected_offset} [{meta}].")
+        raise RuntimeError(
+            f"API response is not a JSON object at offset {expected_offset} "
+            f"[classification=INVALID_PAYLOAD] [{meta}]."
+        )
 
     records = data.get("records")
     if not isinstance(records, list):
-        raise RuntimeError(f"API response missing 'records' list at offset {expected_offset} [{meta}].")
+        raise RuntimeError(
+            f"API response missing 'records' list at offset {expected_offset} "
+            f"[classification=INVALID_PAYLOAD] [{meta}]."
+        )
 
     if "status" in data and data.get("status") != "ok":
-        raise RuntimeError(f"API response status is not 'ok' at offset {expected_offset} [{meta}].")
+        raise RuntimeError(
+            f"API response status is not 'ok' at offset {expected_offset} "
+            f"[classification=INVALID_PAYLOAD] [{meta}]."
+        )
 
     if "total" not in data:
-        raise RuntimeError(f"API response missing 'total' at offset {expected_offset} [{meta}].")
+        raise RuntimeError(
+            f"API response missing 'total' at offset {expected_offset} "
+            f"[classification=INVALID_PAYLOAD] [{meta}]."
+        )
 
     page_total = _parse_strict_int(data.get("total"), allow_zero=False)
     if page_total is None:
-        raise RuntimeError(f"Invalid API total at offset {expected_offset} [{meta}].")
+        raw_total = data.get("total")
+        is_zero_empty = (
+            len(records) == 0
+            and not isinstance(raw_total, bool)
+            and (raw_total == 0 or (isinstance(raw_total, str) and raw_total.strip() == "0"))
+        )
+        if is_zero_empty:
+            classification = (
+                "EMPTY_API_RESPONSE_INITIAL" if expected_offset == 0 else "EMPTY_API_RESPONSE"
+            )
+            raise RuntimeError(
+                f"Invalid API total at offset {expected_offset} "
+                f"[classification={classification}] [{meta}]."
+            )
+        raise RuntimeError(
+            f"Invalid API total at offset {expected_offset} "
+            f"[classification=INVALID_PAYLOAD] [{meta}]."
+        )
 
     if api_total is not None and page_total != api_total:
         raise RuntimeError(
             f"Inconsistent API total across pages: expected {api_total}, got {page_total} "
-            f"at offset {expected_offset} [{meta}]."
+            f"at offset {expected_offset} [classification=TOTAL_MISMATCH] [{meta}]."
         )
 
     if "count" in data:
@@ -284,7 +427,8 @@ def _validate_page_payload(data, expected_limit, expected_offset, api_total, api
         if count_val is None or count_val != len(records):
             raise RuntimeError(
                 f"API count mismatch at offset {expected_offset}: "
-                f"count={data.get('count')!r}, len(records)={len(records)} [{meta}]."
+                f"count={data.get('count')!r}, len(records)={len(records)} "
+                f"[classification=INVALID_PAYLOAD] [{meta}]."
             )
 
     if "offset" in data:
@@ -292,7 +436,8 @@ def _validate_page_payload(data, expected_limit, expected_offset, api_total, api
         if echoed_offset is None or echoed_offset != expected_offset:
             raise RuntimeError(
                 f"API offset mismatch at offset {expected_offset}: "
-                f"echoed_offset={data.get('offset')!r} [{meta}]."
+                f"echoed_offset={data.get('offset')!r} "
+                f"[classification=INVALID_PAYLOAD] [{meta}]."
             )
 
     if "limit" in data:
@@ -300,10 +445,107 @@ def _validate_page_payload(data, expected_limit, expected_offset, api_total, api
         if echoed_limit is None or echoed_limit != expected_limit:
             raise RuntimeError(
                 f"API limit mismatch at offset {expected_offset}: "
-                f"echoed_limit={data.get('limit')!r}, expected_limit={expected_limit} [{meta}]."
+                f"echoed_limit={data.get('limit')!r}, expected_limit={expected_limit} "
+                f"[classification=INVALID_PAYLOAD] [{meta}]."
             )
 
+    _validate_snapshot_metadata(
+        data,
+        expected_offset,
+        meta,
+        expected_updated=expected_updated,
+        expected_updated_date=expected_updated_date,
+    )
+
     return records, page_total
+
+
+def _validate_pagination_integrity(
+    page_offsets,
+    fetched_records,
+    api_total,
+    batch_size,
+    *,
+    max_records=None,
+):
+    """
+    Validate contiguous offset-based pagination integrity before marking a batch complete.
+
+    Checks:
+    - batch_size is positive.
+    - At least one page was fetched and starts at offset 0.
+    - No duplicate offsets exist.
+    - Expected offset sequence matches `api_total` (or `min(api_total, max_records)` if bounded)
+      and `batch_size` with no missing or unexpected offsets.
+    - `fetched_records` matches expected total record count.
+    """
+    if isinstance(batch_size, bool) or not isinstance(batch_size, int) or batch_size <= 0:
+        raise ValueError(f"batch_size must be a positive integer, got {batch_size!r}.")
+
+    if not page_offsets:
+        raise RuntimeError(
+            "Pagination integrity failed: no pages fetched [classification=PAGINATION_INTEGRITY]."
+        )
+
+    if page_offsets[0] != 0:
+        raise RuntimeError(
+            f"Pagination integrity failed: first page offset must be 0, got {page_offsets[0]} "
+            f"[classification=PAGINATION_INTEGRITY]."
+        )
+
+    seen = set()
+    duplicates = []
+    for off in page_offsets:
+        if off in seen:
+            duplicates.append(off)
+        seen.add(off)
+    if duplicates:
+        raise RuntimeError(
+            f"Pagination integrity failed: duplicate page offsets detected {sorted(set(duplicates))} "
+            f"[classification=PAGINATION_INTEGRITY]."
+        )
+
+    if max_records is None:
+        if api_total is None or api_total <= 0:
+            raise RuntimeError(
+                f"Pagination integrity failed: invalid api_total={api_total!r} "
+                f"[classification=PAGINATION_INTEGRITY]."
+            )
+        expected_target = api_total
+    else:
+        if max_records <= 0:
+            raise RuntimeError(
+                f"Pagination integrity failed: invalid max_records={max_records!r} "
+                f"[classification=PAGINATION_INTEGRITY]."
+            )
+        expected_target = min(api_total, max_records) if api_total is not None else max_records
+
+    expected_page_count = math.ceil(expected_target / batch_size)
+    expected_offsets = [idx * batch_size for idx in range(expected_page_count)]
+
+    if page_offsets != expected_offsets:
+        expected_set = set(expected_offsets)
+        actual_set = set(page_offsets)
+        missing = sorted(expected_set - actual_set)
+        unexpected = sorted(actual_set - expected_set)
+        raise RuntimeError(
+            f"Pagination integrity failed: offset sequence mismatch "
+            f"(missing={missing}, unexpected={unexpected}, "
+            f"expected_count={len(expected_offsets)}, actual_count={len(page_offsets)}, "
+            f"batch_size={batch_size}, expected_target={expected_target}) "
+            f"[classification=PAGINATION_INTEGRITY]."
+        )
+
+    if fetched_records != expected_target:
+        if max_records is None:
+            raise RuntimeError(
+                f"Incomplete extraction: fetched {fetched_records} records, "
+                f"expected api_total={api_total} [classification=PAGINATION_INTEGRITY]."
+            )
+        raise RuntimeError(
+            f"Incomplete bounded extraction: fetched {fetched_records} records, "
+            f"expected {expected_target} [classification=PAGINATION_INTEGRITY]."
+        )
 
 
 def extract_batch(
@@ -338,7 +580,10 @@ def extract_batch(
     offset = 0
     fetched_records = 0
     api_total = None
+    source_updated = None
+    source_updated_date = None
     page_offsets = []
+    seen_offsets = set()
     seen_obs = set()
     duplicate_records = 0
     arrival_dates = []
@@ -350,6 +595,8 @@ def extract_batch(
         "state_filter": state,
         "retrieved_at_utc": retrieved_at_utc,
         "api_total": None,
+        "source_updated": None,
+        "source_updated_date": None,
         "fetched_records": 0,
         "unique_records": 0,
         "duplicate_records": 0,
@@ -390,6 +637,8 @@ def extract_batch(
                         expected_offset=offset,
                         api_total=api_total,
                         api_key=api_key,
+                        expected_updated=source_updated,
+                        expected_updated_date=source_updated_date,
                     )
                     break
                 except RuntimeError as exc:
@@ -409,16 +658,45 @@ def extract_batch(
                     )
                     time.sleep(wait_time)
 
+            page_meta = _format_page_metadata(
+                data, current_limit, offset, api_total, api_key=api_key
+            )
+            page_updated, page_updated_date = _validate_snapshot_metadata(
+                data,
+                offset,
+                page_meta,
+                expected_updated=source_updated,
+                expected_updated_date=source_updated_date,
+            )
+
             if api_total is None:
                 api_total = page_total
+            if source_updated is None:
+                source_updated = page_updated
+            if source_updated_date is None:
+                source_updated_date = page_updated_date
 
             if offset == 0 and len(records) == 0:
-                raise RuntimeError("Empty API response on initial page (offset 0).")
+                raise RuntimeError(
+                    f"Empty API response on initial page (offset 0) "
+                    f"[classification=EMPTY_API_RESPONSE_INITIAL] [{page_meta}]."
+                )
             if len(records) == 0:
-                break
+                raise RuntimeError(
+                    f"Empty intermediate API page at offset {offset} "
+                    f"(fetched {fetched_records}/{api_total} records) "
+                    f"[classification=EMPTY_INTERMEDIATE_PAGE] [{page_meta}]."
+                )
+
+            if offset in seen_offsets:
+                raise RuntimeError(
+                    f"Pagination integrity failed: duplicate page offset {offset} "
+                    f"[classification=PAGINATION_INTEGRITY]."
+                )
 
             page_path = os.path.join(batch_raw_dir, f"offset_{offset:05d}.json")
             atomic_write_json(page_path, data)
+            seen_offsets.add(offset)
             page_offsets.append(offset)
             fetched_records += len(records)
 
@@ -451,15 +729,20 @@ def extract_batch(
             offset += batch_size
             time.sleep(REQUEST_DELAY_SECONDS)
 
-        if max_records is None and api_total is not None and fetched_records != api_total:
-            raise RuntimeError(
-                f"Incomplete extraction: fetched {fetched_records} records, expected api_total={api_total}."
-            )
+        _validate_pagination_integrity(
+            page_offsets=page_offsets,
+            fetched_records=fetched_records,
+            api_total=api_total,
+            batch_size=batch_size,
+            max_records=max_records,
+        )
 
         complete = True
         manifest.update(
             {
                 "api_total": api_total,
+                "source_updated": source_updated,
+                "source_updated_date": source_updated_date,
                 "fetched_records": fetched_records,
                 "unique_records": len(seen_obs),
                 "duplicate_records": duplicate_records,
@@ -476,6 +759,8 @@ def extract_batch(
         manifest.update(
             {
                 "api_total": api_total,
+                "source_updated": source_updated,
+                "source_updated_date": source_updated_date,
                 "fetched_records": fetched_records,
                 "unique_records": len(seen_obs),
                 "duplicate_records": duplicate_records,

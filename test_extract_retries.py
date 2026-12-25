@@ -42,8 +42,12 @@ def test_timeout_retry_exhaustion_and_no_final_sleep(monkeypatch, caplog):
     assert "ReadTimeout" in caplog.text
     assert "limit=50" in caplog.text
     assert "offset=950" in caplog.text
+    assert "attempt=6/6" in caplog.text
+    assert "classification=TIMEOUT" in caplog.text
     assert "after " in caplog.text and "s (" in caplog.text
     assert "Max retries exhausted (5/5 retries, 6 attempts)" in caplog.text
+    for call in mock_get.call_args_list:
+        assert call.kwargs["timeout"] == extract.REQUEST_TIMEOUT
 
 
 def test_transient_timeout_recovers_and_returns_expected_tuple(monkeypatch, caplog):
@@ -217,7 +221,24 @@ def _make_record(market="Chennai", commodity="Tomato", arrival_date="21/12/2026"
     }
 
 
-def _make_page(total=4, records=None, status="ok", count=None, limit="2", offset="0", message="Resource lists"):
+DEFAULT_UPDATED = 1796821603
+DEFAULT_UPDATED_DATE = "2026-12-09T13:06:43Z"
+
+
+_OMIT = object()
+
+
+def _make_page(
+    total=4,
+    records=None,
+    status="ok",
+    count=None,
+    limit="2",
+    offset="0",
+    message="Resource lists",
+    updated=DEFAULT_UPDATED,
+    updated_date=DEFAULT_UPDATED_DATE,
+):
     recs = records if records is not None else [_make_record(market=f"M{i}") for i in range(2)]
     payload = {"total": total, "records": recs}
     if status is not None:
@@ -229,16 +250,32 @@ def _make_page(total=4, records=None, status="ok", count=None, limit="2", offset
         payload["limit"] = limit
     if offset is not None:
         payload["offset"] = offset
+    if updated is not _OMIT:
+        payload["updated"] = updated
+    if updated_date is not _OMIT:
+        payload["updated_date"] = updated_date
     return payload
 
 
 def test_validate_page_payload_accepts_valid_full_and_minimal_pages():
     full = _make_page(total=7082, records=[_make_record()], count=1, limit="50", offset="100")
-    recs, total = extract._validate_page_payload(full, expected_limit=50, expected_offset=100, api_total=7082)
+    recs, total = extract._validate_page_payload(
+        full,
+        expected_limit=50,
+        expected_offset=100,
+        api_total=7082,
+        expected_updated=DEFAULT_UPDATED,
+        expected_updated_date=DEFAULT_UPDATED_DATE,
+    )
     assert len(recs) == 1
     assert total == 7082
 
-    minimal = {"total": "7082", "records": [_make_record()]}
+    minimal = {
+        "total": "7082",
+        "records": [_make_record()],
+        "updated": DEFAULT_UPDATED,
+        "updated_date": DEFAULT_UPDATED_DATE,
+    }
     recs_m, total_m = extract._validate_page_payload(minimal, expected_limit=50, expected_offset=0, api_total=None)
     assert len(recs_m) == 1
     assert total_m == 7082
@@ -367,3 +404,320 @@ def test_extract_batch_exhausts_anomaly_retries_without_writing_bad_page_or_leak
     assert secret not in caplog.text
     assert record_marker not in err_msg
     assert record_marker not in caplog.text
+
+
+# ---------------------------------------------------------------------------
+# Phase 1: Snapshot metadata consistency, pagination integrity, empty pages
+# ---------------------------------------------------------------------------
+
+def test_extract_batch_multipage_success_records_snapshot_metadata(tmp_path):
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+    page_0 = _make_page(
+        total=3,
+        records=[_make_record(market="A"), _make_record(market="B")],
+        limit="2",
+        offset="0",
+        updated=DEFAULT_UPDATED,
+        updated_date=DEFAULT_UPDATED_DATE,
+    )
+    page_2 = _make_page(
+        total=3,
+        records=[_make_record(market="C")],
+        limit="2",
+        offset="2",
+        updated=DEFAULT_UPDATED,
+        updated_date="2026-12-09T13:06:43+00:00",  # Same instant, normalized to Z
+    )
+
+    with patch("extract.fetch_prices", side_effect=[(page_0, 0, 0.1), (page_2, 0, 0.1)]), \
+         patch("extract.time.sleep"):
+        manifest = extract.extract_batch(
+            "batch_phase1_ok",
+            batch_size=2,
+            raw_root=raw_root,
+            manifests_root=man_root,
+        )
+
+    assert manifest["complete"] is True
+    assert manifest["api_total"] == 3
+    assert manifest["fetched_records"] == 3
+    assert manifest["unique_records"] == 3
+    assert manifest["duplicate_records"] == 0
+    assert manifest["page_count"] == 2
+    assert manifest["page_offsets"] == [0, 2]
+    assert manifest["source_updated"] == DEFAULT_UPDATED
+    assert manifest["source_updated_date"] == DEFAULT_UPDATED_DATE
+    assert (tmp_path / "raw" / "batch_phase1_ok" / "offset_00000.json").is_file()
+    assert (tmp_path / "raw" / "batch_phase1_ok" / "offset_00002.json").is_file()
+
+    disk_manifest = json.load(open(tmp_path / "manifests" / "batch_phase1_ok.json", encoding="utf-8"))
+    assert disk_manifest["complete"] is True
+    assert disk_manifest["source_updated"] == DEFAULT_UPDATED
+    assert disk_manifest["source_updated_date"] == DEFAULT_UPDATED_DATE
+
+
+def test_extract_batch_rejects_updated_date_mismatch_across_pages(tmp_path):
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+    page_0 = _make_page(total=4, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    page_2_stale = _make_page(
+        total=4,
+        records=[_make_record(market="C"), _make_record(market="D")],
+        limit="2",
+        offset="2",
+        updated_date="2026-12-09T14:00:00Z",
+    )
+
+    with patch(
+        "extract.fetch_prices",
+        side_effect=[(page_0, 0, 0.1), (page_2_stale, 0, 0.1), (page_2_stale, 0, 0.1), (page_2_stale, 0, 0.1)],
+    ), patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError, match=r"Snapshot metadata mismatch for 'updated_date'.*SNAPSHOT_MISMATCH"):
+            extract.extract_batch(
+                "batch_bad_updated_date",
+                batch_size=2,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    assert not (tmp_path / "raw" / "batch_bad_updated_date" / "offset_00002.json").exists()
+    manifest = json.load(open(tmp_path / "manifests" / "batch_bad_updated_date.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["source_updated"] == DEFAULT_UPDATED
+    assert manifest["source_updated_date"] == DEFAULT_UPDATED_DATE
+    assert manifest["page_offsets"] == [0]
+
+
+def test_extract_batch_rejects_updated_mismatch_across_pages(tmp_path):
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+    page_0 = _make_page(total=4, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    page_2_changed = _make_page(
+        total=4,
+        records=[_make_record(market="C"), _make_record(market="D")],
+        limit="2",
+        offset="2",
+        updated=DEFAULT_UPDATED + 60,
+    )
+
+    with patch(
+        "extract.fetch_prices",
+        side_effect=[(page_0, 0, 0.1), (page_2_changed, 0, 0.1), (page_2_changed, 0, 0.1), (page_2_changed, 0, 0.1)],
+    ), patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError, match=r"Snapshot metadata mismatch for 'updated'.*SNAPSHOT_MISMATCH"):
+            extract.extract_batch(
+                "batch_bad_updated",
+                batch_size=2,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    assert not (tmp_path / "raw" / "batch_bad_updated" / "offset_00002.json").exists()
+    manifest = json.load(open(tmp_path / "manifests" / "batch_bad_updated.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["source_updated"] == DEFAULT_UPDATED
+    assert manifest["source_updated_date"] == DEFAULT_UPDATED_DATE
+
+
+@pytest.mark.parametrize(
+    "overrides,expected_match",
+    [
+        ({"updated": None}, "Invalid snapshot metadata 'updated'"),
+        ({"updated": 0}, "Invalid snapshot metadata 'updated'"),
+        ({"updated": -5}, "Invalid snapshot metadata 'updated'"),
+        ({"updated": True}, "Invalid snapshot metadata 'updated'"),
+        ({"updated": 1796821603.5}, "Invalid snapshot metadata 'updated'"),
+        ({"updated": "not-an-int"}, "Invalid snapshot metadata 'updated'"),
+        ({"updated_date": None}, "Invalid snapshot metadata 'updated_date'"),
+        ({"updated_date": ""}, "Invalid snapshot metadata 'updated_date'"),
+        ({"updated_date": "2026-12-09T13:06:43"}, "Invalid snapshot metadata 'updated_date'"),
+        ({"updated_date": "not-a-date"}, "Invalid snapshot metadata 'updated_date'"),
+    ],
+)
+def test_validate_page_payload_rejects_invalid_snapshot_metadata(overrides, expected_match):
+    bad = _make_page(total=2, records=[_make_record()], count=1, limit="2", offset="0", **overrides)
+    with pytest.raises(RuntimeError, match=expected_match):
+        extract._validate_page_payload(bad, expected_limit=2, expected_offset=0, api_total=None)
+
+
+def test_validate_page_payload_rejects_missing_snapshot_fields():
+    no_updated = _make_page(total=2, records=[_make_record()], count=1, limit="2", offset="0")
+    del no_updated["updated"]
+    with pytest.raises(RuntimeError, match="missing required snapshot metadata 'updated'"):
+        extract._validate_page_payload(no_updated, expected_limit=2, expected_offset=0, api_total=None)
+
+    no_updated_date = _make_page(total=2, records=[_make_record()], count=1, limit="2", offset="0")
+    del no_updated_date["updated_date"]
+    with pytest.raises(RuntimeError, match="missing required snapshot metadata 'updated_date'"):
+        extract._validate_page_payload(no_updated_date, expected_limit=2, expected_offset=0, api_total=None)
+
+
+def test_extract_batch_rejects_inconsistent_api_total_and_writes_incomplete_manifest(tmp_path):
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+    page_0 = _make_page(total=4, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    page_2_bad_total = _make_page(total=6, records=[_make_record(market="C"), _make_record(market="D")], limit="2", offset="2")
+
+    with patch(
+        "extract.fetch_prices",
+        side_effect=[
+            (page_0, 0, 0.1),
+            (page_2_bad_total, 0, 0.1),
+            (page_2_bad_total, 0, 0.1),
+            (page_2_bad_total, 0, 0.1),
+        ],
+    ), patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError, match=r"Inconsistent API total across pages.*TOTAL_MISMATCH"):
+            extract.extract_batch(
+                "batch_bad_total_phase1",
+                batch_size=2,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    manifest = json.load(open(tmp_path / "manifests" / "batch_bad_total_phase1.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["api_total"] == 4
+    assert manifest["fetched_records"] == 2
+    assert manifest["page_offsets"] == [0]
+
+
+def test_validate_pagination_integrity_valid_and_invalid_sequences():
+    # Valid full extraction
+    extract._validate_pagination_integrity([0, 100, 200], fetched_records=250, api_total=250, batch_size=100)
+    # Valid bounded extraction
+    extract._validate_pagination_integrity([0, 100], fetched_records=150, api_total=500, batch_size=100, max_records=150)
+
+    # Empty page list
+    with pytest.raises(RuntimeError, match="no pages fetched"):
+        extract._validate_pagination_integrity([], fetched_records=0, api_total=100, batch_size=100)
+
+    # Does not start at offset 0
+    with pytest.raises(RuntimeError, match="first page offset must be 0"):
+        extract._validate_pagination_integrity([100, 200], fetched_records=200, api_total=200, batch_size=100)
+
+    # Duplicate offset
+    with pytest.raises(RuntimeError, match="duplicate page offsets"):
+        extract._validate_pagination_integrity([0, 100, 100], fetched_records=250, api_total=250, batch_size=100)
+
+    # Missing intermediate page
+    with pytest.raises(RuntimeError, match=r"missing=\[100\]"):
+        extract._validate_pagination_integrity([0, 200], fetched_records=250, api_total=250, batch_size=100)
+
+    # Unexpected offset
+    with pytest.raises(RuntimeError, match=r"unexpected=\[300\]"):
+        extract._validate_pagination_integrity([0, 100, 300], fetched_records=250, api_total=250, batch_size=100)
+
+    # Out-of-order offsets
+    with pytest.raises(RuntimeError, match="offset sequence mismatch"):
+        extract._validate_pagination_integrity([0, 200, 100], fetched_records=250, api_total=250, batch_size=100)
+
+    # Count mismatch even with valid offsets
+    with pytest.raises(RuntimeError, match="Incomplete extraction: fetched 249 records, expected api_total=250"):
+        extract._validate_pagination_integrity([0, 100, 200], fetched_records=249, api_total=250, batch_size=100)
+
+
+def test_extract_batch_empty_initial_http_200_fails_with_classification(tmp_path):
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+    empty_page = _make_page(
+        total=0,
+        records=[],
+        status="ok",
+        count=0,
+        limit="100",
+        offset="0",
+        message="Resource lists",
+    )
+
+    with patch(
+        "extract.fetch_prices",
+        side_effect=[(empty_page, 0, 0.1), (empty_page, 0, 0.1), (empty_page, 0, 0.1)],
+    ), patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError, match=r"Invalid API total.*EMPTY_API_RESPONSE_INITIAL"):
+            extract.extract_batch(
+                "batch_empty_initial",
+                batch_size=100,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    assert not (tmp_path / "raw" / "batch_empty_initial" / "offset_00000.json").exists()
+    manifest = json.load(open(tmp_path / "manifests" / "batch_empty_initial.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["fetched_records"] == 0
+    assert manifest["page_offsets"] == []
+
+
+def test_extract_batch_empty_intermediate_page_fails_and_writes_incomplete_manifest(tmp_path):
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+    page_0 = _make_page(total=4, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    empty_mid = _make_page(total=4, records=[], count=0, limit="2", offset="2")
+
+    with patch("extract.fetch_prices", side_effect=[(page_0, 0, 0.1), (empty_mid, 0, 0.1)]), \
+         patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError, match=r"Empty intermediate API page.*EMPTY_INTERMEDIATE_PAGE"):
+            extract.extract_batch(
+                "batch_empty_mid",
+                batch_size=2,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    assert not (tmp_path / "raw" / "batch_empty_mid" / "offset_00002.json").exists()
+    manifest = json.load(open(tmp_path / "manifests" / "batch_empty_mid.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["api_total"] == 4
+    assert manifest["fetched_records"] == 2
+    assert manifest["page_offsets"] == [0]
+
+
+def test_extract_batch_does_not_mark_complete_if_pagination_integrity_fails(tmp_path):
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+    page_0 = _make_page(total=2, records=[_make_record(market="A")], limit="2", offset="0")
+
+    with patch("extract.fetch_prices", return_value=(page_0, 0, 0.1)), \
+         patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError, match="Incomplete extraction: fetched 1 records, expected api_total=2"):
+            extract.extract_batch(
+                "batch_short_page",
+                batch_size=2,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    manifest = json.load(open(tmp_path / "manifests" / "batch_short_page.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["api_total"] == 2
+    assert manifest["fetched_records"] == 1
+
+
+def test_snapshot_mismatch_redacts_secret_in_error(monkeypatch):
+    secret = "SNAPSHOT_SECRET_XYZ_789"
+    monkeypatch.setenv("AGMARKNET_API_KEY", secret)
+    bad = _make_page(
+        total=4,
+        records=[_make_record()],
+        count=1,
+        limit="2",
+        offset="2",
+        updated=DEFAULT_UPDATED + 1,
+        message=f"error key={secret}",
+    )
+    with pytest.raises(RuntimeError) as exc_info:
+        extract._validate_page_payload(
+            bad,
+            expected_limit=2,
+            expected_offset=2,
+            api_total=4,
+            api_key=secret,
+            expected_updated=DEFAULT_UPDATED,
+            expected_updated_date=DEFAULT_UPDATED_DATE,
+        )
+    msg = str(exc_info.value)
+    assert secret not in msg
+    assert "<REDACTED>" in msg
+    assert "SNAPSHOT_MISMATCH" in msg
