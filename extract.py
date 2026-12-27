@@ -65,10 +65,15 @@ def fetch_prices(
     variety=None,
     grade=None,
     limit=50,
-    offset=0
+    offset=0,
+    session=None,
 ):
     """
     Fetch a single batch of prices from the Agmarknet API via data.gov.in.
+
+    When a requests.Session is supplied via `session`, requests reuse that
+    session and reset its pooled connections before retrying connection/timeout
+    failures. When omitted, requests.get() is used for each attempt.
     """
     api_key = os.getenv("AGMARKNET_API_KEY")
     if not api_key:
@@ -99,6 +104,7 @@ def fetch_prices(
     full_url = f"{BASE_URL}?{query_string}"
 
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+    request_fn = session.get if session is not None else requests.get
 
     retries = 0
     backoff = 2
@@ -109,8 +115,9 @@ def fetch_prices(
         wait_time = None
         attempt_num = retries + 1
         start_time = time.perf_counter()
+        response = None
         try:
-            response = requests.get(full_url, headers=headers, timeout=REQUEST_TIMEOUT)
+            response = request_fn(full_url, headers=headers, timeout=REQUEST_TIMEOUT)
             elapsed = time.perf_counter() - start_time
 
             if response.status_code == 200:
@@ -161,7 +168,7 @@ def fetch_prices(
                 f"(timeout={REQUEST_TIMEOUT}, limit={limit}, offset={offset}, "
                 f"attempt={attempt_num}/{max_attempts}): {safe_err}"
             )
-        except requests.exceptions.ConnectionError as e:
+        except (requests.exceptions.ConnectionError, requests.exceptions.ChunkedEncodingError) as e:
             elapsed = time.perf_counter() - start_time
             safe_err = _redact_secret(e, api_key)
             wait_time = min(backoff, MAX_RETRY_WAIT_SECONDS)
@@ -178,6 +185,9 @@ def fetch_prices(
                 f"{_redact_secret(e, api_key)}"
             )
             raise
+        finally:
+            if response is not None:
+                response.close()
 
         if retries >= MAX_RETRIES:
             logging.error(
@@ -190,6 +200,12 @@ def fetch_prices(
             ) from None
 
         retries += 1
+        if session is not None and failure_class in ("CONNECTION_ERROR", "TIMEOUT"):
+            logging.warning(
+                f"Resetting HTTP session pool after {failure_class} "
+                f"(limit={limit}, offset={offset}, retry={retries}/{MAX_RETRIES})."
+            )
+            session.close()
         logging.warning(
             f"{retry_reason} [classification={failure_class}]. "
             f"Retrying in {wait_time}s... (Retry {retries}/{MAX_RETRIES})"
@@ -609,6 +625,7 @@ def extract_batch(
         "processed_file_sha256": None,
     }
 
+    session = requests.Session()
     try:
         while True:
             current_limit = batch_size
@@ -629,6 +646,7 @@ def extract_batch(
                     grade=grade,
                     limit=current_limit,
                     offset=offset,
+                    session=session,
                 )
                 try:
                     records, page_total = _validate_page_payload(
@@ -773,6 +791,8 @@ def extract_batch(
         )
         atomic_write_json(manifest_path, manifest)
         raise
+    finally:
+        session.close()
 
 
 def extract_and_save(

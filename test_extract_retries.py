@@ -721,3 +721,316 @@ def test_snapshot_mismatch_redacts_secret_in_error(monkeypatch):
     assert secret not in msg
     assert "<REDACTED>" in msg
     assert "SNAPSHOT_MISMATCH" in msg
+
+
+# ---------------------------------------------------------------------------
+# Managed HTTP session reuse and response/session lifecycle
+# ---------------------------------------------------------------------------
+
+def test_fetch_prices_without_session_uses_requests_get_and_closes_response(monkeypatch):
+    monkeypatch.setenv("AGMARKNET_API_KEY", "SECRET_STANDALONE_KEY")
+    payload = {"total": 1, "records": [{"state": "Tamil Nadu"}]}
+    resp = _make_response(200, payload=payload)
+
+    with patch("extract.requests.get", return_value=resp) as mock_get:
+        data, retries, elapsed = extract.fetch_prices(state="Tamil Nadu", limit=50, offset=0)
+
+    assert data == payload
+    assert retries == 0
+    assert isinstance(elapsed, float) and elapsed >= 0
+    mock_get.assert_called_once()
+    assert mock_get.call_args.kwargs["timeout"] == (15, 30)
+    resp.close.assert_called_once()
+
+
+def test_extract_batch_reuses_single_session_across_pages_and_closes_on_success(tmp_path, monkeypatch):
+    monkeypatch.setenv("AGMARKNET_API_KEY", "SECRET_SESSION_KEY")
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+
+    page_0 = _make_page(total=5, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    page_2 = _make_page(total=5, records=[_make_record(market="C"), _make_record(market="D")], limit="2", offset="2")
+    page_4 = _make_page(total=5, records=[_make_record(market="E")], limit="2", offset="4")
+    responses = [_make_response(200, payload=p) for p in (page_0, page_2, page_4)]
+
+    mock_session = MagicMock()
+    mock_session.get.side_effect = responses
+
+    with patch("extract.requests.Session", return_value=mock_session) as mock_session_cls, \
+         patch("extract.requests.get") as mock_requests_get, \
+         patch("extract.time.sleep") as mock_sleep:
+        manifest = extract.extract_batch(
+            "batch_session_ok",
+            batch_size=2,
+            raw_root=raw_root,
+            manifests_root=man_root,
+        )
+
+    mock_session_cls.assert_called_once()
+    mock_requests_get.assert_not_called()
+    assert mock_session.get.call_count == 3
+    for call in mock_session.get.call_args_list:
+        assert call.kwargs["timeout"] == (15, 30)
+    for resp in responses:
+        resp.close.assert_called_once()
+    mock_session.close.assert_called_once()
+    assert mock_sleep.call_count == 2
+
+    assert manifest["complete"] is True
+    assert manifest["api_total"] == 5
+    assert manifest["fetched_records"] == 5
+    assert manifest["page_offsets"] == [0, 2, 4]
+    assert (tmp_path / "raw" / "batch_session_ok" / "offset_00000.json").is_file()
+    assert (tmp_path / "raw" / "batch_session_ok" / "offset_00002.json").is_file()
+    assert (tmp_path / "raw" / "batch_session_ok" / "offset_00004.json").is_file()
+
+
+def test_extract_batch_closes_session_on_payload_failure(tmp_path, monkeypatch):
+    monkeypatch.setenv("AGMARKNET_API_KEY", "SECRET_SESSION_KEY")
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+
+    page_0 = _make_page(total=4, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    bad_page_2 = _make_page(total=4, records=[], count=0, limit="2", offset="2")
+    responses = [_make_response(200, payload=page_0), _make_response(200, payload=bad_page_2)]
+
+    mock_session = MagicMock()
+    mock_session.get.side_effect = responses
+
+    with patch("extract.requests.Session", return_value=mock_session) as mock_session_cls, \
+         patch("extract.requests.get") as mock_requests_get, \
+         patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError, match="EMPTY_INTERMEDIATE_PAGE"):
+            extract.extract_batch(
+                "batch_session_fail_payload",
+                batch_size=2,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    mock_session_cls.assert_called_once()
+    mock_requests_get.assert_not_called()
+    for resp in responses:
+        resp.close.assert_called_once()
+    mock_session.close.assert_called_once()
+
+    manifest = json.load(open(tmp_path / "manifests" / "batch_session_fail_payload.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["page_offsets"] == [0]
+
+
+def test_extract_batch_closes_session_on_exhausted_connection_failure(tmp_path, monkeypatch):
+    monkeypatch.setenv("AGMARKNET_API_KEY", "SECRET_SESSION_KEY")
+    raw_root = str(tmp_path / "raw")
+    man_root = str(tmp_path / "manifests")
+
+    page_0 = _make_page(total=4, records=[_make_record(market="A"), _make_record(market="B")], limit="2", offset="0")
+    resp_0 = _make_response(200, payload=page_0)
+    mock_session = MagicMock()
+    mock_session.get.side_effect = [resp_0] + [requests.exceptions.ConnectionError("reset")] * (
+        1 + extract.MAX_RETRIES
+    )
+
+    with patch("extract.requests.Session", return_value=mock_session) as mock_session_cls, \
+         patch("extract.requests.get") as mock_requests_get, \
+         patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError, match="classification=CONNECTION_ERROR"):
+            extract.extract_batch(
+                "batch_session_fail_conn",
+                batch_size=2,
+                raw_root=raw_root,
+                manifests_root=man_root,
+            )
+
+    mock_session_cls.assert_called_once()
+    mock_requests_get.assert_not_called()
+    assert mock_session.get.call_count == 1 + (1 + extract.MAX_RETRIES)
+    resp_0.close.assert_called_once()
+    # MAX_RETRIES resets during retry recovery + 1 final close in extract_batch finally
+    assert mock_session.close.call_count == extract.MAX_RETRIES + 1
+
+    manifest = json.load(open(tmp_path / "manifests" / "batch_session_fail_conn.json", encoding="utf-8"))
+    assert manifest["complete"] is False
+    assert manifest["page_offsets"] == [0]
+
+
+def test_fetch_prices_closes_responses_on_retries_and_errors(monkeypatch):
+    monkeypatch.setenv("AGMARKNET_API_KEY", "SECRET_CLOSE_KEY")
+    mock_session = MagicMock()
+
+    # 1. Retry sequence: 503 -> 429 -> 200
+    r_503 = _make_response(503)
+    r_429 = _make_response(429, headers={"Retry-After": "1"})
+    r_200 = _make_response(200)
+    mock_session.get.side_effect = [r_503, r_429, r_200]
+    with patch("extract.time.sleep"):
+        data, retries, _ = extract.fetch_prices(state="Tamil Nadu", limit=50, offset=0, session=mock_session)
+    assert retries == 2
+    assert "records" in data
+    r_503.close.assert_called_once()
+    r_429.close.assert_called_once()
+    r_200.close.assert_called_once()
+    # HTTP 429/503 responses come over working connections, so pool is not reset
+    mock_session.close.assert_not_called()
+
+    # 2. HTTP 403 client error closes response
+    r_403 = _make_response(403, text="forbidden")
+    mock_session.get.side_effect = [r_403]
+    with pytest.raises(requests.exceptions.HTTPError, match="HTTP 403"):
+        extract.fetch_prices(state="Tamil Nadu", limit=50, offset=0, session=mock_session)
+    r_403.close.assert_called_once()
+
+    # 3. Other HTTP error (404) closes response
+    r_404 = _make_response(404)
+    mock_session.get.side_effect = [r_404]
+    with pytest.raises(requests.exceptions.HTTPError):
+        extract.fetch_prices(state="Tamil Nadu", limit=50, offset=0, session=mock_session)
+    r_404.close.assert_called_once()
+
+    # 4. JSON decode error closes response
+    r_bad_json = _make_response(200)
+    r_bad_json.json.side_effect = json.JSONDecodeError("Expecting value", "", 0)
+    mock_session.get.side_effect = [r_bad_json]
+    with pytest.raises(json.JSONDecodeError):
+        extract.fetch_prices(state="Tamil Nadu", limit=50, offset=0, session=mock_session)
+    r_bad_json.close.assert_called_once()
+
+    # 5. Mid-body ChunkedEncodingError (subclass of ConnectionError) closes response and resets pool
+    r_chunked = _make_response(200)
+    r_chunked.json.side_effect = requests.exceptions.ChunkedEncodingError("connection broken")
+    r_ok = _make_response(200)
+    mock_session.get.side_effect = [r_chunked, r_ok]
+    with patch("extract.time.sleep"):
+        _, retries, _ = extract.fetch_prices(state="Tamil Nadu", limit=50, offset=0, session=mock_session)
+    assert retries == 1
+    r_chunked.close.assert_called_once()
+    r_ok.close.assert_called_once()
+    mock_session.close.assert_called_once()
+
+
+def test_session_connection_timeout_retries_remain_bounded(monkeypatch, caplog):
+    monkeypatch.setenv("AGMARKNET_API_KEY", "SECRET_TIMEOUT_KEY")
+    mock_session = MagicMock()
+    mock_session.get.side_effect = requests.exceptions.ConnectTimeout("connect timed out")
+    sleep_calls = []
+
+    with caplog.at_level(logging.WARNING), \
+         patch("extract.requests.get") as mock_requests_get, \
+         patch("extract.time.sleep", side_effect=sleep_calls.append):
+        with pytest.raises(RuntimeError, match="Max retries exceeded"):
+            extract.fetch_prices(state="Tamil Nadu", limit=50, offset=200, session=mock_session)
+
+    mock_requests_get.assert_not_called()
+    assert mock_session.get.call_count == 1 + extract.MAX_RETRIES
+    assert sleep_calls == [2, 4, 8, 16, 32]
+    assert mock_session.close.call_count == extract.MAX_RETRIES
+    assert "classification=TIMEOUT" in caplog.text
+    assert "Max retries exhausted (5/5 retries, 6 attempts)" in caplog.text
+    for call in mock_session.get.call_args_list:
+        assert call.kwargs["timeout"] == (15, 30)
+
+
+def test_stale_connection_recovery_resets_session_and_respects_retry_limit(monkeypatch, caplog):
+    monkeypatch.setenv("AGMARKNET_API_KEY", "SECRET_STALE_KEY")
+    expected_payload = {"total": 2, "records": [{"state": "Tamil Nadu"}]}
+    sleep_calls = []
+
+    # 1. Transient stale keep-alive drop recovers on next attempt after clearing session pool
+    real_session = requests.Session()
+    try:
+        https_adapter = real_session.get_adapter("https://")
+        resp_ok = _make_response(200, payload=expected_payload)
+        with caplog.at_level(logging.WARNING), \
+             patch.object(
+                 real_session,
+                 "get",
+                 side_effect=[
+                     requests.exceptions.ConnectionError(
+                         "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+                     ),
+                     resp_ok,
+                 ],
+             ) as mock_get, \
+             patch.object(https_adapter.poolmanager, "clear", wraps=https_adapter.poolmanager.clear) as mock_clear, \
+             patch("extract.time.sleep", side_effect=sleep_calls.append):
+            data, retries, _ = extract.fetch_prices(state="Tamil Nadu", limit=50, offset=100, session=real_session)
+
+        assert data == expected_payload
+        assert retries == 1
+        assert mock_get.call_count == 2
+        assert sleep_calls == [2]
+        mock_clear.assert_called_once()
+        resp_ok.close.assert_called_once()
+        assert "Resetting HTTP session pool after CONNECTION_ERROR" in caplog.text
+        # Adapters stay mounted so the real session remains reusable after reset
+        assert "https://" in real_session.adapters
+    finally:
+        real_session.close()
+
+    # 2. Persistent stale/connection failures remain strictly bounded at MAX_RETRIES
+    caplog.clear()
+    sleep_calls.clear()
+    mock_session = MagicMock()
+    mock_session.get.side_effect = requests.exceptions.ConnectionError("Connection reset by peer")
+    with caplog.at_level(logging.WARNING), \
+         patch("extract.time.sleep", side_effect=sleep_calls.append):
+        with pytest.raises(RuntimeError, match="classification=CONNECTION_ERROR"):
+            extract.fetch_prices(state="Tamil Nadu", limit=50, offset=100, session=mock_session)
+
+    assert mock_session.get.call_count == 1 + extract.MAX_RETRIES
+    assert sleep_calls == [2, 4, 8, 16, 32]
+    assert mock_session.close.call_count == extract.MAX_RETRIES
+    assert "Max retries exhausted (5/5 retries, 6 attempts)" in caplog.text
+
+
+def test_session_secret_redaction_on_connection_error_timeout_and_http_error(monkeypatch, caplog):
+    raw_secret = "SESSION+SECRET/KEY=42"
+    encoded_secret = urllib.parse.quote(raw_secret, safe="")
+    monkeypatch.setenv("AGMARKNET_API_KEY", raw_secret)
+    mock_session = MagicMock()
+
+    # 1. ConnectionError + ReadTimeout with raw and encoded secrets
+    mock_session.get.side_effect = [
+        requests.exceptions.ConnectionError(f"stale socket api-key={raw_secret}"),
+        requests.exceptions.ReadTimeout(f"read timeout api-key={encoded_secret}"),
+        _make_response(200),
+    ]
+    with caplog.at_level(logging.WARNING), patch("extract.time.sleep"):
+        extract.fetch_prices(state="Tamil Nadu", limit=10, offset=20, session=mock_session)
+    assert raw_secret not in caplog.text
+    assert encoded_secret not in caplog.text
+    assert "<REDACTED>" in caplog.text
+
+    # 2. Exhausted RuntimeError message redacts secret and suppresses __cause__
+    caplog.clear()
+    mock_session.get.side_effect = requests.exceptions.ConnectionError(f"reset api-key={encoded_secret}")
+    with caplog.at_level(logging.WARNING), patch("extract.time.sleep"):
+        with pytest.raises(RuntimeError) as exc_info:
+            extract.fetch_prices(state="Tamil Nadu", limit=10, offset=20, session=mock_session)
+    assert raw_secret not in str(exc_info.value)
+    assert encoded_secret not in str(exc_info.value)
+    assert raw_secret not in caplog.text
+    assert encoded_secret not in caplog.text
+    assert exc_info.value.__cause__ is None
+
+    # 3. HTTP 403 body and HTTP 404 URL redaction
+    caplog.clear()
+    mock_session.get.side_effect = [_make_response(403, text=f"Forbidden key {raw_secret}")]
+    with caplog.at_level(logging.ERROR):
+        with pytest.raises(requests.exceptions.HTTPError, match="HTTP 403"):
+            extract.fetch_prices(state="Tamil Nadu", limit=10, offset=20, session=mock_session)
+    assert raw_secret not in caplog.text
+    assert "<REDACTED>" in caplog.text
+
+    caplog.clear()
+    resp_404 = _make_response(404)
+    resp_404.raise_for_status.side_effect = requests.exceptions.HTTPError(
+        f"404 Client Error for url: https://api.data.gov.in/resource/x?api-key={encoded_secret}"
+    )
+    mock_session.get.side_effect = [resp_404]
+    with caplog.at_level(logging.ERROR):
+        with pytest.raises(requests.exceptions.HTTPError) as exc_404:
+            extract.fetch_prices(state="Tamil Nadu", limit=10, offset=20, session=mock_session)
+    assert encoded_secret not in caplog.text
+    assert encoded_secret not in str(exc_404.value)
+    assert "<REDACTED>" in caplog.text
